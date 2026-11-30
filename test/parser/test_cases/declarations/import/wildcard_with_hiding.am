@@ -1,0 +1,35 @@
+import a::b (...) hiding (c, d)
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    ImportDeclNode(
+      module=ScopeResolutionExprNode(
+        scope=IdentifierNode(
+          raw=false,
+          contents="a"
+        ),
+        name=IdentifierNode(
+          raw=false,
+          contents="b"
+        )
+      ),
+      items=[
+        ImportItemWildcardNode()
+      ],
+      hiding_clause=ImportHidingClauseNode(
+        hidden_items=[
+          IdentifierNode(
+            raw=false,
+            contents="c"
+          ),
+          IdentifierNode(
+            raw=false,
+            contents="d"
+          )
+        ]
+      )
+    )
+  ]
+)
+*/

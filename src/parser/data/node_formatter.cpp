@@ -928,6 +928,7 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
     const auto &n = node.as_ImportDeclNode();
     print_node_field(out, "module", n.module);
     print_node_field(out, "items", n.items);
+    print_node_field(out, "hiding_clause", n.hiding_clause);
     print_node_field(out, "alias", n.alias);
     break;
   }
@@ -938,6 +939,16 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
     break;
   }
   case NodeType::ImportItemWildcardNode: {
+    break;
+  }
+  case NodeType::ImportHiddenItemNode: {
+    const auto &n = node.as_ImportHiddenItemNode();
+    print_node_field(out, "name", n.name);
+    break;
+  }
+  case NodeType::ImportHidingClauseNode: {
+    const auto &n = node.as_ImportHidingClauseNode();
+    print_node_field(out, "hidden_items", n.hidden_items);
     break;
   }
   case NodeType::AsyncDeclNode: {

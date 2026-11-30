@@ -183,27 +183,43 @@ public:
     auto path = parse_scoped_name();
     auto items_token = peek();
     auto items = try_parse_import_items();
+    auto hiding_clause = try_parse_import_hiding_clause();
     auto alias = try_parse_import_alias();
-    if (alias.has_value() && items.has_value()) {
-      throw_parser_error_at_location(
-          items_token.loc, "Import with alias cannot have listed items."
-      );
-    }
     auto result = m_output.add_node(
-        import_token.id, m_token_index, ImportDeclNode{path, move(items), alias}
+        import_token.id,
+        m_token_index,
+        ImportDeclNode{path, move(items), hiding_clause, alias}
     );
     return result;
   }
 
   Option<NodeId> try_parse_import_alias() {
-    if (peek().type == TokenType::KEYWORD_AS) {
+    auto token_type = peek().type;
+    if (token_type == TokenType::KEYWORD_AS) {
       ++m_token_index; // consume the 'as' token
-      if (!is_identifier(peek().type)) {
-        throw_parser_error_at_current_location(
-            "Expected identifier after 'as' keyword in import alias"
-        );
-      }
-      return parse_identifier();
+      return expect_identifier(
+          "Expected identifier after 'as' keyword in import alias"
+      );
+    }
+    return None();
+  }
+
+  Option<NodeId> try_parse_import_hiding_clause() {
+    auto token_type = peek().type;
+    if (token_type == TokenType::KEYWORD_HIDING) {
+      ++m_token_index; // consume the 'hiding' token
+      read_left_paren("Expected '(' after 'hiding' keyword");
+      List<NodeId> hidden_items;
+      COMMA_SEPARATED_UNTIL(
+          TokenType::RIGHT_PAREN,
+          hidden_items.push_back(
+              expect_identifier("Expected identifier in import hiding clause")
+          )
+      );
+      auto result = m_output.add_node(
+          peek().id, m_token_index, ImportHidingClauseNode{move(hidden_items)}
+      );
+      return result;
     }
     return None();
   }

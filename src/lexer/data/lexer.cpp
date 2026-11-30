@@ -42,6 +42,7 @@ const Map<Text, TokenType> RESERVED_WORDS = Map<Text, TokenType>({
     {"never", TokenType::KEYWORD_NEVER},
     {"throw", TokenType::KEYWORD_THROW},
     {"import", TokenType::KEYWORD_IMPORT},
+    {"hiding", TokenType::KEYWORD_HIDING},
     {"as", TokenType::KEYWORD_AS},
     {"is", TokenType::KEYWORD_IS},
     {"class", TokenType::KEYWORD_CLASS},

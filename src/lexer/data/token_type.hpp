@@ -18,6 +18,7 @@ using TokenId = int32_t;
   X(KEYWORD_MODULE)                                                            \
   X(KEYWORD_THROW)                                                             \
   X(KEYWORD_IMPORT)                                                            \
+  X(KEYWORD_HIDING)                                                            \
   X(KEYWORD_AS)                                                                \
   X(KEYWORD_IS)                                                                \
   X(KEYWORD_CLASS)                                                             \

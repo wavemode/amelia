@@ -780,6 +780,7 @@ struct BitIntTypeNode {
 struct ImportDeclNode {
   NodeId module;
   Option<List<NodeId>> items;
+  Option<NodeId> hiding_clause;
   Option<NodeId> alias;
 };
 
@@ -789,6 +790,14 @@ struct ImportItemNode {
 };
 
 struct ImportItemWildcardNode {};
+
+struct ImportHiddenItemNode {
+  NodeId name;
+};
+
+struct ImportHidingClauseNode {
+  List<NodeId> hidden_items;
+};
 
 struct RecordDeclNode {
   NodeId decl;
@@ -1028,6 +1037,8 @@ struct TypeFieldNode {};
   X(ImportDeclNode)                                                            \
   X(ImportItemNode)                                                            \
   X(ImportItemWildcardNode)                                                    \
+  X(ImportHiddenItemNode)                                                      \
+  X(ImportHidingClauseNode)                                                    \
   X(AsyncDeclNode)                                                             \
   X(RecordDeclNode)                                                            \
   X(UnionDeclNode)                                                             \

@@ -4,7 +4,6 @@
 #include "lexer/data/lexer_context.hpp"
 #include "lexer/data/lexer_result.hpp"
 #include "lexer/data/token.hpp"
-#include "loader/data/loader_result.hpp"
 #include "parser/data/node_formatter.hpp"
 #include "parser/data/parser.hpp"
 #include "parser/data/parser_result.hpp"
