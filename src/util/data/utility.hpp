@@ -7,14 +7,20 @@ namespace amelia {
 
 [[noreturn]] void throw_runtime_error(const char *message);
 
+namespace internal {
+[[noreturn]] void throw_not_implemented_impl(const char *file, int line, const char *function);
+}
+
+#define throw_not_implemented()                                                                    \
+  amelia::internal::throw_not_implemented_impl(__FILE__, __LINE__, __func__)
+
 template <bool B, typename T = void> struct enable_if {};
 
 template <typename T> struct enable_if<true, T> {
   using type = T;
 };
 
-template <bool B, typename T = void>
-using enable_if_t = typename enable_if<B, T>::type;
+template <bool B, typename T = void> using enable_if_t = typename enable_if<B, T>::type;
 
 template <typename T, T v> struct integral_constant {
   static constexpr T value = v;
@@ -29,18 +35,14 @@ using false_type = integral_constant<bool, false>;
 template <typename> constexpr bool always_false_v = false;
 
 template <typename T> T &&declval() noexcept {
-  static_assert(
-      always_false_v<T>, "declval must not be used in an evaluated context"
-  );
+  static_assert(always_false_v<T>, "declval must not be used in an evaluated context");
 }
 
 namespace internal {
 
 template <typename To> void test_aux(To) noexcept;
 
-template <
-    typename From, typename To,
-    typename = decltype(test_aux<To>(amelia::declval<From>()))>
+template <typename From, typename To, typename = decltype(test_aux<To>(amelia::declval<From>()))>
 true_type test_convertible(int);
 
 template <typename, typename> false_type test_convertible(...);
@@ -58,8 +60,7 @@ struct is_convertible
     : amelia::integral_constant<
           bool,
           (decltype(amelia::internal::test_convertible<From, To>(0))::value) ||
-              (amelia::internal::is_void<From>::value &&
-               amelia::internal::is_void<To>::value)> {};
+              (amelia::internal::is_void<From>::value && amelia::internal::is_void<To>::value)> {};
 
 template <typename From, typename To>
 inline constexpr bool is_convertible_v = is_convertible<From, To>::value;
@@ -67,9 +68,7 @@ inline constexpr bool is_convertible_v = is_convertible<From, To>::value;
 template <typename From, typename To>
 concept matches_type = requires(void (*target)(To)) { target; };
 
-template <typename T> inline T &&move(T &arg) noexcept {
-  return static_cast<T &&>(arg);
-};
+template <typename T> inline T &&move(T &arg) noexcept { return static_cast<T &&>(arg); };
 
 template <typename T> inline void swap(T &a, T &b) noexcept {
   T temp(move(a));
@@ -78,8 +77,7 @@ template <typename T> inline void swap(T &a, T &b) noexcept {
 }
 
 namespace internal {
-template <typename T>
-inline size_t partition(T *slice, size_t start, size_t end) {
+template <typename T> inline size_t partition(T *slice, size_t start, size_t end) {
   T &pivot = slice[end - 1];
   size_t i = start;
   for (size_t j = start; j < end - 1; ++j) {
@@ -114,25 +112,15 @@ inline uint64_t set_2_highest_bits_to_10(uint64_t hash) {
   return (hash & 0x3FFFFFFFFFFFFFFFULL) | 0x8000000000000000ULL;
 }
 
-inline uint64_t set_2_highest_bits_to_00(uint64_t hash) {
-  return hash & 0x3FFFFFFFFFFFFFFFULL;
-}
+inline uint64_t set_2_highest_bits_to_00(uint64_t hash) { return hash & 0x3FFFFFFFFFFFFFFFULL; }
 
-inline uint64_t set_2_highest_bits_to_11(uint64_t hash) {
-  return hash | 0xC000000000000000ULL;
-}
+inline uint64_t set_2_highest_bits_to_11(uint64_t hash) { return hash | 0xC000000000000000ULL; }
 
-inline uint64_t get_two_highest_bits(uint64_t hash) {
-  return hash & 0xC000000000000000ULL;
-}
+inline uint64_t get_two_highest_bits(uint64_t hash) { return hash & 0xC000000000000000ULL; }
 
-inline bool is_first_bit_set_to_1(uint64_t hash) {
-  return (hash & 0x8000000000000000ULL) != 0;
-}
+inline bool is_first_bit_set_to_1(uint64_t hash) { return (hash & 0x8000000000000000ULL) != 0; }
 
-inline bool is_second_bit_set_to_1(uint64_t hash) {
-  return (hash & 0x4000000000000000ULL) != 0;
-}
+inline bool is_second_bit_set_to_1(uint64_t hash) { return (hash & 0x4000000000000000ULL) != 0; }
 
 constexpr size_t HASH_STATE_SIZE = 303;
 constexpr size_t HASH_BLOCK_SIZE = 512;
@@ -159,9 +147,7 @@ template <typename T> inline uint64_t bit_hash(const T &value) {
   return hash_str_64(reinterpret_cast<const char *>(&value), sizeof(T));
 }
 
-template <typename T> inline uint64_t hash(const T &value) {
-  return value.hash_code();
-}
+template <typename T> inline uint64_t hash(const T &value) { return value.hash_code(); }
 inline uint64_t hash(char value) { return bit_hash(value); }
 inline uint64_t hash(short value) { return bit_hash(value); }
 inline uint64_t hash(int value) { return bit_hash(value); }
@@ -185,16 +171,13 @@ template <typename T> struct remove_reference<T &&> {
   using type = T;
 };
 
-template <typename T>
-using remove_reference_t = typename remove_reference<T>::type;
+template <typename T> using remove_reference_t = typename remove_reference<T>::type;
 
-template <typename T>
-inline constexpr T &&forward(remove_reference_t<T> &param) noexcept {
+template <typename T> inline constexpr T &&forward(remove_reference_t<T> &param) noexcept {
   return static_cast<T &&>(param);
 }
 
-template <typename T>
-inline constexpr T &&forward(remove_reference_t<T> &&param) noexcept {
+template <typename T> inline constexpr T &&forward(remove_reference_t<T> &&param) noexcept {
   return static_cast<T &&>(param);
 }
 
@@ -233,16 +216,12 @@ template <typename T> uintptr_t type_id() {
 }
 
 struct Dynamic {
-  template <typename T> bool is() const {
-    return dynamic_cast<const T *>(this) != nullptr;
-  }
+  template <typename T> bool is() const { return dynamic_cast<const T *>(this) != nullptr; }
 
   template <typename T> T &as() {
     auto *ptr = dynamic_cast<T *>(this);
     if (!ptr) {
-      throw_runtime_error(
-          "as() called on a type that is not of the requested type"
-      );
+      throw_runtime_error("as() called on a type that is not of the requested type");
     }
     return *ptr;
   }
@@ -250,9 +229,7 @@ struct Dynamic {
   template <typename T> const T &as() const {
     const auto *ptr = dynamic_cast<const T *>(this);
     if (!ptr) {
-      throw_runtime_error(
-          "as() called on a type that is not of the requested type"
-      );
+      throw_runtime_error("as() called on a type that is not of the requested type");
     }
     return *ptr;
   }

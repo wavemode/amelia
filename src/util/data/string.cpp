@@ -24,13 +24,9 @@ String::String(Text text) {
 
 const char *String::c_str() const noexcept { return m_str.data().ptr(); }
 
-Slice<char> String::data() noexcept {
-  return {m_str.data().ptr(), m_str.size() - 1};
-}
+Slice<char> String::data() noexcept { return {m_str.data().ptr(), m_str.size() - 1}; }
 
-ConstSlice<char> String::data() const noexcept {
-  return {m_str.data().ptr(), m_str.size() - 1};
-}
+ConstSlice<char> String::data() const noexcept { return {m_str.data().ptr(), m_str.size() - 1}; }
 
 size_t String::size() const noexcept { return m_str.size() - 1; }
 

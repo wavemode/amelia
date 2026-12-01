@@ -16,9 +16,7 @@ public:
 
   Box(Box<T> &&other) noexcept : m_obj(other.m_obj) { other.m_obj = nullptr; }
 
-  template <typename U> Box(Box<U> &&other) noexcept : m_obj(other.m_obj) {
-    other.m_obj = nullptr;
-  }
+  template <typename U> Box(Box<U> &&other) noexcept : m_obj(other.m_obj) { other.m_obj = nullptr; }
 
   ~Box() { delete m_obj; }
 

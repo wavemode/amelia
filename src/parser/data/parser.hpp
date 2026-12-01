@@ -9,7 +9,7 @@ class ParserResult;
 struct LexerResult;
 
 struct Parser {
-  static NodeId parse_module(ParserResult &output, const LexerResult &input);
+  static void parse_module(ParserResult &output, const LexerResult &input);
 };
 
 } // namespace amelia

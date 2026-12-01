@@ -30,8 +30,7 @@ public:
    * beginning to end.
    */
   template <size_t N>
-  Text(const char (&str)[N])
-      : Text(ConstSlice(str, (N > 0 && str[N - 1] == '\0') ? N - 1 : N)) {}
+  Text(const char (&str)[N]) : Text(ConstSlice(str, (N > 0 && str[N - 1] == '\0') ? N - 1 : N)) {}
 
   /**
    * @brief Construct a Text from a sequence of bytes. Must be valid UTF-8.

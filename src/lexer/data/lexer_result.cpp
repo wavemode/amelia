@@ -12,9 +12,7 @@ ConstSlice<Token> LexerResult::tokens() const { return m_tokens.data(); }
 
 const FilePath &LexerResult::filename() const { return m_ctx.filename; }
 
-void LexerResult::set_filename(FilePath &&filename) {
-  m_ctx.filename = move(filename);
-}
+void LexerResult::set_filename(FilePath &&filename) { m_ctx.filename = move(filename); }
 
 const Token &LexerResult::get_token(TokenId token_id) const {
   if (token_id >= static_cast<TokenId>(m_tokens.size())) {

@@ -30,9 +30,7 @@ bool FilePath::is_absolute() const noexcept { return m_absolute; }
 
 void FilePath::set_absolute(bool absolute) noexcept { m_absolute = absolute; }
 
-bool FilePath::is_root() const noexcept {
-  return m_parts.size() == 0 && m_absolute;
-}
+bool FilePath::is_root() const noexcept { return m_parts.size() == 0 && m_absolute; }
 
 void FilePath::add_part(Text part) { m_parts.emplace_back(part); }
 
@@ -86,8 +84,6 @@ bool FilePath::operator==(const FilePath &other) const {
   return m_absolute == other.m_absolute && m_parts == other.m_parts;
 }
 
-bool FilePath::operator!=(const FilePath &other) const {
-  return !(*this == other);
-}
+bool FilePath::operator!=(const FilePath &other) const { return !(*this == other); }
 
 } // namespace amelia

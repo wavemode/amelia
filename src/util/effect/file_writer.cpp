@@ -24,9 +24,7 @@ void write_to_file(
   }
 
   std::ofstream outfile(
-      p,
-      overwrite ? (std::ios::out | std::ios::trunc)
-                : (std::ios::out | std::ios::app)
+      p, overwrite ? (std::ios::out | std::ios::trunc) : (std::ios::out | std::ios::app)
   );
 
   if (outfile.is_open()) {
@@ -37,15 +35,11 @@ void write_to_file(
 
 } // namespace
 
-void FileWriter::write_file(
-    const AbstractString &file_path, const AbstractString &contents
-) {
+void FileWriter::write_file(const AbstractString &file_path, const AbstractString &contents) {
   write_to_file(file_path, contents, true, true);
 }
 
-void FileWriter::append_file(
-    const AbstractString &file_path, const AbstractString &contents
-) {
+void FileWriter::append_file(const AbstractString &file_path, const AbstractString &contents) {
   write_to_file(file_path, contents, false, true);
 }
 

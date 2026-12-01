@@ -106,8 +106,7 @@ bool is_word_continue(uint32_t cp) noexcept {
 class LexerState {
 public:
   LexerState(LexerResult &output, Text file_contents) noexcept
-      : m_line(1), m_column(1), m_file_contents(file_contents),
-        m_input_iter(file_contents.begin()),
+      : m_line(1), m_column(1), m_file_contents(file_contents), m_input_iter(file_contents.begin()),
         m_previous_char_was_whitespace(true), m_result(output) {
     skip_carriage_returns();
   }
@@ -137,8 +136,7 @@ public:
         current_char = -1;
       }
 
-      if (x_scratch_buffer.size() != 0 &&
-          !(current_char == '\\' && next_char == 'x')) {
+      if (x_scratch_buffer.size() != 0 && !(current_char == '\\' && next_char == 'x')) {
         try {
           output.append(Text(x_scratch_buffer.data()));
         } catch (const RuntimeError &err) {
@@ -149,8 +147,7 @@ public:
         x_scratch_buffer.clear();
       }
 
-      if (u_scratch_buffer.size() != 0 &&
-          !(current_char == '\\' && next_char == 'u')) {
+      if (u_scratch_buffer.size() != 0 && !(current_char == '\\' && next_char == 'u')) {
         try {
           CharIterator::utf16_to_utf8(output, u_scratch_buffer.data());
         } catch (const RuntimeError &err) {
@@ -167,9 +164,7 @@ public:
 
       if (!raw && current_char == '\\') {
         if (next_char == -1) {
-          throw_lexer_error_at_current_location(
-              "Unexpected end of string after backslash"
-          );
+          throw_lexer_error_at_current_location("Unexpected end of string after backslash");
         }
 
         if (next_char == 'x') {
@@ -180,9 +175,7 @@ public:
             );
           }
           if (peek() == '{') {
-            x_scratch_buffer.push_back(
-                static_cast<char>(read_hex_chars_in_braces(2))
-            );
+            x_scratch_buffer.push_back(static_cast<char>(read_hex_chars_in_braces(2)));
           } else {
             x_scratch_buffer.push_back(static_cast<char>(read_hex_chars(2)));
           }
@@ -197,13 +190,9 @@ public:
             );
           }
           if (peek() == '{') {
-            u_scratch_buffer.push_back(
-                static_cast<uint16_t>(read_hex_chars_in_braces(4))
-            );
+            u_scratch_buffer.push_back(static_cast<uint16_t>(read_hex_chars_in_braces(4)));
           } else {
-            u_scratch_buffer.push_back(
-                static_cast<uint16_t>(read_hex_chars(4))
-            );
+            u_scratch_buffer.push_back(static_cast<uint16_t>(read_hex_chars(4)));
           }
           continue;
         }
@@ -238,9 +227,7 @@ public:
           next(); // skip past escaped character
           switch (next_char) {
           case -1:
-            throw_lexer_error_at_current_location(
-                "Unexpected end of input after backslash"
-            );
+            throw_lexer_error_at_current_location("Unexpected end of input after backslash");
           case 'a':
             result = '\a';
             break;
@@ -287,9 +274,7 @@ public:
     auto base_prefix_start = current_location();
 
     if (at_end()) {
-      throw_lexer_error(
-          start_location, "Expected number literal, but got empty input"
-      );
+      throw_lexer_error(start_location, "Expected number literal, but got empty input");
     }
 
     if (peek() == '0') {
@@ -327,9 +312,7 @@ public:
       signed char digit_value = -1;
       if (ch == '_') {
         if (at_boundary || previous_char_was_underscore) {
-          throw_lexer_error_at_current_location(
-              "Single underscore can only appear between digits"
-          );
+          throw_lexer_error_at_current_location("Single underscore can only appear between digits");
         }
         previous_char_was_underscore = true;
         next();
@@ -369,9 +352,7 @@ public:
     }
 
     if (previous_char_was_underscore) {
-      throw_lexer_error_at_current_location(
-          "Single underscore can only appear between digits"
-      );
+      throw_lexer_error_at_current_location("Single underscore can only appear between digits");
     }
     at_boundary = true;
     previous_char_was_underscore = false;
@@ -442,9 +423,7 @@ public:
     }
 
     if (previous_char_was_underscore) {
-      throw_lexer_error_at_current_location(
-          "Single underscore can only appear between digits"
-      );
+      throw_lexer_error_at_current_location("Single underscore can only appear between digits");
     }
     at_boundary = true;
     previous_char_was_underscore = false;
@@ -481,16 +460,13 @@ public:
         // a number with a leading zero is only assumed octal if it has no
         // decimal point or exponent
         result.base_prefix = Text();
-        result.integer_digits =
-            substr(base_prefix_start, exponent_prefix_start);
+        result.integer_digits = substr(base_prefix_start, exponent_prefix_start);
         assumed_octal = false;
         base = 10;
       }
 
       if (base != 10 && base != 16) {
-        throw_lexer_error_at_current_location(
-            "Only base 10 or 16 literals may have an exponent"
-        );
+        throw_lexer_error_at_current_location("Only base 10 or 16 literals may have an exponent");
       }
 
       auto exponent_sign_start = current_location();
@@ -532,16 +508,11 @@ public:
     }
 
     if (previous_char_was_underscore) {
-      throw_lexer_error_at_current_location(
-          "Single underscore can only appear between digits"
-      );
+      throw_lexer_error_at_current_location("Single underscore can only appear between digits");
     }
 
-    if (result.integer_digits.size() == 0 &&
-        result.fractional_digits.size() == 0) {
-      throw_lexer_error_at_current_location(
-          "Number literal must have at least one digit"
-      );
+    if (result.integer_digits.size() == 0 && result.fractional_digits.size() == 0) {
+      throw_lexer_error_at_current_location("Number literal must have at least one digit");
     }
   }
 
@@ -558,9 +529,7 @@ public:
     if (i == 0) {
       throw_lexer_error(start_location, "Empty character literal");
     } else if (i > 1) {
-      throw_lexer_error(
-          start_location, "Character literal contains more than one code point"
-      );
+      throw_lexer_error(start_location, "Character literal contains more than one code point");
     }
 
     return result_ch;
@@ -701,9 +670,7 @@ private:
         next();
         emit_token(TokenType::ELLIPSIS, start_location);
       } else {
-        throw_lexer_error(
-            start_location, "Unexpected token '..' - did you mean '...'?"
-        );
+        throw_lexer_error(start_location, "Unexpected token '..' - did you mean '...'?");
       }
     } else {
       emit_token(TokenType::DOT, start_location);
@@ -989,8 +956,7 @@ private:
         next();
         if (at_end()) {
           throw_lexer_error(
-              start_location,
-              "Unexpected end of input after backslash in character literal"
+              start_location, "Unexpected end of input after backslash in character literal"
           );
         }
       } else if (ch == '\n') {
@@ -1015,11 +981,9 @@ private:
     NumberLiteral result;
     read_number_literal_contents(result);
     if (!previous_char_was_whitespace() && result.base_prefix.size() == 0 &&
-        result.exponent_digits.size() == 0 &&
-        result.exponent_sign.size() == 0 &&
-        result.exponent_prefix.size() == 0 &&
-        result.integer_digits.size() == 0 && result.has_decimal_point &&
-        result.fractional_digits.size() > 0) {
+        result.exponent_digits.size() == 0 && result.exponent_sign.size() == 0 &&
+        result.exponent_prefix.size() == 0 && result.integer_digits.size() == 0 &&
+        result.has_decimal_point && result.fractional_digits.size() > 0) {
       emit_token(TokenType::NUMBER_FIELD, start_location);
     } else {
       emit_token(TokenType::NUMBER, start_location);
@@ -1039,9 +1003,7 @@ private:
       } else if (!raw && ch == '\\') {
         next();
         if (at_end()) {
-          throw_lexer_error_at_current_location(
-              "Unexpected end of input after backslash"
-          );
+          throw_lexer_error_at_current_location("Unexpected end of input after backslash");
         }
       }
 
@@ -1056,16 +1018,14 @@ private:
 
     if (raw) {
       emit_token(
-          previous_char_was_whitespace()
-              ? TokenType::RAW_QUOTED_IDENTIFIER
-              : TokenType::RAW_QUOTED_IDENTIFIER_NO_W,
+          previous_char_was_whitespace() ? TokenType::RAW_QUOTED_IDENTIFIER
+                                         : TokenType::RAW_QUOTED_IDENTIFIER_NO_W,
           start_location
       );
     } else {
       // validate literal contents
       String buffer;
-      make_sublexer(content_start, content_end)
-          .read_string_literal_contents(buffer, false);
+      make_sublexer(content_start, content_end).read_string_literal_contents(buffer, false);
 
       emit_token(
           previous_char_was_whitespace() ? TokenType::QUOTED_IDENTIFIER
@@ -1095,9 +1055,7 @@ private:
     }
 
     if (quote_count != 1 && quote_count != 3) {
-      throw_lexer_error_at_current_location(
-          "String literal must begin with 1 or 3 quotes"
-      );
+      throw_lexer_error_at_current_location("String literal must begin with 1 or 3 quotes");
     }
 
     size_t quotes_in_a_row = 0;
@@ -1115,9 +1073,7 @@ private:
           throw_lexer_error(start_location, "Unterminated string literal");
         } else if (!raw && ch == '\\') {
           if (at_end()) {
-            throw_lexer_error_at_current_location(
-                "Unexpected end of input after backslash"
-            );
+            throw_lexer_error_at_current_location("Unexpected end of input after backslash");
           }
           next(); // skip over escaped character
         }
@@ -1134,12 +1090,10 @@ private:
     } else {
       // validate string literal contents
       String buffer;
-      make_sublexer(content_start, content_end)
-          .read_string_literal_contents(buffer, false);
+      make_sublexer(content_start, content_end).read_string_literal_contents(buffer, false);
 
       emit_token(
-          quote_count == 1 ? TokenType::STRING_LITERAL
-                           : TokenType::MULTILINE_STRING_LITERAL,
+          quote_count == 1 ? TokenType::STRING_LITERAL : TokenType::MULTILINE_STRING_LITERAL,
           start_location
       );
     }
@@ -1165,9 +1119,7 @@ private:
     uint32_t result = 0;
     for (size_t i = 0; i < count; ++i) {
       if (at_end()) {
-        throw_lexer_error_at_current_location(
-            "Hexadecimal escape sequence too short"
-        );
+        throw_lexer_error_at_current_location("Hexadecimal escape sequence too short");
       }
       auto ch = next();
       result <<= 4;
@@ -1178,9 +1130,7 @@ private:
       } else if (ch >= 'A' && ch <= 'F') {
         result |= (ch - 'A' + 10);
       } else {
-        throw_lexer_error_at_current_location(
-            "Invalid character in hexadecimal escape sequence"
-        );
+        throw_lexer_error_at_current_location("Invalid character in hexadecimal escape sequence");
       }
     }
     return result;
@@ -1191,16 +1141,12 @@ private:
     size_t count = 0, nonzero_count = 0;
     uint32_t result = 0;
     if (at_end()) {
-      throw_lexer_error_at_current_location(
-          "Unterminated hexadecimal escape sequence"
-      );
+      throw_lexer_error_at_current_location("Unterminated hexadecimal escape sequence");
     }
     auto ch = next();
     while (ch != '}') {
       if (nonzero_count == max_count) {
-        throw_lexer_error_at_current_location(
-            "Too many characters in hexadecimal escape sequence"
-        );
+        throw_lexer_error_at_current_location("Too many characters in hexadecimal escape sequence");
       }
       ++count;
       if (!(nonzero_count == 0 && ch == '0')) { // ignore leading zeros
@@ -1213,22 +1159,16 @@ private:
         } else if (ch >= 'A' && ch <= 'F') {
           result |= (ch - 'A' + 10);
         } else {
-          throw_lexer_error_at_current_location(
-              "Invalid character in hexadecimal escape sequence"
-          );
+          throw_lexer_error_at_current_location("Invalid character in hexadecimal escape sequence");
         }
       }
       if (at_end()) {
-        throw_lexer_error_at_current_location(
-            "Unterminated hexadecimal escape sequence"
-        );
+        throw_lexer_error_at_current_location("Unterminated hexadecimal escape sequence");
       }
       ch = next();
     }
     if (count == 0) {
-      throw_lexer_error_at_current_location(
-          "Empty hexadecimal escape sequence"
-      );
+      throw_lexer_error_at_current_location("Empty hexadecimal escape sequence");
     }
     return result;
   }
@@ -1239,9 +1179,7 @@ private:
     }
   }
 
-  bool previous_char_was_whitespace() const {
-    return m_previous_char_was_whitespace;
-  }
+  bool previous_char_was_whitespace() const { return m_previous_char_was_whitespace; }
 
   Text substr_after(const Location &start) const {
     return TextUtils::substr(m_file_contents, start.position, m_input_iter);
@@ -1284,14 +1222,9 @@ private:
     return emit_token(type, loc, current_location());
   }
 
-  size_t
-  emit_token(TokenType type, const Location &start, const Location &end) {
+  size_t emit_token(TokenType type, const Location &start, const Location &end) {
     size_t token_id = m_result.add_token(
-        Token{
-            type,
-            start,
-            TextUtils::substr(m_file_contents, start.position, end.position)
-        }
+        Token{type, start, TextUtils::substr(m_file_contents, start.position, end.position)}
     );
     m_previous_char_was_whitespace = false;
     return token_id;
@@ -1308,19 +1241,15 @@ private:
     result.m_previous_char_was_whitespace = true;
     result.m_line = start.line;
     result.m_column = start.column;
-    result.m_input_iter =
-        TextUtils::substr(m_file_contents, start.position, end.position)
-            .begin();
+    result.m_input_iter = TextUtils::substr(m_file_contents, start.position, end.position).begin();
     return result;
   }
 
-  [[noreturn]] void
-  throw_lexer_error_at_current_location(String message) const {
+  [[noreturn]] void throw_lexer_error_at_current_location(String message) const {
     throw_lexer_error(current_location(), move(message));
   }
 
-  [[noreturn]] static void
-  throw_lexer_error(const Location &loc, String message) {
+  [[noreturn]] static void throw_lexer_error(const Location &loc, String message) {
     throw LexerError(loc, move(message));
   }
 
@@ -1340,9 +1269,7 @@ void Lexer::tokenize(LexerResult &output, Text input) {
   state.read_file();
 }
 
-void Lexer::read_string_literal_contents(
-    AbstractString &out, Text input, bool raw
-) {
+void Lexer::read_string_literal_contents(AbstractString &out, Text input, bool raw) {
   LexerResult result(LexerContext{"(anon)"});
   LexerState state(result, input);
   state.read_string_literal_contents(out, raw);

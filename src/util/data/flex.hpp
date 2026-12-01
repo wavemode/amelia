@@ -8,18 +8,14 @@ namespace amelia {
 
 namespace internal {
 struct ControlBlock {
-  uint32_t ref_counts[3] = {
-      0, 0, UINT32_MAX
-  }; // strong_count, weak_count, sentinel
+  uint32_t ref_counts[3] = {0, 0, UINT32_MAX}; // strong_count, weak_count, sentinel
 
   static uint32_t *make() {
     ControlBlock *block = new ControlBlock();
     return block->ref_counts;
   }
 
-  static bool is_strong(uint32_t *ref_count_ptr) {
-    return *(ref_count_ptr + 1) != UINT32_MAX;
-  }
+  static bool is_strong(uint32_t *ref_count_ptr) { return *(ref_count_ptr + 1) != UINT32_MAX; }
 
   static void destroy(uint32_t *ref_count_ptr) {
     if (!is_strong(ref_count_ptr)) {
@@ -43,26 +39,22 @@ template <typename T> class Flex {
 public:
   Flex() noexcept {}
 
-  Flex(const Flex<T> &other) noexcept
-      : m_object(other.m_object), m_ref_count(other.m_ref_count) {
+  Flex(const Flex<T> &other) noexcept : m_object(other.m_object), m_ref_count(other.m_ref_count) {
     acquire();
   }
 
   template <typename U>
-  Flex(const Flex<U> &other) noexcept
-      : m_object(other.m_object), m_ref_count(other.m_ref_count) {
+  Flex(const Flex<U> &other) noexcept : m_object(other.m_object), m_ref_count(other.m_ref_count) {
     acquire();
   }
 
-  Flex(Flex<T> &&other) noexcept
-      : m_object(other.m_object), m_ref_count(other.m_ref_count) {
+  Flex(Flex<T> &&other) noexcept : m_object(other.m_object), m_ref_count(other.m_ref_count) {
     other.m_object = nullptr;
     other.m_ref_count = nullptr;
   }
 
   template <typename U>
-  Flex(Flex<U> &&other) noexcept
-      : m_object(other.m_object), m_ref_count(other.m_ref_count) {
+  Flex(Flex<U> &&other) noexcept : m_object(other.m_object), m_ref_count(other.m_ref_count) {
     other.m_object = nullptr;
     other.m_ref_count = nullptr;
   }
@@ -112,9 +104,7 @@ public:
            (!is_strong() && *(m_ref_count - 1) == 0);
   }
 
-  uint64_t hash_code() const noexcept {
-    return bit_hash(reinterpret_cast<uintptr_t>(m_object));
-  }
+  uint64_t hash_code() const noexcept { return bit_hash(reinterpret_cast<uintptr_t>(m_object)); }
 
   Flex<T> &operator=(const Flex<T> &other) noexcept {
     if (this != &other) {
@@ -162,13 +152,9 @@ public:
 
   const T *operator->() const { return get(); }
 
-  bool operator==(const Flex<T> &other) const noexcept {
-    return m_object == other.m_object;
-  }
+  bool operator==(const Flex<T> &other) const noexcept { return m_object == other.m_object; }
 
-  bool operator!=(const Flex<T> &other) const noexcept {
-    return m_object != other.m_object;
-  }
+  bool operator!=(const Flex<T> &other) const noexcept { return m_object != other.m_object; }
 
   operator T &() { return *get(); }
 
@@ -197,8 +183,7 @@ private:
   T *m_object = nullptr;
   uint32_t *m_ref_count = nullptr;
 
-  Flex(T *object, uint32_t *ref_count)
-      : m_object(object), m_ref_count(ref_count) {}
+  Flex(T *object, uint32_t *ref_count) : m_object(object), m_ref_count(ref_count) {}
 
   void acquire() noexcept {
     if (m_ref_count) {

@@ -13,11 +13,9 @@
 
 namespace amelia {
 
-CharIterator::CharIterator(ConstSlice<char> str) noexcept
-    : m_slice_iter(str.begin()) {}
+CharIterator::CharIterator(ConstSlice<char> str) noexcept : m_slice_iter(str.begin()) {}
 
-CharIterator::CharIterator(Text text) noexcept
-    : m_slice_iter(text.data().begin()) {}
+CharIterator::CharIterator(Text text) noexcept : m_slice_iter(text.data().begin()) {}
 
 CharIterator &CharIterator::operator++() {
   next();
@@ -67,9 +65,7 @@ uint32_t CharIterator::next() {
   return result;
 }
 
-ConstSlice<char> CharIterator::data() const noexcept {
-  return ConstSlice(m_slice_iter);
-}
+ConstSlice<char> CharIterator::data() const noexcept { return ConstSlice(m_slice_iter); }
 
 Text CharIterator::text() const noexcept { return Text(data()); }
 
@@ -122,9 +118,7 @@ void CharIterator::append(List<char> &str, uint32_t code_point) {
   }
 }
 
-void CharIterator::utf16_to_utf8(
-    AbstractString &output, ConstSlice<uint16_t> input
-) {
+void CharIterator::utf16_to_utf8(AbstractString &output, ConstSlice<uint16_t> input) {
   auto iter = input.ptr();
   auto end = input.end().ptr();
   while (iter != end) {
@@ -149,9 +143,7 @@ signed char CharIterator::compare(ConstSlice<char> a, ConstSlice<char> b) {
     return a.size() == 0 ? 0 : 1;
   }
   int cmp =
-      (a.ptr() == b.ptr())
-          ? 0
-          : std::memcmp(a.ptr(), b.ptr(), amelia::min(a.size(), b.size()));
+      (a.ptr() == b.ptr()) ? 0 : std::memcmp(a.ptr(), b.ptr(), amelia::min(a.size(), b.size()));
   if (cmp == 0) {
     if (a.size() < b.size()) {
       return -1;

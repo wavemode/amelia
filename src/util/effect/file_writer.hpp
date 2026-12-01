@@ -6,12 +6,8 @@ namespace amelia {
 
 class FileWriter : public IFileWriter {
 public:
-  void write_file(
-      const AbstractString &file_path, const AbstractString &contents
-  ) override;
-  void append_file(
-      const AbstractString &file_path, const AbstractString &contents
-  ) override;
+  void write_file(const AbstractString &file_path, const AbstractString &contents) override;
+  void append_file(const AbstractString &file_path, const AbstractString &contents) override;
 
 private:
 };

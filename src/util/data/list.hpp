@@ -19,19 +19,16 @@ public:
 
   List() noexcept : m_buffer(nullptr), m_size(0), m_capacity(0) {}
 
-  explicit List(ConstSlice<T> slice)
-      : m_buffer(nullptr), m_size(0), m_capacity(0) {
+  explicit List(ConstSlice<T> slice) : m_buffer(nullptr), m_size(0), m_capacity(0) {
     append(slice);
   }
 
-  template <size_t N>
-  explicit List(const T (&array)[N]) : List(ConstSlice(array, N)) {}
+  template <size_t N> explicit List(const T (&array)[N]) : List(ConstSlice(array, N)) {}
 
   List(const List<T> &other) : List(other.data()) {}
 
   List(List<T> &&other) noexcept
-      : m_buffer(other.m_buffer), m_size(other.m_size),
-        m_capacity(other.m_capacity) {
+      : m_buffer(other.m_buffer), m_size(other.m_size), m_capacity(other.m_capacity) {
     other.m_buffer = nullptr;
     other.m_size = 0;
     other.m_capacity = 0;
@@ -43,16 +40,10 @@ public:
   }
 
   SliceIterator<T> begin() noexcept { return SliceIterator(m_buffer, m_size); }
-  ConstSliceIterator<T> begin() const noexcept {
-    return ConstSliceIterator(m_buffer, m_size);
-  }
+  ConstSliceIterator<T> begin() const noexcept { return ConstSliceIterator(m_buffer, m_size); }
 
-  SliceIterator<T> end() noexcept {
-    return SliceIterator(m_buffer + m_size, 0);
-  }
-  ConstSliceIterator<T> end() const noexcept {
-    return ConstSliceIterator(m_buffer + m_size, 0);
-  }
+  SliceIterator<T> end() noexcept { return SliceIterator(m_buffer + m_size, 0); }
+  ConstSliceIterator<T> end() const noexcept { return ConstSliceIterator(m_buffer + m_size, 0); }
 
   Slice<T> data() noexcept { return Slice(m_buffer, m_size); }
   ConstSlice<T> data() const noexcept { return ConstSlice(m_buffer, m_size); }
@@ -109,9 +100,7 @@ public:
 
   void sort() { amelia::sort(m_buffer, 0, m_size); }
 
-  template <typename Compare> void sort(Compare comp) {
-    amelia::sort(m_buffer, 0, m_size, comp);
-  }
+  template <typename Compare> void sort(Compare comp) { amelia::sort(m_buffer, 0, m_size, comp); }
 
   List &operator=(const List<T> &other) noexcept {
     if (this != &other) {
@@ -214,18 +203,13 @@ public:
   }
 
 private:
-  void initialize(size_t index, const T &value) noexcept {
-    new (&m_buffer[index]) T(value);
-  }
+  void initialize(size_t index, const T &value) noexcept { new (&m_buffer[index]) T(value); }
 
-  void initialize(size_t index, T &&value) noexcept {
-    new (&m_buffer[index]) T(move(value));
-  }
+  void initialize(size_t index, T &&value) noexcept { new (&m_buffer[index]) T(move(value)); }
 
   void ensure_capacity(size_t new_capacity) noexcept {
     if (new_capacity > m_capacity) {
-      size_t new_cap =
-          amelia::max(new_capacity, m_capacity == 0 ? 8 : (m_capacity * 2));
+      size_t new_cap = amelia::max(new_capacity, m_capacity == 0 ? 8 : (m_capacity * 2));
       T *old_buffer = m_buffer;
       m_buffer = static_cast<T *>(std::malloc(new_cap * sizeof(T)));
       if (m_buffer == nullptr) {

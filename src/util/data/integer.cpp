@@ -93,30 +93,23 @@ Integer::Integer(const String &value) : Integer(value.text()) {}
 Integer::Integer(Text text_value) : m_value(nullptr) {
   Integer result;
   if (text_value.size() > 0) {
-    if (TextUtils::starts_with(text_value, "0b") ||
-        TextUtils::starts_with(text_value, "0B")) {
+    if (TextUtils::starts_with(text_value, "0b") || TextUtils::starts_with(text_value, "0B")) {
       result = binary_string_to_integer(TextUtils::tail_bytes(text_value, 2));
     } else if (
-        TextUtils::starts_with(text_value, "0o") ||
-        TextUtils::starts_with(text_value, "0O")
+        TextUtils::starts_with(text_value, "0o") || TextUtils::starts_with(text_value, "0O")
     ) {
       result = octal_string_to_integer(TextUtils::tail_bytes(text_value, 2));
     } else if (
-        TextUtils::starts_with(text_value, "0x") ||
-        TextUtils::starts_with(text_value, "0X")
+        TextUtils::starts_with(text_value, "0x") || TextUtils::starts_with(text_value, "0X")
     ) {
-      result =
-          hexadecimal_string_to_integer(TextUtils::tail_bytes(text_value, 2));
-    } else if (
-        TextUtils::starts_with(text_value, "0") && text_value.size() > 1
-    ) {
+      result = hexadecimal_string_to_integer(TextUtils::tail_bytes(text_value, 2));
+    } else if (TextUtils::starts_with(text_value, "0") && text_value.size() > 1) {
       result = octal_string_to_integer(TextUtils::tail_bytes(text_value, 1));
     } else {
       // TODO: simply implement decimal_string_to_integer
       String str_value(text_value);
       try {
-        static_cast<cpp_int *>(result.m_value)
-            ->operator=(cpp_int(str_value.c_str()));
+        static_cast<cpp_int *>(result.m_value)->operator=(cpp_int(str_value.c_str()));
       } catch (...) {
         String error_message = "Invalid integer literal: '";
         error_message.append(str_value);
@@ -142,18 +135,14 @@ Integer::Integer(Integer &&other) noexcept : m_value(other.m_value) {
 
 Integer &Integer::operator=(const Integer &other) {
   if (this != &other) {
-    static_cast<cpp_int *>(m_value)->operator=(
-        *static_cast<cpp_int *>(other.m_value)
-    );
+    static_cast<cpp_int *>(m_value)->operator=(*static_cast<cpp_int *>(other.m_value));
   }
   return *this;
 }
 
 Integer &Integer::operator=(Integer &&other) noexcept {
   if (this != &other) {
-    static_cast<cpp_int *>(m_value)->operator=(
-        move(*static_cast<cpp_int *>(other.m_value))
-    );
+    static_cast<cpp_int *>(m_value)->operator=(move(*static_cast<cpp_int *>(other.m_value)));
   }
   return *this;
 }
@@ -248,13 +237,9 @@ uint64_t Integer::to_uint64() const {
   return static_cast<uint64_t>(*static_cast<cpp_int *>(m_value));
 }
 
-float Integer::to_float() const {
-  return static_cast<float>(*static_cast<cpp_int *>(m_value));
-}
+float Integer::to_float() const { return static_cast<float>(*static_cast<cpp_int *>(m_value)); }
 
-double Integer::to_double() const {
-  return static_cast<double>(*static_cast<cpp_int *>(m_value));
-}
+double Integer::to_double() const { return static_cast<double>(*static_cast<cpp_int *>(m_value)); }
 
 // TODO: huge number abbreviation
 void Integer::to_string(AbstractString &output) const {
@@ -347,44 +332,36 @@ Integer Integer::gcd(const Integer &other) const {
   return a;
 }
 
-Integer Integer::lcm(const Integer &other) const {
-  return (abs() * other.abs()) / gcd(other);
-}
+Integer Integer::lcm(const Integer &other) const { return (abs() * other.abs()) / gcd(other); }
 
 Integer Integer::pow(uint32_t exponent) const {
   Integer result;
   static_cast<cpp_int *>(result.m_value)
-      ->operator=(
-          boost::multiprecision::pow(*static_cast<cpp_int *>(m_value), exponent)
-      );
+      ->operator=(boost::multiprecision::pow(*static_cast<cpp_int *>(m_value), exponent));
   return result;
 }
 
 Integer Integer::operator+(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator+=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator+=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
 Integer Integer::operator-(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator-=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator-=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
 Integer Integer::operator*(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator*=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator*=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
 Integer Integer::operator/(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator/=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator/=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
@@ -398,8 +375,7 @@ Integer Integer::operator+() const { return *this; }
 
 Integer Integer::operator%(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator%=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator%=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
@@ -417,31 +393,26 @@ Integer Integer::operator>>(uint32_t other) const {
 
 Integer Integer::operator&(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator&=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator&=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
 Integer Integer::operator|(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator|=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator|=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
 Integer Integer::operator^(const Integer &other) const {
   Integer result(*this);
-  static_cast<cpp_int *>(result.m_value)
-      ->operator^=(*static_cast<cpp_int *>(other.m_value));
+  static_cast<cpp_int *>(result.m_value)->operator^=(*static_cast<cpp_int *>(other.m_value));
   return result;
 }
 
 Integer Integer::operator~() const { return -*this - 1; }
 
 Integer &Integer::operator%=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator%=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator%=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
@@ -456,51 +427,37 @@ Integer &Integer::operator>>=(uint32_t other) {
 }
 
 Integer &Integer::operator&=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator&=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator&=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
 Integer &Integer::operator|=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator|=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator|=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
 Integer &Integer::operator^=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator^=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator^=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
 Integer &Integer::operator+=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator+=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator+=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
 Integer &Integer::operator-=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator-=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator-=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
 Integer &Integer::operator*=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator*=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator*=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
 Integer &Integer::operator/=(const Integer &other) {
-  static_cast<cpp_int *>(m_value)->operator/=(
-      *static_cast<cpp_int *>(other.m_value)
-  );
+  static_cast<cpp_int *>(m_value)->operator/=(*static_cast<cpp_int *>(other.m_value));
   return *this;
 }
 
@@ -521,25 +478,16 @@ Integer Integer::operator--(int) {
 }
 
 bool Integer::operator==(const Integer &other) const {
-  return (*static_cast<const cpp_int *>(m_value)) ==
-         (*static_cast<const cpp_int *>(other.m_value));
+  return (*static_cast<const cpp_int *>(m_value)) == (*static_cast<const cpp_int *>(other.m_value));
 }
-bool Integer::operator!=(const Integer &other) const {
-  return !(*this == other);
-}
+bool Integer::operator!=(const Integer &other) const { return !(*this == other); }
 bool Integer::operator<(const Integer &other) const {
-  return (*static_cast<const cpp_int *>(m_value)) <
-         (*static_cast<const cpp_int *>(other.m_value));
+  return (*static_cast<const cpp_int *>(m_value)) < (*static_cast<const cpp_int *>(other.m_value));
 }
 bool Integer::operator<=(const Integer &other) const {
-  return (*static_cast<const cpp_int *>(m_value)) <=
-         (*static_cast<const cpp_int *>(other.m_value));
+  return (*static_cast<const cpp_int *>(m_value)) <= (*static_cast<const cpp_int *>(other.m_value));
 }
-bool Integer::operator>(const Integer &other) const {
-  return !(*this <= other);
-}
-bool Integer::operator>=(const Integer &other) const {
-  return !(*this < other);
-}
+bool Integer::operator>(const Integer &other) const { return !(*this <= other); }
+bool Integer::operator>=(const Integer &other) const { return !(*this < other); }
 
 } // namespace amelia

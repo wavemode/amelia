@@ -52,17 +52,12 @@ Rational::Rational(Text value) {
     m_numerator = Integer(digits);
     if (parts.size() == 2) {
       uint8_t base = 10;
-      if (TextUtils::starts_with(digits, "0b") ||
-          TextUtils::starts_with(digits, "0B")) {
+      if (TextUtils::starts_with(digits, "0b") || TextUtils::starts_with(digits, "0B")) {
         base = 2;
-      } else if (
-          TextUtils::starts_with(digits, "0x") ||
-          TextUtils::starts_with(digits, "0X")
-      ) {
+      } else if (TextUtils::starts_with(digits, "0x") || TextUtils::starts_with(digits, "0X")) {
         base = 16;
       } else if (
-          TextUtils::starts_with(digits, "0o") ||
-          TextUtils::starts_with(digits, "0O") ||
+          TextUtils::starts_with(digits, "0o") || TextUtils::starts_with(digits, "0O") ||
           (TextUtils::starts_with(digits, "0") && parts[0].size() > 1)
       ) {
         base = 8;
@@ -114,37 +109,21 @@ Rational::Rational(double value) {
   *this = Rational(s);
 }
 
-int8_t Rational::to_int8() const {
-  return (m_numerator / m_denominator).to_int8();
-}
+int8_t Rational::to_int8() const { return (m_numerator / m_denominator).to_int8(); }
 
-uint8_t Rational::to_uint8() const {
-  return (m_numerator / m_denominator).to_uint8();
-}
+uint8_t Rational::to_uint8() const { return (m_numerator / m_denominator).to_uint8(); }
 
-int16_t Rational::to_int16() const {
-  return (m_numerator / m_denominator).to_int16();
-}
+int16_t Rational::to_int16() const { return (m_numerator / m_denominator).to_int16(); }
 
-uint16_t Rational::to_uint16() const {
-  return (m_numerator / m_denominator).to_uint16();
-}
+uint16_t Rational::to_uint16() const { return (m_numerator / m_denominator).to_uint16(); }
 
-int32_t Rational::to_int32() const {
-  return (m_numerator / m_denominator).to_int32();
-}
+int32_t Rational::to_int32() const { return (m_numerator / m_denominator).to_int32(); }
 
-uint32_t Rational::to_uint32() const {
-  return (m_numerator / m_denominator).to_uint32();
-}
+uint32_t Rational::to_uint32() const { return (m_numerator / m_denominator).to_uint32(); }
 
-int64_t Rational::to_int64() const {
-  return (m_numerator / m_denominator).to_int64();
-}
+int64_t Rational::to_int64() const { return (m_numerator / m_denominator).to_int64(); }
 
-uint64_t Rational::to_uint64() const {
-  return (m_numerator / m_denominator).to_uint64();
-}
+uint64_t Rational::to_uint64() const { return (m_numerator / m_denominator).to_uint64(); }
 
 float Rational::to_float() const {
   String s;
@@ -187,24 +166,18 @@ void Rational::to_decimal_string(
   rounded.to_string(rounded_str);
 
   String padded_str;
-  for (size_t i = rounded_str.size(); i < max_digits_after_decimal_point + 1;
-       ++i) {
+  for (size_t i = rounded_str.size(); i < max_digits_after_decimal_point + 1; ++i) {
     padded_str.append('0');
   }
   padded_str.append(rounded_str);
   output.append(
-      TextUtils::head_bytes(
-          padded_str.text(), padded_str.size() - max_digits_after_decimal_point
-      )
+      TextUtils::head_bytes(padded_str.text(), padded_str.size() - max_digits_after_decimal_point)
   );
   output.append(".");
-  Text after_decimal = TextUtils::tail_bytes(
-      padded_str.text(), padded_str.size() - max_digits_after_decimal_point
-  );
+  Text after_decimal =
+      TextUtils::tail_bytes(padded_str.text(), padded_str.size() - max_digits_after_decimal_point);
   output.append(TextUtils::head_bytes(after_decimal, 1));
-  output.append(
-      TextUtils::trim_right(TextUtils::tail_bytes(after_decimal, 1), "0")
-  );
+  output.append(TextUtils::trim_right(TextUtils::tail_bytes(after_decimal, 1), "0"));
 }
 
 void Rational::negate() { m_numerator.negate(); }
@@ -242,24 +215,18 @@ Rational Rational::operator-(const Rational &other) const {
 }
 
 Rational Rational::operator*(const Rational &other) const {
-  return Rational(
-      m_numerator * other.m_numerator, m_denominator * other.m_denominator
-  );
+  return Rational(m_numerator * other.m_numerator, m_denominator * other.m_denominator);
 }
 
 Rational Rational::operator/(const Rational &other) const {
-  return Rational(
-      m_numerator * other.m_denominator, m_denominator * other.m_numerator
-  );
+  return Rational(m_numerator * other.m_denominator, m_denominator * other.m_numerator);
 }
 
 Rational Rational::operator%(const Rational &other) const {
   return *this - (Rational((*this / other).floor()) * other);
 }
 
-Rational Rational::operator-() const {
-  return Rational(-m_numerator, m_denominator);
-}
+Rational Rational::operator-() const { return Rational(-m_numerator, m_denominator); }
 
 Rational Rational::operator+() const { return *this; }
 
@@ -316,13 +283,10 @@ Rational Rational::operator--(int) {
 }
 
 bool Rational::operator==(const Rational &other) const {
-  return m_numerator == other.m_numerator &&
-         m_denominator == other.m_denominator;
+  return m_numerator == other.m_numerator && m_denominator == other.m_denominator;
 }
 
-bool Rational::operator!=(const Rational &other) const {
-  return !(*this == other);
-}
+bool Rational::operator!=(const Rational &other) const { return !(*this == other); }
 
 bool Rational::operator<(const Rational &other) const {
   Rational lhs(*this);
@@ -338,13 +302,9 @@ bool Rational::operator<=(const Rational &other) const {
   return lhs.m_numerator <= rhs.m_numerator;
 }
 
-bool Rational::operator>(const Rational &other) const {
-  return !(*this <= other);
-}
+bool Rational::operator>(const Rational &other) const { return !(*this <= other); }
 
-bool Rational::operator>=(const Rational &other) const {
-  return !(*this < other);
-}
+bool Rational::operator>=(const Rational &other) const { return !(*this < other); }
 
 void Rational::normalize() {
   if (m_denominator == 0) {

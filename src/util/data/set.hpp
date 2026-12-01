@@ -33,8 +33,8 @@ template <typename T> struct hash_set_table {
   }
 
   hash_set_table(hash_set_table &&other) noexcept
-      : elems(other.elems), table_size(other.table_size),
-        remaining_elems(other.remaining_elems), live_elems(other.live_elems) {
+      : elems(other.elems), table_size(other.table_size), remaining_elems(other.remaining_elems),
+        live_elems(other.live_elems) {
     other.elems = nullptr;
     other.table_size = 0;
     other.remaining_elems = 0;
@@ -178,8 +178,7 @@ template <typename T> struct hash_set_table {
     size_t probe_length = 0;
     while (true) {
       hash_set_table_element<T> &table_elem = elems[index];
-      const uint64_t table_elem_hash =
-          set_2_highest_bits_to_00(table_elem.hash);
+      const uint64_t table_elem_hash = set_2_highest_bits_to_00(table_elem.hash);
 
       if (is_first_bit_set_to_1(table_elem.hash)) {
         if (table_elem_hash == hash && table_elem.value == value) {
@@ -288,9 +287,7 @@ private:
 template <typename T> class SetIterator {
 public:
   SetIterator(const Set<T> &set)
-      : SetIterator(
-            set.m_table.elems, set.m_table.elems + set.m_table.table_size
-        ) {}
+      : SetIterator(set.m_table.elems, set.m_table.elems + set.m_table.table_size) {}
 
   const T &peek() {
     if (at_end()) {

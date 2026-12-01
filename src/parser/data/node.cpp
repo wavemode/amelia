@@ -36,9 +36,9 @@ Node &Node::operator=(const Node &other) {
 
 Node::NodeData::NodeData(NodeType type, const NodeData &other) {
   switch (type) {
-#define X(NODE_TYPE)                                                           \
-  case NodeType::NODE_TYPE:                                                    \
-    new (&data_##NODE_TYPE) NODE_TYPE(other.data_##NODE_TYPE);                 \
+#define X(NODE_TYPE)                                                                               \
+  case NodeType::NODE_TYPE:                                                                        \
+    new (&data_##NODE_TYPE) NODE_TYPE(other.data_##NODE_TYPE);                                     \
     break;
     NODE_TYPE_LIST
 #undef X
@@ -47,9 +47,9 @@ Node::NodeData::NodeData(NodeType type, const NodeData &other) {
 
 Node::NodeData::NodeData(NodeType type, NodeData &&other) {
   switch (type) {
-#define X(NODE_TYPE)                                                           \
-  case NodeType::NODE_TYPE:                                                    \
-    new (&data_##NODE_TYPE) NODE_TYPE(move(other.data_##NODE_TYPE));           \
+#define X(NODE_TYPE)                                                                               \
+  case NodeType::NODE_TYPE:                                                                        \
+    new (&data_##NODE_TYPE) NODE_TYPE(move(other.data_##NODE_TYPE));                               \
     break;
     NODE_TYPE_LIST
 #undef X
@@ -58,9 +58,9 @@ Node::NodeData::NodeData(NodeType type, NodeData &&other) {
 
 void Node::NodeData::assign(NodeType type, const NodeData &other) {
   switch (type) {
-#define X(NODE_TYPE)                                                           \
-  case NodeType::NODE_TYPE:                                                    \
-    data_##NODE_TYPE = other.data_##NODE_TYPE;                                 \
+#define X(NODE_TYPE)                                                                               \
+  case NodeType::NODE_TYPE:                                                                        \
+    data_##NODE_TYPE = other.data_##NODE_TYPE;                                                     \
     break;
     NODE_TYPE_LIST
 #undef X
@@ -69,9 +69,9 @@ void Node::NodeData::assign(NodeType type, const NodeData &other) {
 
 void Node::NodeData::assign(NodeType type, NodeData &&other) {
   switch (type) {
-#define X(NODE_TYPE)                                                           \
-  case NodeType::NODE_TYPE:                                                    \
-    data_##NODE_TYPE = move(other.data_##NODE_TYPE);                           \
+#define X(NODE_TYPE)                                                                               \
+  case NodeType::NODE_TYPE:                                                                        \
+    data_##NODE_TYPE = move(other.data_##NODE_TYPE);                                               \
     break;
     NODE_TYPE_LIST
 #undef X
@@ -80,9 +80,9 @@ void Node::NodeData::assign(NodeType type, NodeData &&other) {
 
 void Node::NodeData::destroy(NodeType type) noexcept {
   switch (type) {
-#define X(NODE_TYPE)                                                           \
-  case NodeType::NODE_TYPE:                                                    \
-    data_##NODE_TYPE.~NODE_TYPE();                                             \
+#define X(NODE_TYPE)                                                                               \
+  case NodeType::NODE_TYPE:                                                                        \
+    data_##NODE_TYPE.~NODE_TYPE();                                                                 \
     break;
     NODE_TYPE_LIST
 #undef X

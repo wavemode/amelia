@@ -7,23 +7,22 @@ namespace amelia {
 
 class Node {
 public:
-#define X(NODE_TYPE)                                                           \
-  Node(TokenId start, TokenId end, NODE_TYPE node)                             \
-      : m_start(start), m_end(end), m_type(NodeType::NODE_TYPE),               \
-        m_data(move(node)) {}                                                  \
-                                                                               \
-  NODE_TYPE &as_##NODE_TYPE() {                                                \
-    if (m_type != NodeType::NODE_TYPE) {                                       \
-      throw_runtime_error("Node type mismatch");                               \
-    }                                                                          \
-    return m_data.data_##NODE_TYPE;                                            \
-  }                                                                            \
-                                                                               \
-  const NODE_TYPE &as_##NODE_TYPE() const {                                    \
-    if (m_type != NodeType::NODE_TYPE) {                                       \
-      throw_runtime_error("Node type mismatch");                               \
-    }                                                                          \
-    return m_data.data_##NODE_TYPE;                                            \
+#define X(NODE_TYPE)                                                                               \
+  Node(TokenId start, TokenId end, NODE_TYPE node)                                                 \
+      : m_start(start), m_end(end), m_type(NodeType::NODE_TYPE), m_data(move(node)) {}             \
+                                                                                                   \
+  NODE_TYPE &as_##NODE_TYPE() {                                                                    \
+    if (m_type != NodeType::NODE_TYPE) {                                                           \
+      throw_runtime_error("Node type mismatch");                                                   \
+    }                                                                                              \
+    return m_data.data_##NODE_TYPE;                                                                \
+  }                                                                                                \
+                                                                                                   \
+  const NODE_TYPE &as_##NODE_TYPE() const {                                                        \
+    if (m_type != NodeType::NODE_TYPE) {                                                           \
+      throw_runtime_error("Node type mismatch");                                                   \
+    }                                                                                              \
+    return m_data.data_##NODE_TYPE;                                                                \
   }
   NODE_TYPE_LIST
 #undef X
@@ -50,9 +49,9 @@ public:
 
 private:
   union NodeData {
-#define X(NODE_TYPE)                                                           \
-  NODE_TYPE data_##NODE_TYPE;                                                  \
-                                                                               \
+#define X(NODE_TYPE)                                                                               \
+  NODE_TYPE data_##NODE_TYPE;                                                                      \
+                                                                                                   \
   explicit NodeData(NODE_TYPE node) : data_##NODE_TYPE(move(node)) {}
     NODE_TYPE_LIST
 #undef X

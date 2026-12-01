@@ -17,18 +17,13 @@ public:
 
   Slice(T *m_ptr, size_t m_len) noexcept : m_ptr(m_ptr), m_len(m_len) {}
 
-  template <size_t N>
-  explicit Slice(T (&array)[N]) noexcept : m_ptr(array), m_len(N) {}
+  template <size_t N> explicit Slice(T (&array)[N]) noexcept : m_ptr(array), m_len(N) {}
 
-  SliceIterator<T> begin() { return SliceIterator(*this); }
-  ConstSliceIterator<T> begin() const {
-    return ConstSliceIterator(m_ptr, m_len);
-  }
+  SliceIterator<T> begin() { return SliceIterator<T>(m_ptr, m_len); }
+  ConstSliceIterator<T> begin() const { return ConstSliceIterator<T>(m_ptr, m_len); }
 
-  SliceIterator<T> end() { return SliceIterator(m_ptr + m_len, 0); }
-  ConstSliceIterator<T> end() const {
-    return ConstSliceIterator(m_ptr + m_len, 0);
-  }
+  SliceIterator<T> end() { return SliceIterator<T>(m_ptr + m_len, 0); }
+  ConstSliceIterator<T> end() const { return ConstSliceIterator<T>(m_ptr + m_len, 0); }
 
   T *ptr() noexcept { return m_ptr; }
 
@@ -114,15 +109,11 @@ public:
 
   size_t size() const noexcept { return m_len; }
 
-  SliceIterator<T> begin() { return SliceIterator(m_ptr, m_len); }
-  ConstSliceIterator<T> begin() const {
-    return ConstSliceIterator(m_ptr, m_len);
-  }
+  SliceIterator<T> begin() { return SliceIterator<T>(m_ptr, m_len); }
+  ConstSliceIterator<T> begin() const { return ConstSliceIterator(m_ptr, m_len); }
 
-  SliceIterator<T> end() { return SliceIterator(m_ptr + m_len, 0); }
-  ConstSliceIterator<T> end() const {
-    return ConstSliceIterator(m_ptr + m_len, 0);
-  }
+  SliceIterator<T> end() { return SliceIterator<T>(m_ptr + m_len, 0); }
+  ConstSliceIterator<T> end() const { return ConstSliceIterator<T>(m_ptr + m_len, 0); }
 
   T &peek() { return **this; }
 
@@ -141,13 +132,9 @@ public:
     return m_ptr[index];
   }
 
-  bool operator==(const SliceIterator<T> &other) const noexcept {
-    return m_ptr == other.m_ptr;
-  }
+  bool operator==(const SliceIterator<T> &other) const noexcept { return m_ptr == other.m_ptr; }
 
-  bool operator!=(const SliceIterator<T> &other) const noexcept {
-    return !(*this == other);
-  }
+  bool operator!=(const SliceIterator<T> &other) const noexcept { return !(*this == other); }
 
   T &operator*() {
     if (m_len == 0) {
@@ -177,19 +164,17 @@ public:
     if (offset > m_len) {
       throw_runtime_error("Slice iterator offset out of range");
     }
-    return SliceIterator(m_ptr + offset, m_len - offset);
+    return SliceIterator<T>(m_ptr + offset, m_len - offset);
   }
 
   ConstSliceIterator<T> operator+(size_t offset) const {
     if (offset > m_len) {
       throw_runtime_error("Slice iterator offset out of range");
     }
-    return ConstSliceIterator(m_ptr + offset, m_len - offset);
+    return ConstSliceIterator<T>(m_ptr + offset, m_len - offset);
   }
 
-  operator ConstSliceIterator<T>() const {
-    return ConstSliceIterator<T>(m_ptr, m_len);
-  }
+  operator ConstSliceIterator<T>() const { return ConstSliceIterator<T>(m_ptr, m_len); }
 
 private:
   T *m_ptr;
@@ -200,22 +185,16 @@ template <typename T> class ConstSlice {
 public:
   ConstSlice() noexcept : m_ptr(nullptr), m_len(0) {}
 
-  ConstSlice(const T *m_ptr, size_t m_len) noexcept
-      : m_ptr(m_ptr), m_len(m_len) {}
+  ConstSlice(const T *m_ptr, size_t m_len) noexcept : m_ptr(m_ptr), m_len(m_len) {}
 
-  template <size_t N>
-  explicit ConstSlice(const T (&array)[N]) noexcept : m_ptr(array), m_len(N) {}
+  template <size_t N> explicit ConstSlice(const T (&array)[N]) noexcept : m_ptr(array), m_len(N) {}
 
   explicit ConstSlice(ConstSliceIterator<T> iter) noexcept
       : m_ptr(iter.ptr()), m_len(iter.size()) {}
 
-  ConstSliceIterator<T> begin() const {
-    return ConstSliceIterator(m_ptr, m_len);
-  }
+  ConstSliceIterator<T> begin() const { return ConstSliceIterator<T>(m_ptr, m_len); }
 
-  ConstSliceIterator<T> end() const {
-    return ConstSliceIterator(m_ptr + m_len, 0);
-  }
+  ConstSliceIterator<T> end() const { return ConstSliceIterator<T>(m_ptr + m_len, 0); }
 
   const T *ptr() const noexcept { return m_ptr; }
 
@@ -243,9 +222,7 @@ public:
     return true;
   }
 
-  bool operator!=(const ConstSlice<T> &other) const {
-    return !(*this == other);
-  }
+  bool operator!=(const ConstSlice<T> &other) const { return !(*this == other); }
 
   ConstSlice<T> operator+(size_t offset) const {
     if (offset > m_len) {
@@ -279,20 +256,15 @@ template <typename T> class ConstSliceIterator {
 public:
   ConstSliceIterator() noexcept : m_ptr(nullptr), m_len(0) {}
 
-  ConstSliceIterator(const T *m_ptr, size_t m_len) noexcept
-      : m_ptr(m_ptr), m_len(m_len) {}
+  ConstSliceIterator(const T *m_ptr, size_t m_len) noexcept : m_ptr(m_ptr), m_len(m_len) {}
 
   const T *ptr() const noexcept { return m_ptr; }
 
   size_t size() const noexcept { return m_len; }
 
-  ConstSliceIterator<T> begin() const {
-    return ConstSliceIterator(m_ptr, m_len);
-  }
+  ConstSliceIterator<T> begin() const { return ConstSliceIterator<T>(m_ptr, m_len); }
 
-  ConstSliceIterator<T> end() const {
-    return ConstSliceIterator(m_ptr + m_len, 0);
-  }
+  ConstSliceIterator<T> end() const { return ConstSliceIterator<T>(m_ptr + m_len, 0); }
 
   const T &operator[](size_t index) {
     if (index >= m_len) {
@@ -301,13 +273,9 @@ public:
     return m_ptr[index];
   }
 
-  bool operator==(const ConstSliceIterator<T> &other) const {
-    return m_ptr == other.m_ptr;
-  }
+  bool operator==(const ConstSliceIterator<T> &other) const { return m_ptr == other.m_ptr; }
 
-  bool operator!=(const ConstSliceIterator<T> &other) const {
-    return !(*this == other);
-  }
+  bool operator!=(const ConstSliceIterator<T> &other) const { return !(*this == other); }
 
   const T &operator*() {
     if (m_len == 0) {
@@ -347,7 +315,7 @@ public:
     if (offset > m_len) {
       throw_runtime_error("Slice iterator offset out of range");
     }
-    return ConstSliceIterator(m_ptr + offset, m_len - offset);
+    return ConstSliceIterator<T>(m_ptr + offset, m_len - offset);
   }
 
 private:

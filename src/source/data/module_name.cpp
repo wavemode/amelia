@@ -47,9 +47,7 @@ bool ModuleName::is_submodule_of(const ModuleName &other) const noexcept {
   return true;
 }
 
-Slice<String> ModuleName::parts() noexcept {
-  return {m_parts.data().ptr(), m_parts.size()};
-}
+Slice<String> ModuleName::parts() noexcept { return {m_parts.data().ptr(), m_parts.size()}; }
 
 ConstSlice<String> ModuleName::parts() const noexcept {
   return {m_parts.data().ptr(), m_parts.size()};
@@ -68,8 +66,8 @@ void ModuleName::validate() const {
     }
 
     for (char ch : part.data()) {
-      if (!(ch >= 'a' && ch <= 'z') && !(ch >= 'A' && ch <= 'Z') &&
-          !(ch >= '0' && ch <= '9') && ch != '_') {
+      if (!(ch >= 'a' && ch <= 'z') && !(ch >= 'A' && ch <= 'Z') && !(ch >= '0' && ch <= '9') &&
+          ch != '_') {
         throw_runtime_error("Illegal character in module name");
       }
     }
@@ -101,8 +99,6 @@ bool ModuleName::operator==(const ModuleName &other) const noexcept {
   return m_parts == other.m_parts;
 }
 
-bool ModuleName::operator!=(const ModuleName &other) const noexcept {
-  return !(*this == other);
-}
+bool ModuleName::operator!=(const ModuleName &other) const noexcept { return !(*this == other); }
 
 } // namespace amelia

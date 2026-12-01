@@ -35,9 +35,7 @@ public:
   static Serialize of(bool value);
   static Serialize of(int64_t value);
   static Serialize of(double value);
-  template <typename T> static Serialize of(T value) {
-    return value.serialize();
-  }
+  template <typename T> static Serialize of(T value) { return value.serialize(); }
 
   void set_object_name(String name);
   void add_object_field(String field_name, Serialize field_value);

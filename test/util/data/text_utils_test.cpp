@@ -134,9 +134,7 @@ TEST_CASE("join_into") {
 TEST_CASE("trim") {
   SUBCASE("basic trim") { REQUIRE(TextUtils::trim("  abc  \n\r\t") == "abc"); }
 
-  SUBCASE("trim with custom chars") {
-    REQUIRE(TextUtils::trim("--abc--", "-") == "abc");
-  }
+  SUBCASE("trim with custom chars") { REQUIRE(TextUtils::trim("--abc--", "-") == "abc"); }
 
   SUBCASE("no chars to trim") { REQUIRE(TextUtils::trim("abc") == "abc"); }
 
@@ -182,9 +180,7 @@ TEST_CASE("trim_into") {
 }
 
 TEST_CASE("trim_left") {
-  SUBCASE("basic trim_left") {
-    REQUIRE(TextUtils::trim_left("  abc  \n\r\t") == "abc  \n\r\t");
-  }
+  SUBCASE("basic trim_left") { REQUIRE(TextUtils::trim_left("  abc  \n\r\t") == "abc  \n\r\t"); }
 
   SUBCASE("trim_left with custom chars") {
     REQUIRE(TextUtils::trim_left("--abc--", "-") == "abc--");
@@ -192,9 +188,7 @@ TEST_CASE("trim_left") {
 
   SUBCASE("no chars to trim") { REQUIRE(TextUtils::trim_left("abc") == "abc"); }
 
-  SUBCASE("all chars trimmed") {
-    REQUIRE(TextUtils::trim_left("   ", " ") == "");
-  }
+  SUBCASE("all chars trimmed") { REQUIRE(TextUtils::trim_left("   ", " ") == ""); }
 
   SUBCASE("empty input") { REQUIRE(TextUtils::trim_left("", " ") == ""); }
 
@@ -236,21 +230,15 @@ TEST_CASE("trim_left_into") {
 }
 
 TEST_CASE("trim_right") {
-  SUBCASE("basic trim_right") {
-    REQUIRE(TextUtils::trim_right("  abc  \n\r\t") == "  abc");
-  }
+  SUBCASE("basic trim_right") { REQUIRE(TextUtils::trim_right("  abc  \n\r\t") == "  abc"); }
 
   SUBCASE("trim_right with custom chars") {
     REQUIRE(TextUtils::trim_right("--abc--", "-") == "--abc");
   }
 
-  SUBCASE("no chars to trim") {
-    REQUIRE(TextUtils::trim_right("abc") == "abc");
-  }
+  SUBCASE("no chars to trim") { REQUIRE(TextUtils::trim_right("abc") == "abc"); }
 
-  SUBCASE("all chars trimmed") {
-    REQUIRE(TextUtils::trim_right("   ", " ") == "");
-  }
+  SUBCASE("all chars trimmed") { REQUIRE(TextUtils::trim_right("   ", " ") == ""); }
 
   SUBCASE("empty input") { REQUIRE(TextUtils::trim_right("", " ") == ""); }
 
@@ -392,45 +380,29 @@ TEST_CASE("to_upper_into") {
 }
 
 TEST_CASE("contains") {
-  SUBCASE("substring present") {
-    REQUIRE(TextUtils::contains("hello world", "world"));
-  }
+  SUBCASE("substring present") { REQUIRE(TextUtils::contains("hello world", "world")); }
 
-  SUBCASE("substring not present") {
-    REQUIRE(!TextUtils::contains("hello world", "abc"));
-  }
+  SUBCASE("substring not present") { REQUIRE(!TextUtils::contains("hello world", "abc")); }
 
-  SUBCASE("empty substring") {
-    REQUIRE(TextUtils::contains("hello world", ""));
-  }
+  SUBCASE("empty substring") { REQUIRE(TextUtils::contains("hello world", "")); }
 
   SUBCASE("empty input") { REQUIRE(!TextUtils::contains("", "abc")); }
 }
 
 TEST_CASE("starts_with") {
-  SUBCASE("prefix present") {
-    REQUIRE(TextUtils::starts_with("hello world", "hello"));
-  }
+  SUBCASE("prefix present") { REQUIRE(TextUtils::starts_with("hello world", "hello")); }
 
-  SUBCASE("prefix not present") {
-    REQUIRE(!TextUtils::starts_with("hello world", "world"));
-  }
+  SUBCASE("prefix not present") { REQUIRE(!TextUtils::starts_with("hello world", "world")); }
 
-  SUBCASE("empty prefix") {
-    REQUIRE(TextUtils::starts_with("hello world", ""));
-  }
+  SUBCASE("empty prefix") { REQUIRE(TextUtils::starts_with("hello world", "")); }
 
   SUBCASE("empty input") { REQUIRE(!TextUtils::starts_with("", "abc")); }
 }
 
 TEST_CASE("ends_with") {
-  SUBCASE("suffix present") {
-    REQUIRE(TextUtils::ends_with("hello world", "world"));
-  }
+  SUBCASE("suffix present") { REQUIRE(TextUtils::ends_with("hello world", "world")); }
 
-  SUBCASE("suffix not present") {
-    REQUIRE(!TextUtils::ends_with("hello world", "hello"));
-  }
+  SUBCASE("suffix not present") { REQUIRE(!TextUtils::ends_with("hello world", "hello")); }
 
   SUBCASE("empty suffix") { REQUIRE(TextUtils::ends_with("hello world", "")); }
 
@@ -533,8 +505,7 @@ TEST_CASE("find_after") {
   SUBCASE("substring not present after iterator") {
     Text input = "hello world";
     Text substring = "hello";
-    CharIterator it =
-        TextUtils::find_after(input, substring, input.begin().plus(5));
+    CharIterator it = TextUtils::find_after(input, substring, input.begin().plus(5));
     REQUIRE(it.at_end());
   }
 }
@@ -581,8 +552,7 @@ TEST_CASE("find_before") {
   SUBCASE("substring not present before iterator") {
     Text input = "hello world";
     Text substring = "world";
-    CharIterator it =
-        TextUtils::find_before(input, substring, input.begin().plus(10));
+    CharIterator it = TextUtils::find_before(input, substring, input.begin().plus(10));
     REQUIRE(it.at_end());
   }
 
@@ -596,8 +566,7 @@ TEST_CASE("find_before") {
   SUBCASE("empty substring") {
     Text input = "hello world";
     Text substring = "";
-    CharIterator it =
-        TextUtils::find_before(input, substring, input.begin().plus(5));
+    CharIterator it = TextUtils::find_before(input, substring, input.begin().plus(5));
     REQUIRE(!it.at_end());
     REQUIRE(it.data().ptr() - input.data().ptr() == 5);
   }
@@ -607,16 +576,14 @@ TEST_CASE("find_before_byte") {
   SUBCASE("substring present") {
     Text input = "hello world";
     Text substring = "o";
-    int64_t byte_index =
-        TextUtils::find_before_byte(input, substring, input.size());
+    int64_t byte_index = TextUtils::find_before_byte(input, substring, input.size());
     REQUIRE(byte_index == 7);
   }
 
   SUBCASE("substring not present") {
     Text input = "hello world";
     Text substring = "helllo";
-    int64_t byte_index =
-        TextUtils::find_before_byte(input, substring, input.size());
+    int64_t byte_index = TextUtils::find_before_byte(input, substring, input.size());
     REQUIRE(byte_index == -1);
   }
 
@@ -724,8 +691,7 @@ TEST_CASE("find_char_after") {
   SUBCASE("char present") {
     Text input = "hello world";
     uint32_t code_point = 'o';
-    CharIterator it =
-        TextUtils::find_char_after(input, code_point, input.begin());
+    CharIterator it = TextUtils::find_char_after(input, code_point, input.begin());
     REQUIRE(!it.at_end());
     REQUIRE(it.peek() == 'o');
   }
@@ -733,8 +699,7 @@ TEST_CASE("find_char_after") {
   SUBCASE("char present after iterator") {
     Text input = "hello world";
     uint32_t code_point = 'o';
-    CharIterator it =
-        TextUtils::find_char_after(input, code_point, input.begin().plus(5));
+    CharIterator it = TextUtils::find_char_after(input, code_point, input.begin().plus(5));
     REQUIRE(!it.at_end());
     REQUIRE(it.peek() == 'o');
   }
@@ -742,8 +707,7 @@ TEST_CASE("find_char_after") {
   SUBCASE("char not present after iterator") {
     Text input = "hello world";
     uint32_t code_point = 'h';
-    CharIterator it =
-        TextUtils::find_char_after(input, code_point, input.begin().plus(1));
+    CharIterator it = TextUtils::find_char_after(input, code_point, input.begin().plus(1));
     REQUIRE(it.at_end());
   }
 }
@@ -775,8 +739,7 @@ TEST_CASE("find_char_before") {
   SUBCASE("char present") {
     Text input = "hello world";
     uint32_t code_point = 'o';
-    CharIterator it =
-        TextUtils::find_char_before(input, code_point, input.end());
+    CharIterator it = TextUtils::find_char_before(input, code_point, input.end());
     REQUIRE(!it.at_end());
     REQUIRE(it.peek() == 'o');
     // should have found the second 'o', not the first one
@@ -786,8 +749,7 @@ TEST_CASE("find_char_before") {
   SUBCASE("char present before iterator") {
     Text input = "hello world";
     uint32_t code_point = 'o';
-    CharIterator it =
-        TextUtils::find_char_before(input, code_point, input.begin().plus(5));
+    CharIterator it = TextUtils::find_char_before(input, code_point, input.begin().plus(5));
     REQUIRE(!it.at_end());
     REQUIRE(it.peek() == 'o');
     // should have found the first 'o', not the second one
@@ -797,8 +759,7 @@ TEST_CASE("find_char_before") {
   SUBCASE("char not present before iterator") {
     Text input = "hello world";
     uint32_t code_point = 'd';
-    CharIterator it =
-        TextUtils::find_char_before(input, code_point, input.begin().plus(10));
+    CharIterator it = TextUtils::find_char_before(input, code_point, input.begin().plus(10));
     REQUIRE(it.at_end());
   }
 }
@@ -807,8 +768,7 @@ TEST_CASE("find_char_before_byte") {
   SUBCASE("char present") {
     Text input = "hello world";
     uint32_t code_point = 'o';
-    int64_t byte_index =
-        TextUtils::find_char_before_byte(input, code_point, input.size());
+    int64_t byte_index = TextUtils::find_char_before_byte(input, code_point, input.size());
     REQUIRE(byte_index == 7);
   }
 
@@ -997,30 +957,22 @@ TEST_CASE("replace_into") {
   String output;
 
   SUBCASE("basic replace_into") {
-    TextUtils::replace_into(
-        output, "hello world, hello everyone", "hello", "hi", 1
-    );
+    TextUtils::replace_into(output, "hello world, hello everyone", "hello", "hi", 1);
     REQUIRE(output == "hi world, hello everyone");
   }
 
   SUBCASE("replace_into with limit more than occurrences") {
-    TextUtils::replace_into(
-        output, "hello world, hello everyone", "hello", "hi", 5
-    );
+    TextUtils::replace_into(output, "hello world, hello everyone", "hello", "hi", 5);
     REQUIRE(output == "hi world, hi everyone");
   }
 
   SUBCASE("replace_into with limit zero") {
-    TextUtils::replace_into(
-        output, "hello world, hello everyone", "hello", "hi", 0
-    );
+    TextUtils::replace_into(output, "hello world, hello everyone", "hello", "hi", 0);
     REQUIRE(output == "hello world, hello everyone");
   }
 
   SUBCASE("replace_into with limit negative") {
-    TextUtils::replace_into(
-        output, "hello world, hello everyone", "hello", "hi", -1
-    );
+    TextUtils::replace_into(output, "hello world, hello everyone", "hello", "hi", -1);
     REQUIRE(output == "hi world, hi everyone");
   }
 }
@@ -1508,9 +1460,7 @@ TEST_CASE("substr_bytes") {
     Text input = "hello world";
     int64_t start_byte_index = 6;
     int64_t end_byte_index = 5;
-    REQUIRE(
-        TextUtils::substr_bytes(input, start_byte_index, end_byte_index) == ""
-    );
+    REQUIRE(TextUtils::substr_bytes(input, start_byte_index, end_byte_index) == "");
   }
 }
 
@@ -1755,9 +1705,7 @@ TEST_CASE("count") {
     Text input = "abc";
     Text substring = "";
     int64_t count = TextUtils::count(input, substring);
-    REQUIRE(
-        count == 4
-    ); // counts the positions before, between, and after characters
+    REQUIRE(count == 4); // counts the positions before, between, and after characters
   }
 
   SUBCASE("count with unicode") {

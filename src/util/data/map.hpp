@@ -36,8 +36,8 @@ template <typename K, typename V> struct hash_map_table {
   }
 
   hash_map_table(hash_map_table &&other) noexcept
-      : elems(other.elems), table_size(other.table_size),
-        remaining_elems(other.remaining_elems), live_elems(other.live_elems) {
+      : elems(other.elems), table_size(other.table_size), remaining_elems(other.remaining_elems),
+        live_elems(other.live_elems) {
     other.elems = nullptr;
     other.table_size = 0;
     other.remaining_elems = 0;
@@ -264,16 +264,12 @@ public:
   bool has(const K &key) const override { return m_table.has(key); }
   size_t size() const noexcept override { return m_table.live_elems; }
 
-  V &set(const K &key, V value) override {
-    return m_table.put(K(key), move(value));
-  }
+  V &set(const K &key, V value) override { return m_table.put(K(key), move(value)); }
 
   V &get(const K &key) override {
     int64_t index = m_table.index_of(key);
     if (index == -1) {
-      throw_runtime_error(
-          "Attempted to get a key that doesn't exist in the Map"
-      );
+      throw_runtime_error("Attempted to get a key that doesn't exist in the Map");
     }
     return m_table.elems[index].pair.second;
   }
@@ -281,9 +277,7 @@ public:
   const V &get(const K &key) const override {
     int64_t index = m_table.index_of(key);
     if (index == -1) {
-      throw_runtime_error(
-          "Attempted to get a key that doesn't exist in the Map"
-      );
+      throw_runtime_error("Attempted to get a key that doesn't exist in the Map");
     }
     return m_table.elems[index].pair.second;
   }
@@ -301,9 +295,7 @@ public:
     if (index == -1) {
       return None();
     }
-    return Some(
-        ConstRef(static_cast<const V &>(m_table.elems[index].pair.second))
-    );
+    return Some(ConstRef(static_cast<const V &>(m_table.elems[index].pair.second)));
   }
 
   void remove(const K &key) override { m_table.remove(key); }
@@ -311,9 +303,7 @@ public:
   V remove_and_get(const K &key) {
     int64_t index = m_table.index_of(key);
     if (index == -1) {
-      throw_runtime_error(
-          "Attempted to remove_and_get a key that doesn't exist in the Map"
-      );
+      throw_runtime_error("Attempted to remove_and_get a key that doesn't exist in the Map");
     }
     V value = move(m_table.elems[index].pair.second);
     m_table.remove(key);
@@ -324,15 +314,11 @@ public:
 
   MapPairIterator<K, V> begin() { return MapPairIterator<K, V>(*this); }
 
-  MapPairIterator<K, const V> begin() const {
-    return MapPairIterator<K, const V>(*this);
-  }
+  MapPairIterator<K, const V> begin() const { return MapPairIterator<K, const V>(*this); }
 
   MapPairIterator<K, V> end() { return MapPairIterator<K, V>(*this).end(); }
 
-  MapPairIterator<K, const V> end() const {
-    return MapPairIterator<K, const V>(*this).end();
-  }
+  MapPairIterator<K, const V> end() const { return MapPairIterator<K, const V>(*this).end(); }
 
   MapPairIterator<K, V> pairs() { return begin(); }
 
@@ -344,9 +330,7 @@ public:
 
   MapValueIterator<K, V> values() { return MapValueIterator(begin()); }
 
-  MapValueIterator<K, const V> values() const {
-    return MapValueIterator(begin());
-  }
+  MapValueIterator<K, const V> values() const { return MapValueIterator(begin()); }
 
   V &operator[](const K &key) { return get(key); }
 
@@ -360,8 +344,7 @@ public:
       const K &key = pair.first;
       const V &value = pair.second;
       size_t other_index = other.m_table.index_of(key);
-      if (other_index == -1 ||
-          other.m_table.elems[other_index].pair.second != value) {
+      if (other_index == -1 || other.m_table.elems[other_index].pair.second != value) {
         return false;
       }
     }
@@ -382,9 +365,7 @@ template <typename K, typename V> class MapPairIterator {
 public:
   template <typename M>
   explicit MapPairIterator(const M &map)
-      : MapPairIterator(
-            map.m_table.elems, map.m_table.elems + map.m_table.table_size
-        ) {}
+      : MapPairIterator(map.m_table.elems, map.m_table.elems + map.m_table.table_size) {}
 
   bool at_end() const noexcept { return m_it == m_end; }
 
@@ -412,9 +393,7 @@ public:
 
   MapPairIterator<K, V> end() { return MapPairIterator<K, V>(m_end, m_end); }
 
-  MapPairIterator<K, const V> end() const {
-    return MapPairIterator<K, V>(m_end, m_end);
-  }
+  MapPairIterator<K, const V> end() const { return MapPairIterator<K, V>(m_end, m_end); }
 
   MapPairIterator<K, V> &operator++() {
     next();
@@ -429,13 +408,9 @@ public:
 
   MapPair<K, V> operator*() { return peek(); }
 
-  bool operator==(const MapPairIterator &other) const {
-    return m_it == other.m_it;
-  }
+  bool operator==(const MapPairIterator &other) const { return m_it == other.m_it; }
 
-  bool operator!=(const MapPairIterator &other) const {
-    return m_it != other.m_it;
-  }
+  bool operator!=(const MapPairIterator &other) const { return m_it != other.m_it; }
 
 private:
   MapPairIterator(void *begin, void *end) : m_it(begin), m_end(end) {
@@ -468,9 +443,7 @@ public:
 
   MapValueIterator<K, V> end() { return MapValueIterator(m_pair_it.end()); }
 
-  MapValueIterator<K, const V> end() const {
-    return MapValueIterator(m_pair_it.end());
-  }
+  MapValueIterator<K, const V> end() const { return MapValueIterator(m_pair_it.end()); }
 
   MapValueIterator<K, V> &operator++() {
     next();
@@ -485,13 +458,9 @@ public:
 
   V &operator*() { return peek(); }
 
-  bool operator==(const MapValueIterator &other) const {
-    return m_pair_it == other.m_pair_it;
-  }
+  bool operator==(const MapValueIterator &other) const { return m_pair_it == other.m_pair_it; }
 
-  bool operator!=(const MapValueIterator &other) const {
-    return m_pair_it != other.m_pair_it;
-  }
+  bool operator!=(const MapValueIterator &other) const { return m_pair_it != other.m_pair_it; }
 
 private:
   MapPairIterator<K, V> m_pair_it;
@@ -513,9 +482,7 @@ public:
 
   MapKeyIterator<K, V> end() { return MapKeyIterator(m_pair_it.end()); }
 
-  MapKeyIterator<K, const V> end() const {
-    return MapKeyIterator(m_pair_it.end());
-  }
+  MapKeyIterator<K, const V> end() const { return MapKeyIterator(m_pair_it.end()); }
 
   MapKeyIterator<K, V> &operator++() {
     next();
@@ -530,13 +497,9 @@ public:
 
   const K &operator*() const { return peek(); }
 
-  bool operator==(const MapKeyIterator &other) const {
-    return m_pair_it == other.m_pair_it;
-  }
+  bool operator==(const MapKeyIterator &other) const { return m_pair_it == other.m_pair_it; }
 
-  bool operator!=(const MapKeyIterator &other) const {
-    return m_pair_it != other.m_pair_it;
-  }
+  bool operator!=(const MapKeyIterator &other) const { return m_pair_it != other.m_pair_it; }
 
 private:
   MapPairIterator<K, V> m_pair_it;

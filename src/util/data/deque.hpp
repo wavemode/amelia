@@ -44,8 +44,7 @@ struct chunk_manager {
 
   void grow_chunk_capacity() {
     uint8_t new_capacity = chunk_capacity == 0 ? 4 : chunk_capacity * 2;
-    void **new_chunks =
-        static_cast<void **>(std::malloc(sizeof(void *) * new_capacity));
+    void **new_chunks = static_cast<void **>(std::malloc(sizeof(void *) * new_capacity));
     for (size_t i = 0; i < chunk_count; ++i) {
       new_chunks[i] = chunk_ptr[i];
     }
@@ -58,10 +57,8 @@ struct chunk_manager {
     if (chunk_count == chunk_capacity) {
       grow_chunk_capacity();
     }
-    size_t chunk_size = static_cast<size_t>(16)
-                        << static_cast<size_t>(chunk_count);
-    chunk_ptr[chunk_count] =
-        static_cast<void *>(std::malloc(elem_size * chunk_size));
+    size_t chunk_size = static_cast<size_t>(16) << static_cast<size_t>(chunk_count);
+    chunk_ptr[chunk_count] = static_cast<void *>(std::malloc(elem_size * chunk_size));
     ++chunk_count;
   }
 };
@@ -183,13 +180,9 @@ public:
 
   DequeIterator<T> end() { return DequeIterator<T>(*this, m_size); }
 
-  ConstDequeIterator<T> begin() const {
-    return ConstDequeIterator<T>(*this, 0);
-  }
+  ConstDequeIterator<T> begin() const { return ConstDequeIterator<T>(*this, 0); }
 
-  ConstDequeIterator<T> end() const {
-    return ConstDequeIterator<T>(*this, m_size);
-  }
+  ConstDequeIterator<T> end() const { return ConstDequeIterator<T>(*this, m_size); }
 
   T &operator[](size_t index) { return get(index); }
 
@@ -214,14 +207,11 @@ private:
     if (global_index >= 0) {
       unsigned long long chunk_number = internal::chunk_index(global_index);
       size_t offset = internal::chunk_offset(chunk_number, global_index);
-      return static_cast<T *>(m_positive_chunks.get_chunk(chunk_number)) +
-             offset;
+      return static_cast<T *>(m_positive_chunks.get_chunk(chunk_number)) + offset;
     } else {
-      unsigned long long chunk_number =
-          internal::chunk_index(-1LL - global_index);
+      unsigned long long chunk_number = internal::chunk_index(-1LL - global_index);
       size_t offset = internal::chunk_offset(chunk_number, -1LL - global_index);
-      return static_cast<T *>(m_negative_chunks.get_chunk(chunk_number)) +
-             offset;
+      return static_cast<T *>(m_negative_chunks.get_chunk(chunk_number)) + offset;
     }
   }
 
@@ -232,18 +222,15 @@ private:
         m_positive_chunks.add_chunk();
       }
       size_t offset = internal::chunk_offset(chunk_number, global_index);
-      T *item_ptr =
-          static_cast<T *>(m_positive_chunks.get_chunk(chunk_number)) + offset;
+      T *item_ptr = static_cast<T *>(m_positive_chunks.get_chunk(chunk_number)) + offset;
       return item_ptr;
     } else {
-      unsigned long long chunk_number =
-          internal::chunk_index(-1LL - global_index);
+      unsigned long long chunk_number = internal::chunk_index(-1LL - global_index);
       while (chunk_number >= m_negative_chunks.chunk_count) {
         m_negative_chunks.add_chunk();
       }
       size_t offset = internal::chunk_offset(chunk_number, -1LL - global_index);
-      T *item_ptr =
-          static_cast<T *>(m_negative_chunks.get_chunk(chunk_number)) + offset;
+      T *item_ptr = static_cast<T *>(m_negative_chunks.get_chunk(chunk_number)) + offset;
       return item_ptr;
     }
   }
@@ -283,8 +270,7 @@ private:
 
 template <typename T> class DequeIterator {
 public:
-  DequeIterator(Deque<T> &deque, size_t index)
-      : m_deque(&deque), m_index(index) {}
+  DequeIterator(Deque<T> &deque, size_t index) : m_deque(&deque), m_index(index) {}
 
   T &peek() { return m_deque->get(m_index); }
 
@@ -303,9 +289,7 @@ public:
     return m_deque == other.m_deque && m_index == other.m_index;
   }
 
-  bool operator!=(const DequeIterator &other) const {
-    return !(*this == other);
-  }
+  bool operator!=(const DequeIterator &other) const { return !(*this == other); }
 
   DequeIterator &operator++() {
     next();
@@ -329,16 +313,13 @@ private:
 
 template <typename T> class ConstDequeIterator {
 public:
-  ConstDequeIterator(const Deque<T> &deque, size_t index)
-      : m_deque(&deque), m_index(index) {}
+  ConstDequeIterator(const Deque<T> &deque, size_t index) : m_deque(&deque), m_index(index) {}
 
   const T &peek() const { return m_deque->get(m_index); }
 
   const T &next() {
     if (at_end()) {
-      throw_runtime_error(
-          "Attempted to advance ConstDequeIterator past the end"
-      );
+      throw_runtime_error("Attempted to advance ConstDequeIterator past the end");
     }
     const T &item = peek();
     ++m_index;
@@ -351,9 +332,7 @@ public:
     return m_deque == other.m_deque && m_index == other.m_index;
   }
 
-  bool operator!=(const ConstDequeIterator &other) const {
-    return !(*this == other);
-  }
+  bool operator!=(const ConstDequeIterator &other) const { return !(*this == other); }
 
   ConstDequeIterator &operator++() {
     next();
