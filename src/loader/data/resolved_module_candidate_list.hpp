@@ -1,6 +1,7 @@
 #pragma once
 
 #include "loader/data/module_resolution_result.hpp"
+#include "util/data/box.hpp"
 #include "util/data/set.hpp"
 #include "util/data/text.hpp"
 

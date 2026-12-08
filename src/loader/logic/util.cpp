@@ -9,11 +9,11 @@
 namespace amelia {
 
 [[noreturn]] void throw_error_at_node_id(
-    const ModuleFileContents &module_file_contents, NodeId node_id, Text message
+    const ModuleFileContents &module_file_contents, NodeId node_id, String &&message
 ) {
   const auto &node = module_file_contents.ast.get_node(node_id);
   const auto &token = module_file_contents.tokens.get_token(node.start_token());
-  throw LoaderError(token.location, String(message));
+  throw LoaderError(token.location, move(message));
 }
 
 bool is_module_within_scope(const ModuleName &importer, const ModuleName &scope) {

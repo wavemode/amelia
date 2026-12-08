@@ -1,7 +1,8 @@
 #pragma once
 
-#include "loader/data/module_file_details.hpp"
+#include "loader/data/loaded_declaration_visibility.hpp"
 #include "loader/data/module_resolution_state.hpp"
+#include "loader/data/named_import_details.hpp"
 #include "loader/data/resolved_import_details.hpp"
 #include "source/data/module_name.hpp"
 #include "util/data/map.hpp"
@@ -9,21 +10,25 @@
 namespace amelia {
 
 struct LoadedSubmoduleDecl;
+struct ModuleFileDetails;
+struct LoadedModuleBody;
+struct LoadedTopLevelDecl;
 
 struct ModuleResolutionResult : Dynamic {
   ModuleResolutionResult(ConstRef<ModuleFileDetails> file, ConstRef<LoadedModuleBody> body)
       : file(file), body(body) {}
-
   ConstRef<ModuleFileDetails> file;
   ConstRef<LoadedModuleBody> body;
   LoadedDeclarationVisibility visibility;
+  Map<String, Ref<ModuleResolutionResult>> submodules;
 
   Map<String, List<ConstRef<LoadedTopLevelDecl>>> decls;
-  List<ImportDetails> imports;
-  Map<String, ImportDetails> named_imports;
+  Map<String, NamedImportDetails> named_imports;
+
   Map<String, ResolvedImportDetails> resolved_imports;
 
   Map<ModuleName, Ref<ModuleResolutionResult>> lookup_cache;
+
   Option<Ref<ModuleResolutionResult>> cached_parent;
   Option<ConstRef<LoadedSubmoduleDecl>> parent_submodule_decl;
 

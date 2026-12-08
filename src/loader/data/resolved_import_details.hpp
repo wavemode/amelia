@@ -4,12 +4,12 @@
 
 namespace amelia {
 
-struct ImportDetails;
 struct ModuleResolutionResult;
+class String;
 
 struct ResolvedImportDetails {
-  Ref<ImportDetails> details;
   Ref<ModuleResolutionResult> target_module;
+  Option<ConstRef<String>> name;
 };
 
 } // namespace amelia

@@ -6,13 +6,13 @@ namespace amelia {
 
 struct LoadedDeclarationVisibility;
 struct ModuleName;
-class Text;
+class String;
 struct ModuleFileContents;
 
 using NodeId = int32_t;
 
 [[noreturn]] void throw_error_at_node_id(
-    const ModuleFileContents &module_file_contents, NodeId node_id, Text message
+    const ModuleFileContents &module_file_contents, NodeId node_id, String &&message
 );
 
 bool is_module_within_scope(const ModuleName &importer, const ModuleName &scope);

@@ -1,7 +1,7 @@
 #include "module_files.hpp"
 
 #include "lexer/data/lexer.hpp"
-#include "loader/data/import_details.hpp"
+#include "loader/data/import_decl_details.hpp"
 #include "loader/data/loaded_import_decl.hpp"
 #include "loader/data/loaded_item_decl.hpp"
 #include "loader/data/loaded_module_import_decl.hpp"
@@ -19,7 +19,6 @@
 #include "util/interface/file_loader.hpp"
 
 namespace amelia {
-
 namespace {
 
 Option<Box<ModuleFileContents>> read_module_file(IFileLoader &file_loader, const FilePath &path) {
@@ -312,16 +311,16 @@ Box<LoadedWildcardImportDecl> build_wildcard_import_decl(
     NodeId node_id,
     const ModuleFileContents &module_file_contents
 ) {
-  List<String> hidden_items;
+  Set<String> hidden_items;
   const auto &node = module_file_contents.ast.get_node(node_id).as_ImportDeclNode();
 
   if (node.hiding_clause.has_value()) {
     const auto &hiding_clause_node =
         module_file_contents.ast.get_node(node.hiding_clause.value()).as_ImportHidingClauseNode();
     for (NodeId hidden_item_node_id : hiding_clause_node.hidden_items) {
-      get_identifier_text(
-          hidden_items.emplace_back(), module_file_contents.ast, hidden_item_node_id
-      );
+      String hidden_name;
+      get_identifier_text(hidden_name, module_file_contents.ast, hidden_item_node_id);
+      hidden_items.add(move(hidden_name));
     }
   }
 
@@ -517,20 +516,18 @@ Box<LoadedTopLevelModuleBody> build_top_level_module_body(
   );
 }
 
-} // namespace
-
 void gather_imports(
-    List<ImportDetails> &output,
+    List<ImportDeclDetails> &output,
     const ModuleFileContents &module_file,
     const LoadedModuleBody &module
 ) {
   for (const auto &import_decl : module.import_decls) {
-    output.push_back(ImportDetails{module_file, *import_decl});
+    output.push_back(ImportDeclDetails{module_file, *import_decl});
   }
 }
 
 void gather_all_imports_in_file(
-    List<ImportDetails> &output,
+    List<ImportDeclDetails> &output,
     const ModuleFileContents &file_contents,
     const LoadedModuleBody &module
 ) {
@@ -541,6 +538,8 @@ void gather_all_imports_in_file(
     }
   }
 }
+
+} // namespace
 
 void load_module_files(
     IFileLoader &file_loader,
@@ -572,7 +571,7 @@ void load_module_files(
           auto &file_details_ref = *file_details;
           loaded_files.set(working_file_path, move(file_details));
 
-          List<ImportDetails> imports;
+          List<ImportDeclDetails> imports;
           gather_all_imports_in_file(imports, *file_details_ref.contents, *file_details_ref.body);
           for (const auto &import : imports) {
             load_module_files(

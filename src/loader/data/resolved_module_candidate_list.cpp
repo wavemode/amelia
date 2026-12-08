@@ -1,5 +1,7 @@
 #include "resolved_module_candidate_list.hpp"
 
+#include "loader/data/module_file_details.hpp"
+
 namespace amelia {
 
 void ResolvedModuleCandidateList::add_module(Box<ModuleResolutionResult> module) {

@@ -1,21 +1,20 @@
 #pragma once
 
-namespace amelia {
+#include "loader/data/module_file_details.hpp"
+#include "source/data/module_name.hpp"
+#include "util/data/file_path.hpp"
 
-struct LoadedModuleBody;
-struct ImportDetails;
-struct ModuleFileContents;
-struct LoaderSettings;
-struct FilePath;
-struct ModuleFileDetails;
-struct LoaderResult;
-struct IFileLoader;
-struct ModuleName;
+namespace amelia {
 
 template <typename T> class Set;
 template <typename K, typename V> class Map;
 template <typename T> class Box;
-template <typename T> class List;
+
+struct IFileLoader;
+struct LoadedModuleBody;
+struct ImportDeclDetails;
+struct ModuleFileContents;
+struct LoaderSettings;
 
 void load_module_files(
     IFileLoader &file_loader,
@@ -23,18 +22,6 @@ void load_module_files(
     Map<FilePath, Box<ModuleFileDetails>> &loaded_files,
     const LoaderSettings &settings,
     const ModuleName &module_name
-);
-
-void gather_imports(
-    List<ImportDetails> &output,
-    const ModuleFileContents &module_file,
-    const LoadedModuleBody &module
-);
-
-void gather_all_imports_in_file(
-    List<ImportDetails> &output,
-    const ModuleFileContents &file_contents,
-    const LoadedModuleBody &module
 );
 
 } // namespace amelia

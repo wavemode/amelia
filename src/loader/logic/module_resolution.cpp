@@ -1,23 +1,25 @@
+#include "module_resolution.hpp"
 
-
-#include "loader/data/import_details.hpp"
+#include "loader/data/loaded_import_decl.hpp"
 #include "loader/data/loaded_item_decl.hpp"
 #include "loader/data/loaded_module_import_decl.hpp"
 #include "loader/data/loaded_named_import_decl.hpp"
 #include "loader/data/loaded_submodule_decl.hpp"
 #include "loader/data/loaded_top_level_decl.hpp"
+#include "loader/data/loaded_top_level_module_body.hpp"
 #include "loader/data/loaded_variable_decl.hpp"
+#include "loader/data/loaded_wildcard_import_decl.hpp"
 #include "loader/data/loader_error.hpp"
+#include "loader/data/module_file_details.hpp"
 #include "loader/data/module_resolution_result.hpp"
 #include "loader/data/resolved_module_candidate_list.hpp"
-#include "loader/logic/module_files.hpp"
 #include "loader/logic/util.hpp"
+#include "module_files.hpp"
 #include "source/data/module_name.hpp"
 #include "source/logic/util.hpp"
 #include "util/data/box.hpp"
 #include "util/data/list.hpp"
 #include "util/data/map.hpp"
-#include "util/data/text_utils.hpp"
 
 namespace amelia {
 
@@ -103,9 +105,9 @@ bool module_is_visible_to_importer(
 ModuleResolutionResult &lookup_imported_module(
     Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     ModuleResolutionResult &importer,
-    const ImportDetails &import
+    const LoadedImportDecl &import_decl
 ) {
-  const auto &target_module_name = import.decl->module_name;
+  const auto &target_module_name = import_decl.module_name;
 
   if (auto cached_lookup = importer.lookup_cache.find(target_module_name);
       cached_lookup.has_value()) {
@@ -117,7 +119,7 @@ ModuleResolutionResult &lookup_imported_module(
     String error_message = "Module '";
     target_module_name.to_string(error_message);
     error_message.append("' not found");
-    throw_error_at_node_id(*importer.file->contents, import.decl->node_id, move(error_message));
+    throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
   }
 
   auto &found_modules_list = *found_modules.value();
@@ -147,7 +149,7 @@ ModuleResolutionResult &lookup_imported_module(
       location_to_string(error_message, loc);
     }
     error_message.append(')');
-    throw_error_at_node_id(*importer.file->contents, import.decl->node_id, move(error_message));
+    throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
   }
 
   if (visible_modules.size() > 1) {
@@ -163,7 +165,7 @@ ModuleResolutionResult &lookup_imported_module(
       location_to_string(error_message, loc);
     }
     error_message.append(')');
-    throw_error_at_node_id(*importer.file->contents, import.decl->node_id, move(error_message));
+    throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
   }
 
   auto &target_module = *visible_modules[0];
@@ -171,7 +173,34 @@ ModuleResolutionResult &lookup_imported_module(
   return target_module;
 }
 
-void build_resolved_module_details(
+void populate_module_visibility(ModuleResolutionResult &module) {
+  if (module.body->is<LoadedTopLevelModuleBody>()) {
+    const auto &top_level_body = module.body->as<LoadedTopLevelModuleBody>();
+    if (top_level_body.name_decl.has_value()) {
+      module.visibility = top_level_body.name_decl.value()->visibility;
+    }
+  } else {
+    const auto &submodule_body = module.body->as<LoadedSubmoduleBody>();
+    module.visibility = submodule_body.decl_visibility;
+  }
+}
+
+void add_submodule(ModuleResolutionResult &parent_module, ModuleResolutionResult &submodule) {
+  const auto &submodule_name = submodule.body->name.short_name();
+  if (parent_module.submodules.has(submodule_name)) {
+    String error_message("Duplicate submodule '");
+    error_message.append(submodule_name);
+    error_message.append("' in module '");
+    parent_module.body->name.to_string(error_message);
+    error_message.append("'");
+
+    throw LoaderError(module_location(submodule), move(error_message));
+  }
+
+  parent_module.submodules.set(submodule_name, submodule);
+}
+
+ModuleResolutionResult &build_resolved_module_details(
     Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     const ModuleFileDetails &module_file_details,
     const LoadedModuleBody &module_body,
@@ -194,14 +223,25 @@ void build_resolved_module_details(
   for (const auto &decl : module_body.top_level_decls) {
     if (decl->is<LoadedSubmoduleDecl>()) {
       const auto &submodule_decl = decl->as<LoadedSubmoduleDecl>();
-      build_resolved_module_details(
-          resolved_modules, module_file_details, *submodule_decl.body, result_ref, submodule_decl
+      add_submodule(
+          result_ref,
+          build_resolved_module_details(
+              resolved_modules,
+              module_file_details,
+              *submodule_decl.body,
+              result_ref,
+              submodule_decl
+          )
       );
     }
   }
+
+  populate_module_visibility(result_ref);
+
+  return result_ref;
 }
 
-void build_resolved_module_detail_mapping(
+void build_resolved_module_mapping(
     Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     const Map<FilePath, Box<ModuleFileDetails>> &loaded_files
 ) {
@@ -210,135 +250,201 @@ void build_resolved_module_detail_mapping(
   }
 }
 
-void populate_resolved_module_detail_visibility(
-    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules
-) {
-  for (auto &resolved_modules_list : resolved_modules.values()) {
-    for (auto &resolved_module : resolved_modules_list) {
-      if (resolved_module->body->is<LoadedTopLevelModuleBody>()) {
-        const auto &top_level_body = resolved_module->body->as<LoadedTopLevelModuleBody>();
-        if (top_level_body.name_decl.has_value()) {
-          resolved_module->visibility = top_level_body.name_decl.value()->visibility;
-        }
-      } else {
-        const auto &submodule_body = resolved_module->body->as<LoadedSubmoduleBody>();
-        resolved_module->visibility = submodule_body.decl_visibility;
+void populate_decls(ModuleResolutionResult &module) {
+  for (const auto &decl : module.body->top_level_decls) {
+    if (decl->is<LoadedSubmoduleDecl>()) {
+      const auto &submodule_decl = decl->as<LoadedSubmoduleDecl>();
+      auto &decl_list = module.decls.get_or_default(submodule_decl.body->name.short_name(), {});
+      decl_list.push_back(submodule_decl);
+    } else if (decl->is<LoadedItemDecl>()) {
+      const auto &item_decl = decl->as<LoadedItemDecl>();
+      auto &decl_list = module.decls.get_or_default(item_decl.name, {});
+      decl_list.push_back(item_decl);
+    } else if (decl->is<LoadedVariableDecl>()) {
+      const auto &variable_decl = decl->as<LoadedVariableDecl>();
+      for (const auto &name : variable_decl.names) {
+        auto &decl_list = module.decls.get_or_default(name, {});
+        decl_list.push_back(variable_decl);
       }
+    } else {
+      throw_runtime_error("unreachable");
     }
   }
 }
 
-void populate_resolved_module_detail_decls(
-    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules
+NamedImportDetails &add_named_import(
+    ModuleResolutionResult &module,
+    const String &imported_name,
+    Option<ConstRef<String>> target_name,
+    const LoadedImportDecl &import_decl
 ) {
-  for (auto &resolved_modules_list : resolved_modules.values()) {
-    for (auto &resolved_module : resolved_modules_list) {
-      for (const auto &decl : resolved_module->body->top_level_decls) {
-        if (decl->is<LoadedSubmoduleDecl>()) {
-          const auto &submodule_decl = decl->as<LoadedSubmoduleDecl>();
-          auto &decl_list =
-              resolved_module->decls.get_or_default(submodule_decl.body->name.short_name(), {});
-          decl_list.push_back(submodule_decl);
-        } else if (decl->is<LoadedItemDecl>()) {
-          const auto &item_decl = decl->as<LoadedItemDecl>();
-          auto &decl_list = resolved_module->decls.get_or_default(item_decl.name, {});
-          decl_list.push_back(item_decl);
-        } else if (decl->is<LoadedVariableDecl>()) {
-          const auto &variable_decl = decl->as<LoadedVariableDecl>();
-          for (const auto &name : variable_decl.names) {
-            auto &decl_list = resolved_module->decls.get_or_default(name, {});
-            decl_list.push_back(variable_decl);
-          }
-        } else {
-          // unreachable
-          throw_not_implemented();
-        }
-      }
-    }
+  if (module.named_imports.has(imported_name)) {
+    String error_message("Conflicting import of name '");
+    error_message.append(imported_name);
+    error_message.append('\'');
+    throw_error_at_node_id(*module.file->contents, import_decl.node_id, move(error_message));
   }
+
+  return module.named_imports.set(imported_name, {import_decl, imported_name, target_name});
 }
 
-void populate_resolved_module_detail_imports(
-    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules
-) {
-  for (auto &resolved_modules_list : resolved_modules.values()) {
-    for (auto &resolved_module : resolved_modules_list) {
-      List<ImportDetails> unresolved_imports;
-      gather_imports(unresolved_imports, *resolved_module->file->contents, *resolved_module->body);
-      for (const auto &import : unresolved_imports) {
-        if (import.decl->is<LoadedNamedImportDecl>()) {
-          for (const auto &item : import.decl->as<LoadedNamedImportDecl>().items) {
-            const String &name = item.alias.has_value() ? item.alias.value() : item.name;
-            if (resolved_module->named_imports.has(name)) {
-              String error_message = "Duplicate imported name '";
-              error_message.append(name);
-              error_message.append('\'');
-              throw_error_at_node_id(
-                  *resolved_module->file->contents, import.decl->node_id, move(error_message)
-              );
-            }
-            resolved_module->named_imports.set(name, import);
-          }
-        } else if (import.decl->is<LoadedModuleImportDecl>()) {
-          const auto &module_import_decl = import.decl->as<LoadedModuleImportDecl>();
-          const String &name = module_import_decl.alias.has_value()
-                                   ? module_import_decl.alias.value()
-                                   : module_import_decl.module_name.short_name();
-          if (resolved_module->named_imports.has(name)) {
-            String error_message = "Duplicate imported name '";
-            error_message.append(name);
-            error_message.append('\'');
-            throw_error_at_node_id(
-                *resolved_module->file->contents, import.decl->node_id, move(error_message)
-            );
-          }
-          resolved_module->named_imports.set(name, import);
-        } else {
-          resolved_module->wildcard_imports.push_back(import);
-        }
-      }
-    }
-  }
-}
+void populate_names(
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &module
+);
 
 void resolve_wildcard_import(
     Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
-    ModuleResolutionResult &importer,
-    ImportDetails &import
+    ModuleResolutionResult &module,
+    const LoadedImportDecl &import_decl
 ) {
-  throw_not_implemented();
+  auto &target_module = lookup_imported_module(resolved_modules, module, import_decl);
+
+  if (target_module.state == ModuleResolutionState::NAME_POPULATION_IN_PROGRESS) {
+    String error_message("Wildcard import of module '");
+    import_decl.module_name.to_string(error_message);
+    error_message.append("' is circular");
+    throw_error_at_node_id(*module.file->contents, import_decl.node_id, move(error_message));
+  }
+
+  if (target_module.state == ModuleResolutionState::NEW) {
+    populate_names(resolved_modules, target_module);
+  }
+
+  const auto &hidden_items = import_decl.as<LoadedWildcardImportDecl>().hidden_items;
+  for (const auto &[name, decl_list] : target_module.decls) {
+    if (hidden_items.has(name)) {
+      continue;
+    }
+
+    bool any_visible = false;
+    for (const auto &decl : decl_list) {
+      if (is_visible_to_module(module.body->name, decl->visibility)) {
+        any_visible = true;
+        break;
+      }
+    }
+
+    if (any_visible) {
+      auto &added_import = add_named_import(module, name, name, import_decl);
+      added_import.state = ModuleImportState::RESOLVED;
+      module.resolved_imports.set(name, {target_module, name});
+    }
+  }
+}
+
+void populate_imported_names(
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &module
+) {
+  for (auto &import_decl : module.body->import_decls) {
+    if (import_decl->is<LoadedWildcardImportDecl>()) {
+      resolve_wildcard_import(resolved_modules, module, *import_decl);
+    } else if (import_decl->is<LoadedModuleImportDecl>()) {
+      const auto &module_import_decl = import_decl->as<LoadedModuleImportDecl>();
+      const String &imported_name = module_import_decl.alias.has_value()
+                                        ? module_import_decl.alias.value()
+                                        : module_import_decl.module_name.short_name();
+      add_named_import(module, imported_name, {}, *import_decl);
+    } else {
+      const auto &named_import_decl = import_decl->as<LoadedNamedImportDecl>();
+      for (const auto &item : named_import_decl.items) {
+        const String &imported_name = item.alias.has_value() ? item.alias.value() : item.name;
+        add_named_import(module, imported_name, item.name, *import_decl);
+      }
+    }
+  }
+}
+
+void populate_names(
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &module
+) {
+  module.state = ModuleResolutionState::NAME_POPULATION_IN_PROGRESS;
+  populate_decls(module);
+  populate_imported_names(resolved_modules, module);
+  module.state = ModuleResolutionState::NAME_POPULATION_COMPLETE;
+}
+
+void populate_all_names(Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules) {
+  for (auto &resolved_modules_list : resolved_modules.values()) {
+    for (auto &module : resolved_modules_list) {
+      if (module->state == ModuleResolutionState::NEW) {
+        populate_names(resolved_modules, *module);
+      }
+    }
+  }
 }
 
 void resolve_named_import(
     Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
-    ModuleResolutionResult &importer,
-    ImportDetails &import
+    ModuleResolutionResult &module,
+    NamedImportDetails &import
 ) {
-  throw_not_implemented();
-}
+  import.state = ModuleImportState::RESOLUTION_IN_PROGRESS;
 
-void resolve_wildcard_imports(
-    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &importer
-) {
-  importer.state = ModuleResolutionState::WILDCARD_IMPORT_IN_PROGRESS;
+  auto &target_module = lookup_imported_module(resolved_modules, module, import.decl);
 
-  for (auto &import : importer.wildcard_imports) {
-    resolve_wildcard_import(resolved_modules, importer, import);
+  if (import.target_name.has_value()) {
+    const String &target_name = import.target_name.value();
+
+    if (!target_module.decls.has(target_name)) {
+      auto named_import_in_target = target_module.named_imports.find(target_name);
+      if (named_import_in_target.has_value()) {
+        auto &target_import = *named_import_in_target.value();
+
+        if (target_import.state == ModuleImportState::RESOLUTION_IN_PROGRESS) {
+          String error_message("Import of name '");
+          error_message.append(target_name);
+          error_message.append("' from module '");
+          target_module.body->name.to_string(error_message);
+          error_message.append("' is circular");
+          throw_error_at_node_id(*module.file->contents, import.decl->node_id, move(error_message));
+        }
+
+        if (target_import.state == ModuleImportState::NEW) {
+          resolve_named_import(resolved_modules, target_module, target_import);
+        }
+      } else {
+        String error_message("Name '");
+        error_message.append(target_name);
+        error_message.append("' not found in module '");
+        target_module.body->name.to_string(error_message);
+        error_message.append("'");
+        throw_error_at_node_id(*module.file->contents, import.decl->node_id, move(error_message));
+      }
+    }
+
+    module.resolved_imports.set(import.imported_name, {target_module, target_name});
+
+  } else {
+    module.resolved_imports.set(import.imported_name, {target_module, {}});
   }
 
-  importer.state = ModuleResolutionState::WILDCARD_IMPORTS_RESOLVED;
+  import.state = ModuleImportState::RESOLVED;
 }
 
-void resolve_named_imports(
-    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &importer
-) {
-  for (auto &import : importer.named_imports.values()) {
-    resolve_named_import(resolved_modules, importer, import);
+void resolve_all_imports(Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules) {
+  for (auto &resolved_modules_list : resolved_modules.values()) {
+    for (auto &module : resolved_modules_list) {
+      if (module->state == ModuleResolutionState::NAME_POPULATION_COMPLETE) {
+        for (auto &import : module->named_imports.values()) {
+          if (import.state != ModuleImportState::RESOLVED) {
+            resolve_named_import(resolved_modules, *module, import);
+          }
+        }
+        module->state = ModuleResolutionState::RESOLVED;
+      }
+    }
   }
-
-  importer.state = ModuleResolutionState::RESOLVED;
 }
 
 } // namespace
+
+void resolve_modules(
+    Map<ModuleName, ResolvedModuleCandidateList> &output,
+    const Map<FilePath, Box<ModuleFileDetails>> &loaded_files
+) {
+  build_resolved_module_mapping(output, loaded_files);
+  populate_all_names(output);
+  resolve_all_imports(output);
+}
 
 } // namespace amelia
