@@ -6,9 +6,13 @@
 
 namespace amelia {
 
+class Serialize;
+
 struct LoadedDeclarationVisibility {
   DeclarationVisibility visibility = DeclarationVisibility::Default;
   Option<ModuleName> scope;
 };
+
+Serialize serialize_loaded_declaration_visibility(const LoadedDeclarationVisibility &visibility);
 
 } // namespace amelia

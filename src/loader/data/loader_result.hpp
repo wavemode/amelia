@@ -9,9 +9,13 @@
 
 namespace amelia {
 
+class Serialize;
+
 struct LoaderResult {
   Map<ModuleName, ResolvedModuleCandidateList> modules;
   Map<FilePath, Box<ModuleFileDetails>> files;
 };
+
+Serialize serialize_loader_result(const LoaderResult &result);
 
 } // namespace amelia

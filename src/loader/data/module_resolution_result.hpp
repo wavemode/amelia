@@ -13,6 +13,7 @@ struct LoadedSubmoduleDecl;
 struct ModuleFileDetails;
 struct LoadedModuleBody;
 struct LoadedTopLevelDecl;
+class Serialize;
 
 struct ModuleResolutionResult : Dynamic {
   ModuleResolutionResult(ConstRef<ModuleFileDetails> file, ConstRef<LoadedModuleBody> body)
@@ -35,5 +36,7 @@ struct ModuleResolutionResult : Dynamic {
   ModuleResolutionState state = ModuleResolutionState::NEW;
   bool is_parent_cached = false;
 };
+
+Serialize serialize_module_resolution_result(const ModuleResolutionResult &result);
 
 } // namespace amelia
