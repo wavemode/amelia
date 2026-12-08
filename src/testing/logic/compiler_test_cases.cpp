@@ -69,8 +69,12 @@ void update_file_expected_output(
 } // namespace
 
 void collect_test_cases(
-    IFilesystemWalker &filesystem_walker, IFileLoader &file_loader, IPrinter &printer,
-    IEnvironmentReader &env_reader, CompilerTestCaseCollection &output, Text root_directory
+    IFilesystemWalker &filesystem_walker,
+    IFileLoader &file_loader,
+    IPrinter &printer,
+    IEnvironmentReader &env_reader,
+    CompilerTestCaseCollection &output,
+    Text root_directory
 ) {
   String test_case_filter;
   env_reader.get_env(test_case_filter, String("AMELIA_TEST_CASE_FILTER"));
@@ -103,8 +107,11 @@ void collect_test_cases(
 }
 
 bool execute_test_case(
-    ITestCaseRunner &test_case_runner, IFileWriter &file_writer, IPrinter &printer,
-    CompilerTestExecutionOutcome &outcome, const CompilerTestCase &test_case,
+    ITestCaseRunner &test_case_runner,
+    IFileWriter &file_writer,
+    IPrinter &printer,
+    CompilerTestExecutionOutcome &outcome,
+    const CompilerTestCase &test_case,
     const CompilerTestExecutionContext &context
 ) {
   bool success = true;

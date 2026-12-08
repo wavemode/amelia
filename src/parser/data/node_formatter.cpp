@@ -941,11 +941,6 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
   case NodeType::ImportItemWildcardNode: {
     break;
   }
-  case NodeType::ImportHiddenItemNode: {
-    const auto &n = node.as_ImportHiddenItemNode();
-    print_node_field(out, "name", n.name);
-    break;
-  }
   case NodeType::ImportHidingClauseNode: {
     const auto &n = node.as_ImportHidingClauseNode();
     print_node_field(out, "hidden_items", n.hidden_items);

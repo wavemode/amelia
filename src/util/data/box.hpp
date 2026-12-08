@@ -20,6 +20,16 @@ public:
 
   ~Box() { delete m_obj; }
 
+  template <typename U> static Box<T> downcast(Box<U> &&other) {
+    T *downcasted = dynamic_cast<T *>(other.m_obj);
+    if (downcasted == nullptr) {
+      throw_runtime_error("Failed to downcast Box");
+    }
+    Box<T> result(downcasted);
+    other.m_obj = nullptr;
+    return result;
+  }
+
   bool is_null() const { return m_obj == nullptr; }
 
   Box<T> &operator=(const Box<T> &other) = delete;

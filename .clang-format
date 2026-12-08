@@ -10,3 +10,5 @@ BreakAfterReturnType: None
 PenaltyReturnTypeOnItsOwnLine: 10000
 PackArguments:
   BinPack: OnePerLine
+PackParameters:
+  BinPack: OnePerLine

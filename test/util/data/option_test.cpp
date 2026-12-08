@@ -46,5 +46,8 @@ TEST_CASE("general usage") {
   Option<int *> opt3 = &*opt2;
   **opt3 = 40;
   REQUIRE(opt2.value() == 40);
+
+  opt2.clear();
+  REQUIRE(!opt2.has_value());
 }
 TEST_SUITE_END();

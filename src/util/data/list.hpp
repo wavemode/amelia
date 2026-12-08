@@ -50,7 +50,13 @@ public:
 
   size_t size() const noexcept { return m_size; }
 
-  void push_back(T value) {
+  void push_back(const T &value) {
+    ensure_capacity(m_size + 1);
+    initialize(m_size, value);
+    ++m_size;
+  }
+
+  void push_back(T &&value) {
     ensure_capacity(m_size + 1);
     initialize(m_size, move(value));
     ++m_size;

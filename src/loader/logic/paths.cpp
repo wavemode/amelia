@@ -1,4 +1,4 @@
-#include "path_ops.hpp"
+#include "paths.hpp"
 
 #include "util/data/abstract_string.hpp"
 #include "util/data/list.hpp"
@@ -25,8 +25,7 @@ Text directory_name(Text path) {
     return "/";
   }
   return TextUtils::trim_right(
-      TextUtils::head_bytes(path, slash_positions[slash_positions.size() - 1]),
-      "/"
+      TextUtils::head_bytes(path, slash_positions[slash_positions.size() - 1]), "/"
   );
 }
 

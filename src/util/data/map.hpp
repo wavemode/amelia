@@ -104,8 +104,7 @@ template <typename K, typename V> struct hash_map_table {
     for (size_t i = 0; i < table_size; ++i) {
       hash_map_table_element<K, V> &table_elem = elems[i];
       if (is_first_bit_set_to_1(table_elem.hash)) {
-        // this slot is in use, so we need to insert this element into the new
-        // table
+        // this slot is in use, so we need to insert this element into the new table
         new_table.put_with_hash(
             set_2_highest_bits_to_00(table_elem.hash),
             move(table_elem.pair.first),
@@ -117,12 +116,12 @@ template <typename K, typename V> struct hash_map_table {
     *this = move(new_table);
   }
 
-  V &put(K &&key, V &&value) {
+  V &put(K &&key, V &&value, bool overwrite = true) {
     uint64_t hash = set_2_highest_bits_to_00(amelia::hash(key));
-    return put_with_hash(hash, move(key), move(value));
+    return put_with_hash(hash, move(key), move(value), overwrite);
   }
 
-  V &put_with_hash(uint64_t hash, K &&key, V &&value) {
+  V &put_with_hash(uint64_t hash, K &&key, V &&value, bool overwrite = true) {
     if (remaining_elems == 0) {
       grow();
     }
@@ -140,8 +139,11 @@ template <typename K, typename V> struct hash_map_table {
       // check if the key of the table element matches the key we're inserting
       uint64_t table_elem_hash = set_2_highest_bits_to_00(table_elem.hash);
       if (table_elem_hash == hash && table_elem.pair.first == key) {
-        // the keys match, so we can simply update the value and return
-        table_elem.pair.second = move(value);
+        // the keys match, so we can return immediately.
+        // if overwrite is true, update the existing value.
+        if (overwrite) {
+          table_elem.pair.second = move(value);
+        }
         return table_elem.pair.second;
       }
 
@@ -266,6 +268,8 @@ public:
 
   V &set(const K &key, V value) override { return m_table.put(K(key), move(value)); }
 
+  V &get_or_default(const K &key, V value) { return m_table.put(K(key), move(value), false); }
+
   V &get(const K &key) override {
     int64_t index = m_table.index_of(key);
     if (index == -1) {
@@ -287,7 +291,7 @@ public:
     if (index == -1) {
       return None();
     }
-    return Some(Ref(m_table.elems[index].pair.second));
+    return Some(Ref<V>(m_table.elems[index].pair.second));
   }
 
   Option<ConstRef<V>> find(const K &key) const {
@@ -295,7 +299,7 @@ public:
     if (index == -1) {
       return None();
     }
-    return Some(ConstRef(static_cast<const V &>(m_table.elems[index].pair.second)));
+    return Some(ConstRef<V>(static_cast<const V &>(m_table.elems[index].pair.second)));
   }
 
   void remove(const K &key) override { m_table.remove(key); }

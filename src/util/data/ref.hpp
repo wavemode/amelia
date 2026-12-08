@@ -22,15 +22,22 @@ public:
   bool operator==(const Ref<T> &other) const { return m_ref == other.m_ref; }
   bool operator!=(const Ref<T> &other) const { return m_ref != other.m_ref; }
 
-  uint64_t hash_code() const { return hash(static_cast<uintptr_t>(m_ref)); }
+  uint64_t hash_code() const { return hash(reinterpret_cast<uintptr_t>(m_ref)); }
+
+  static Ref<T> invalid() { return Ref<T>(); }
+
+  bool is_valid() const { return m_ref != nullptr; }
 
 private:
+  Ref() : m_ref(nullptr) {}
   T *m_ref;
 };
 
 template <typename T> class ConstRef {
 public:
   ConstRef(const T &value) : m_ref(&value) {}
+  ConstRef(Ref<T> ref) : m_ref(&*ref) {}
+  ConstRef(Ref<const T> ref) : m_ref(&*ref) {}
 
   const T &get() const { return *m_ref; }
 
@@ -41,9 +48,14 @@ public:
   bool operator==(const ConstRef<T> &other) const { return m_ref == other.m_ref; }
   bool operator!=(const ConstRef<T> &other) const { return m_ref != other.m_ref; }
 
-  uint64_t hash_code() const { return hash(static_cast<uintptr_t>(m_ref)); }
+  uint64_t hash_code() const { return hash(reinterpret_cast<uintptr_t>(m_ref)); }
+
+  static ConstRef<T> invalid() { return ConstRef<T>(); }
+
+  bool is_valid() const { return m_ref != nullptr; }
 
 private:
+  explicit ConstRef() : m_ref(nullptr) {}
   const T *m_ref;
 };
 

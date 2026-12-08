@@ -11,7 +11,9 @@ namespace amelia {
 namespace {
 
 void write_to_file(
-    const AbstractString &path, const AbstractString &content, bool overwrite,
+    const AbstractString &path,
+    const AbstractString &content,
+    bool overwrite,
     bool create_directories
 ) {
   std::filesystem::path p(path.c_str());

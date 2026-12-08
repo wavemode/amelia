@@ -1,16 +1,33 @@
 #pragma once
 
-#include "loader/data/resolved_import_item.hpp"
+#include "loader/data/module_file_details.hpp"
+#include "loader/data/module_resolution_state.hpp"
+#include "loader/data/resolved_import_details.hpp"
+#include "source/data/module_name.hpp"
 #include "util/data/map.hpp"
 
 namespace amelia {
 
-struct ModuleResolutionResult {
-  Option<Ref<LoadedModuleLayout>> loaded_layout;
-  Option<LoadedDeclarationVisibility> visibility;
-  Option<Map<String, List<Ref<LoadedModuleItemDef>>>> items;
-  Option<Map<String, Box<ResolvedImportItem>>> imports;
-  Option<Map<String, Box<ResolvedImportItem>>> wildcard_imports;
+struct ModuleResolutionResult : Dynamic {
+  ModuleResolutionResult(ConstRef<ModuleFileDetails> file, ConstRef<LoadedModuleBody> body)
+      : file(file), body(body) {}
+
+  ConstRef<ModuleFileDetails> file;
+  ConstRef<LoadedModuleBody> body;
+
+  LoadedDeclarationVisibility visibility;
+  Map<String, List<ConstRef<LoadedTopLevelDecl>>> decls;
+  Map<String, ImportDetails> named_imports;
+  List<ImportDetails> wildcard_imports;
+
+  Map<String, ResolvedImportDetails> resolved_imports;
+
+  Map<ModuleName, Ref<ModuleResolutionResult>> lookup_cache;
+  Option<Ref<ModuleResolutionResult>> cached_parent;
+  Option<ConstRef<LoadedSubmoduleDecl>> parent_submodule_decl;
+
+  ModuleResolutionState state = ModuleResolutionState::NEW;
+  bool is_parent_cached = false;
 };
 
 } // namespace amelia

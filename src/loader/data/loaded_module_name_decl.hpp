@@ -1,15 +1,14 @@
 #pragma once
 
-#include "loader/data/loaded_declaration_visibility.hpp"
-#include "util/data/list.hpp"
+#include "loader/data/loaded_top_level_decl.hpp"
 
 namespace amelia {
 
-using NodeId = int32_t;
+struct LoadedModuleNameDecl : LoadedTopLevelDecl {
+  LoadedModuleNameDecl(LoadedTopLevelDecl &&base, String &&name)
+      : LoadedTopLevelDecl(move(base)), name(name) {}
 
-struct LoadedModuleNameDecl {
-  LoadedDeclarationVisibility visibility;
-  List<NodeId> annotations;
+  String name;
 };
 
 } // namespace amelia

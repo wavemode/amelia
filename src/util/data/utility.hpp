@@ -147,17 +147,14 @@ template <typename T> inline uint64_t bit_hash(const T &value) {
   return hash_str_64(reinterpret_cast<const char *>(&value), sizeof(T));
 }
 
-template <typename T> inline uint64_t hash(const T &value) { return value.hash_code(); }
-inline uint64_t hash(char value) { return bit_hash(value); }
-inline uint64_t hash(short value) { return bit_hash(value); }
-inline uint64_t hash(int value) { return bit_hash(value); }
-inline uint64_t hash(long value) { return bit_hash(value); }
-inline uint64_t hash(long long value) { return bit_hash(value); }
-inline uint64_t hash(unsigned char value) { return bit_hash(value); }
-inline uint64_t hash(unsigned short value) { return bit_hash(value); }
-inline uint64_t hash(unsigned int value) { return bit_hash(value); }
-inline uint64_t hash(unsigned long value) { return bit_hash(value); }
-inline uint64_t hash(unsigned long long value) { return bit_hash(value); }
+template <typename T>
+concept HasHashCode = requires(const T &t) {
+  { t.hash_code() } -> amelia::matches_type<std::uint64_t>;
+};
+
+template <typename T> uint64_t hash(const T &val) { return bit_hash<T>(val); }
+
+template <HasHashCode T> uint64_t hash(const T &val) { return val.hash_code(); }
 
 template <typename T> struct remove_reference {
   using type = T;

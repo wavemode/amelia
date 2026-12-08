@@ -16,13 +16,20 @@ struct CompilerTestExecutionContext;
 class Text;
 
 void collect_test_cases(
-    IFilesystemWalker &, IFileLoader &, IPrinter &, IEnvironmentReader &,
-    CompilerTestCaseCollection &output, Text root_directory
+    IFilesystemWalker &,
+    IFileLoader &,
+    IPrinter &,
+    IEnvironmentReader &,
+    CompilerTestCaseCollection &output,
+    Text root_directory
 );
 
 bool execute_test_case(
-    ITestCaseRunner &test_case_runner, IFileWriter &file_writer, IPrinter &printer,
-    CompilerTestExecutionOutcome &outcome, const CompilerTestCase &test_case,
+    ITestCaseRunner &test_case_runner,
+    IFileWriter &file_writer,
+    IPrinter &printer,
+    CompilerTestExecutionOutcome &outcome,
+    const CompilerTestCase &test_case,
     const CompilerTestExecutionContext &context
 );
 

@@ -791,10 +791,6 @@ struct ImportItemNode {
 
 struct ImportItemWildcardNode {};
 
-struct ImportHiddenItemNode {
-  NodeId name;
-};
-
 struct ImportHidingClauseNode {
   List<NodeId> hidden_items;
 };
@@ -1037,7 +1033,6 @@ struct TypeFieldNode {};
   X(ImportDeclNode)                                                                                \
   X(ImportItemNode)                                                                                \
   X(ImportItemWildcardNode)                                                                        \
-  X(ImportHiddenItemNode)                                                                          \
   X(ImportHidingClauseNode)                                                                        \
   X(AsyncDeclNode)                                                                                 \
   X(RecordDeclNode)                                                                                \
