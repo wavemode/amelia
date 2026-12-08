@@ -6,9 +6,12 @@
 
 namespace amelia {
 
+struct ModuleResolutionResult;
+
 struct ImportDetails {
   ConstRef<ModuleFileContents> file;
   ConstRef<LoadedImportDecl> decl;
+  Option<Ref<ModuleResolutionResult>> resolved_module;
   ModuleImportState state = ModuleImportState::NEW;
 };
 

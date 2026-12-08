@@ -9,9 +9,11 @@
 #include "loader/data/loaded_variable_decl.hpp"
 #include "loader/data/loader_error.hpp"
 #include "loader/data/module_resolution_result.hpp"
+#include "loader/data/resolved_module_candidate_list.hpp"
 #include "loader/logic/module_files.hpp"
 #include "loader/logic/util.hpp"
 #include "source/data/module_name.hpp"
+#include "source/logic/util.hpp"
 #include "util/data/box.hpp"
 #include "util/data/list.hpp"
 #include "util/data/map.hpp"
@@ -21,11 +23,17 @@ namespace amelia {
 
 namespace {
 
-const Location &module_location(const ModuleResolutionResult &module);
+const Location &module_location(const ModuleResolutionResult &module) {
+  NodeId root_node_id = module.parent_submodule_decl.has_value()
+                            ? module.parent_submodule_decl.value()->node_id
+                            : module.file->contents->ast.get_root_node_id();
+  const auto &root_node = module.file->contents->ast.get_node(root_node_id);
+  const auto &root_token = module.file->contents->tokens.get_token(root_node.start_token());
+  return root_token.location;
+}
 
 Option<Ref<ModuleResolutionResult>> get_parent_module(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
-    ModuleResolutionResult &module
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &module
 ) {
   if (module.is_parent_cached) {
     return module.cached_parent;
@@ -63,18 +71,11 @@ Option<Ref<ModuleResolutionResult>> get_parent_module(
         }
         const auto &candidate_module = *top_level_candidates[i];
         const auto &loc = module_location(candidate_module);
-        loc.filename->to_string(error_message);
-        error_message.append(':');
-        TextUtils::to_string(error_message, loc.line);
-        error_message.append(':');
-        TextUtils::to_string(error_message, loc.column);
+        location_to_string(error_message, loc);
       }
       error_message.append(')');
 
-      throw LoaderError(
-        module_location(module), move(error_message)
-      );
-
+      throw LoaderError(module_location(module), move(error_message));
     }
   }
 
@@ -82,7 +83,7 @@ Option<Ref<ModuleResolutionResult>> get_parent_module(
 }
 
 bool module_is_visible_to_importer(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     const ModuleName &importer,
     ModuleResolutionResult &module
 ) {
@@ -99,17 +100,8 @@ bool module_is_visible_to_importer(
   return true;
 }
 
-const Location &module_location(const ModuleResolutionResult &module) {
-  NodeId root_node_id = module.parent_submodule_decl.has_value()
-                            ? module.parent_submodule_decl.value()->node_id
-                            : module.file->contents->ast.get_root_node_id();
-  const auto &root_node = module.file->contents->ast.get_node(root_node_id);
-  const auto &root_token = module.file->contents->tokens.get_token(root_node.start_token());
-  return root_token.location;
-}
-
 ModuleResolutionResult &lookup_imported_module(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     ModuleResolutionResult &importer,
     const ImportDetails &import
 ) {
@@ -152,31 +144,23 @@ ModuleResolutionResult &lookup_imported_module(
       }
       const auto &candidate_module = *found_modules_list[i];
       const auto &loc = module_location(candidate_module);
-      loc.filename->to_string(error_message);
-      error_message.append(':');
-      TextUtils::to_string(error_message, loc.line);
-      error_message.append(':');
-      TextUtils::to_string(error_message, loc.column);
+      location_to_string(error_message, loc);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import.decl->node_id, move(error_message));
   }
 
   if (visible_modules.size() > 1) {
-    String error_message("Ambiguous import of module '");
+    String error_message("Import of module '");
     target_module_name.to_string(error_message);
-    error_message.append("' (candidates: ");
+    error_message.append("' is ambiguous (candidates: ");
     for (size_t i = 0; i < visible_modules.size(); ++i) {
       if (i > 0) {
         error_message.append(", ");
       }
       const auto &candidate_module = *visible_modules[i];
       const auto &loc = module_location(candidate_module);
-      loc.filename->to_string(error_message);
-      error_message.append(':');
-      TextUtils::to_string(error_message, loc.line);
-      error_message.append(':');
-      TextUtils::to_string(error_message, loc.column);
+      location_to_string(error_message, loc);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import.decl->node_id, move(error_message));
@@ -188,7 +172,7 @@ ModuleResolutionResult &lookup_imported_module(
 }
 
 void build_resolved_module_details(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     const ModuleFileDetails &module_file_details,
     const LoadedModuleBody &module_body,
     Option<Ref<ModuleResolutionResult>> parent_module,
@@ -199,7 +183,7 @@ void build_resolved_module_details(
   auto result = Box<ModuleResolutionResult>::emplace(module_file_details, module_body);
 
   auto &result_ref = *result;
-  resolved_modules_list.push_back(move(result));
+  resolved_modules_list.add_module(move(result));
 
   if (parent_module.has_value()) {
     result_ref.cached_parent = parent_module;
@@ -218,7 +202,7 @@ void build_resolved_module_details(
 }
 
 void build_resolved_module_detail_mapping(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     const Map<FilePath, Box<ModuleFileDetails>> &loaded_files
 ) {
   for (const auto &[file_path, file_details] : loaded_files) {
@@ -227,7 +211,7 @@ void build_resolved_module_detail_mapping(
 }
 
 void populate_resolved_module_detail_visibility(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules
 ) {
   for (auto &resolved_modules_list : resolved_modules.values()) {
     for (auto &resolved_module : resolved_modules_list) {
@@ -245,7 +229,7 @@ void populate_resolved_module_detail_visibility(
 }
 
 void populate_resolved_module_detail_decls(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules
 ) {
   for (auto &resolved_modules_list : resolved_modules.values()) {
     for (auto &resolved_module : resolved_modules_list) {
@@ -275,7 +259,7 @@ void populate_resolved_module_detail_decls(
 }
 
 void populate_resolved_module_detail_imports(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules
 ) {
   for (auto &resolved_modules_list : resolved_modules.values()) {
     for (auto &resolved_module : resolved_modules_list) {
@@ -318,7 +302,7 @@ void populate_resolved_module_detail_imports(
 }
 
 void resolve_wildcard_import(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     ModuleResolutionResult &importer,
     ImportDetails &import
 ) {
@@ -326,7 +310,7 @@ void resolve_wildcard_import(
 }
 
 void resolve_named_import(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules,
     ModuleResolutionResult &importer,
     ImportDetails &import
 ) {
@@ -334,8 +318,7 @@ void resolve_named_import(
 }
 
 void resolve_wildcard_imports(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
-    ModuleResolutionResult &importer
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &importer
 ) {
   importer.state = ModuleResolutionState::WILDCARD_IMPORT_IN_PROGRESS;
 
@@ -347,8 +330,7 @@ void resolve_wildcard_imports(
 }
 
 void resolve_named_imports(
-    Map<ModuleName, List<Box<ModuleResolutionResult>>> &resolved_modules,
-    ModuleResolutionResult &importer
+    Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &importer
 ) {
   for (auto &import : importer.named_imports.values()) {
     resolve_named_import(resolved_modules, importer, import);

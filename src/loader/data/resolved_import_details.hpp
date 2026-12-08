@@ -1,14 +1,15 @@
 #pragma once
 
-#include "loader/data/import_details.hpp"
+#include "util/data/ref.hpp"
 
 namespace amelia {
 
+struct ImportDetails;
 struct ModuleResolutionResult;
 
 struct ResolvedImportDetails {
-  ImportDetails details;
-  Ref<ModuleResolutionResult> resolved_module;
+  Ref<ImportDetails> details;
+  Ref<ModuleResolutionResult> target_module;
 };
 
 } // namespace amelia

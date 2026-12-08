@@ -8,18 +8,19 @@
 
 namespace amelia {
 
+struct LoadedSubmoduleDecl;
+
 struct ModuleResolutionResult : Dynamic {
   ModuleResolutionResult(ConstRef<ModuleFileDetails> file, ConstRef<LoadedModuleBody> body)
       : file(file), body(body) {}
 
   ConstRef<ModuleFileDetails> file;
   ConstRef<LoadedModuleBody> body;
-
   LoadedDeclarationVisibility visibility;
-  Map<String, List<ConstRef<LoadedTopLevelDecl>>> decls;
-  Map<String, ImportDetails> named_imports;
-  List<ImportDetails> wildcard_imports;
 
+  Map<String, List<ConstRef<LoadedTopLevelDecl>>> decls;
+  List<ImportDetails> imports;
+  Map<String, ImportDetails> named_imports;
   Map<String, ResolvedImportDetails> resolved_imports;
 
   Map<ModuleName, Ref<ModuleResolutionResult>> lookup_cache;

@@ -6,8 +6,8 @@ namespace amelia {
 
 enum class ModuleResolutionState : uint8_t {
   NEW,
-  WILDCARD_IMPORT_IN_PROGRESS,
-  WILDCARD_IMPORTS_RESOLVED,
+  NAME_POPULATION_IN_PROGRESS,
+  NAME_POPULATION_COMPLETE,
   RESOLVED,
 };
 
