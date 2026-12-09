@@ -1,0 +1,26 @@
+let x = T {}
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    LetDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            )
+          ),
+          expr=AggregateInitNode(
+            type=IdentifierNode(
+              raw=false,
+              contents="T"
+            )
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

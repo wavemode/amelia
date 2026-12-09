@@ -1760,7 +1760,8 @@ public:
            next_token.type == TokenType::DOUBLE_COLON_NO_W ||
            next_token.type == TokenType::QUESTION_NO_W ||
            next_token.type == TokenType::EXCLAM_NO_W ||
-           (next_token.type == TokenType::LEFT_BRACE && peek(1).type == TokenType::DOT &&
+           (next_token.type == TokenType::LEFT_BRACE &&
+            (peek(1).type == TokenType::DOT || peek(1).type == TokenType::RIGHT_BRACE) &&
             next_token.loc.line == peek(-1).loc.line)) {
       if (next_token.type == TokenType::DOT) {
         ++m_token_index; // consume the '.' operator
