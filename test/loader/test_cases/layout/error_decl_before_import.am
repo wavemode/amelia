@@ -1,0 +1,18 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+
+import err
+
+const x = 5
+
+// file: test/loader/err.am
+
+const z = 10
+
+import a
+
+/* EXPECTED_OUTPUT:
+ERROR("Imports must appear before any declarations (at test/loader/err.am:4:1)")
+*/

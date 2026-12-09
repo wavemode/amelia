@@ -1,0 +1,24 @@
+// path: test/loader
+// main: err
+
+// file: test/loader/err.am
+public const z = 10
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="err",
+      location="test/loader/err.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="z",
+          visibility="Public",
+          kind="variable"
+        )
+      ]
+    )
+  ]
+)
+*/

@@ -1,7 +1,7 @@
 // path: example/loader
-// main: single
+// main: simple
 
-// file: example/loader/single.am
+// file: example/loader/simple.am
 
 const x = 5
 
@@ -15,8 +15,8 @@ class z {}
 LoaderResult(
   modules=[
     ModuleResolutionResult(
-      name="single",
-      location="example/loader/single.am:2:1",
+      name="simple",
+      location="example/loader/simple.am:2:1",
       visibility="Default",
       decls=[
         LoadedTopLevelDecl(

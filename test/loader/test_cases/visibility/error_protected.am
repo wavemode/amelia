@@ -1,0 +1,9 @@
+// path: test/loader
+// main: err
+
+// file: test/loader/err.am
+protected const z = 10
+
+/* EXPECTED_OUTPUT:
+ERROR("Expected declaration (at test/loader/err.am:1:1)")
+*/
