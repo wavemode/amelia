@@ -1,0 +1,9 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+override fun f() {}
+
+/* EXPECTED_OUTPUT:
+ERROR("Expected declaration (at test/loader/example.am:1:1)")
+*/

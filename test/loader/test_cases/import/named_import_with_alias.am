@@ -1,0 +1,39 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a (b as c)
+
+// file: test/loader/a.am
+const b = 1
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="b",
+          visibility="Default",
+          kind="variable"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default",
+      imports=[
+        ResolvedImportDetails(
+          imported_name="c",
+          target_name="b",
+          target_module="a"
+        )
+      ]
+    )
+  ]
+)
+*/

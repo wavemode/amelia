@@ -16,6 +16,7 @@ void import_module(
   Set<ModuleName> seen_module_names;
   load_module_files(file_loader, seen_module_names, result.files, settings, module_name);
   resolve_modules(result.modules, result.files);
+
   if (!result.modules.has(module_name)) {
     String error_message("Module '");
     module_name.to_string(error_message);

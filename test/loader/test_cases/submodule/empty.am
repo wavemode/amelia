@@ -1,0 +1,32 @@
+// path: test/loader
+// main: a::b
+
+// file: test/loader/a.am
+module b {}
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Default",
+      submodules=[
+        "b"
+      ],
+      decls=[
+        LoadedTopLevelDecl(
+          name="b",
+          visibility="Default",
+          kind="item"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="a::b",
+      location="test/loader/a.am:1:1",
+      visibility="Default"
+    )
+  ]
+)
+*/

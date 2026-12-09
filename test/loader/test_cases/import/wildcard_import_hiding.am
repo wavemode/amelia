@@ -1,0 +1,51 @@
+// path: test/loader
+// main: a::b
+
+// file: test/loader/a/b.am
+import a (...) hiding (b)
+
+// file: test/loader/a.am
+const b = 1
+local let c = 10
+local (a) fun d() {}
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="b",
+          visibility="Default",
+          kind="variable"
+        ),
+        LoadedTopLevelDecl(
+          name="c",
+          visibility="Local",
+          kind="variable"
+        ),
+        LoadedTopLevelDecl(
+          name="d",
+          visibility="Local (a)",
+          kind="item"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="a::b",
+      location="test/loader/a/b.am:1:1",
+      visibility="Default",
+      imports=[
+        ResolvedImportDetails(
+          imported_name="d",
+          target_name="d",
+          target_module="a"
+        )
+      ]
+    )
+  ]
+)
+*/

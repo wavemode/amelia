@@ -1,0 +1,12 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a hiding (b)
+
+// file: test/loader/a.am
+const b = 1
+
+/* EXPECTED_OUTPUT:
+ERROR("Hiding clause is not allowed in non-wildcard import (at test/loader/example.am:1:1)")
+*/

@@ -1,0 +1,11 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+module b {
+  module b
+}
+
+/* EXPECTED_OUTPUT:
+ERROR("Module name declaration is not allowed in submodule (at test/loader/a.am:2:3)")
+*/

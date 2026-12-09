@@ -1,0 +1,12 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a (..., b)
+
+// file: test/loader/a.am
+const b = 1
+
+/* EXPECTED_OUTPUT:
+ERROR("Wildcard import not allowed in import with named items (at test/loader/example.am:1:11)")
+*/

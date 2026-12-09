@@ -366,6 +366,7 @@ Box<LoadedTopLevelDecl> build_module_decl(
     List<NodeId> &&annotations,
     LoadedDeclarationVisibility &&visibility,
     NodeId node_id,
+    const ModuleName &parent_module_name,
     const ModuleFileContents &module_file_contents
 );
 
@@ -394,7 +395,9 @@ Box<LoadedTopLevelDecl> build_top_level_declaration(
   case NodeType::ImportDeclNode:
     return build_import_decl(move(annotations), move(visibility), node_id, module_file_contents);
   case NodeType::ModuleNode:
-    return build_module_decl(move(annotations), move(visibility), node_id, module_file_contents);
+    return build_module_decl(
+        move(annotations), move(visibility), node_id, module_name, module_file_contents
+    );
   case NodeType::LetDeclNode:
   case NodeType::ConstDeclNode:
     return build_variable_decl(move(annotations), move(visibility), node_id, module_file_contents);
@@ -449,18 +452,20 @@ Box<LoadedTopLevelDecl> build_module_decl(
     List<NodeId> &&annotations,
     LoadedDeclarationVisibility &&visibility,
     NodeId node_id,
+    const ModuleName &parent_module_name,
     const ModuleFileContents &module_file_contents
 ) {
   const auto &node = module_file_contents.ast.get_node(node_id).as_ModuleNode();
 
   String module_name_text;
   get_identifier_text(module_name_text, module_file_contents.ast, node.name.value());
-  ModuleName module_name(module_name_text);
 
   if (node.decls.has_value()) {
     // this is a submodule declaration
+    ModuleName submodule_name = parent_module_name;
+    submodule_name.add_part(module_name_text);
     auto body = build_submodule_body(
-        module_name, module_file_contents, LoadedDeclarationVisibility(visibility), node_id
+        submodule_name, module_file_contents, LoadedDeclarationVisibility(visibility), node_id
     );
     return Box<LoadedSubmoduleDecl>::emplace(
         LoadedTopLevelDecl(move(annotations), move(visibility), node_id), move(body)
