@@ -38,6 +38,7 @@ type
 concept
 let
 const
+Const
 impl
 any
 goto
@@ -114,6 +115,7 @@ KEYWORD_TYPE(type)
 KEYWORD_CONCEPT(concept)
 KEYWORD_LET(let)
 KEYWORD_CONST(const)
+KEYWORD_CONST_TYPE(Const)
 KEYWORD_IMPL(impl)
 KEYWORD_ANY(any)
 KEYWORD_GOTO(goto)

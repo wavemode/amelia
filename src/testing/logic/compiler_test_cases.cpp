@@ -163,6 +163,7 @@ bool execute_test_case(
       printer.print("Test case failed: ");
       printer.println(test_case.filename);
       ++outcome.count_failed;
+      outcome.failed_test_cases.push_back(test_case.filename);
       success = false;
     }
   }

@@ -1765,10 +1765,6 @@ public:
       ++m_token_index; // consume the 'async' keyword
       NodeId type_expr = parse_descend_expr_prefix();
       return m_output.add_node(start_token.id, m_token_index, AsyncExprNode{type_expr});
-    } else if (start_token.type == TokenType::KEYWORD_CONST) {
-      ++m_token_index; // consume the 'const' keyword
-      NodeId expr = parse_descend_expr_prefix();
-      return m_output.add_node(start_token.id, m_token_index, ConstTypeExprNode{expr});
     }
     return parse_descend_expr_postfix();
   }
@@ -1961,6 +1957,8 @@ public:
       return parse_typeof_expr();
     case TokenType::KEYWORD_STATIC:
       return parse_static_expr();
+    case TokenType::KEYWORD_CONST_TYPE:
+      return parse_const_type_expr();
     default:
       String err = "Expected expression, got token ";
       token_type_to_string(err, type);
@@ -2096,10 +2094,6 @@ public:
       ++m_token_index; // consume the 'async' keyword
       NodeId type_expr = parse_descend_type_expr_prefix();
       return m_output.add_node(start_token.id, m_token_index, AsyncExprNode{type_expr});
-    } else if (start_token.type == TokenType::KEYWORD_CONST) {
-      ++m_token_index; // consume the 'const' keyword
-      NodeId type_expr = parse_atom();
-      return m_output.add_node(start_token.id, m_token_index, ConstTypeExprNode{type_expr});
     }
     return parse_descend_type_expr_postfix();
   }
@@ -2190,11 +2184,21 @@ public:
       return parse_bitint_type();
     case TokenType::KEYWORD_TYPEOF:
       return parse_typeof_expr();
+    case TokenType::KEYWORD_CONST_TYPE:
+      return parse_const_type_expr();
     default:
       String err = "Expected type expression, got token ";
       token_type_to_string(err, type);
       throw_parser_error_at_current_location(move(err));
     }
+  }
+
+  NodeId parse_const_type_expr() {
+    auto const_token = next();
+    read_left_bracket("Expected '[' after 'Const' keyword");
+    NodeId expr = parse_expr();
+    read_token_type(TokenType::RIGHT_BRACKET, "Expected ']' after expression in Const type");
+    return m_output.add_node(const_token.id, m_token_index, ConstTypeExprNode{expr});
   }
 
   NodeId parse_scoped_name() {

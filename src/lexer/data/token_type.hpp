@@ -30,6 +30,7 @@ using TokenId = int32_t;
   X(KEYWORD_CONCEPT)                                                                               \
   X(KEYWORD_LET)                                                                                   \
   X(KEYWORD_CONST)                                                                                 \
+  X(KEYWORD_CONST_TYPE)                                                                            \
   X(KEYWORD_IMPL)                                                                                  \
   X(KEYWORD_ANY)                                                                                   \
   X(KEYWORD_ASYNC)                                                                                 \

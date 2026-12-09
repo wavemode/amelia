@@ -59,6 +59,14 @@ TEST_CASE("test suite") {
   console_printer.print(s);
   console_printer.println(" updates.");
 
+  if (outcome.count_failed > 0) {
+    console_printer.println("Failed test cases:");
+    for (const auto &test_case : outcome.failed_test_cases) {
+      console_printer.print("  ");
+      console_printer.println(test_case);
+    }
+  }
+
   CHECK(outcome.count_failed == 0);
 }
 
