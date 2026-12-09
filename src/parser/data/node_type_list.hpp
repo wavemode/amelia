@@ -285,6 +285,11 @@ struct AnonymousStructTypeNode {
   List<NodeId> entries;
 };
 
+struct AggregateInitNode {
+  NodeId type;
+  List<NodeId> entries;
+};
+
 struct IfStmtNode {
   List<NodeId> introductory_decls;
   NodeId condition;
@@ -877,6 +882,7 @@ struct TypeFieldNode {};
   X(KeyValueEntryNode)                                                                             \
   X(AnonymousStructLiteralNode)                                                                    \
   X(AnonymousStructTypeNode)                                                                       \
+  X(AggregateInitNode)                                                                             \
   X(ExprStmtNode)                                                                                  \
   X(IfStmtNode)                                                                                    \
   X(IfExprNode)                                                                                    \

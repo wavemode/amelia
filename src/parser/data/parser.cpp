@@ -1772,12 +1772,17 @@ public:
     auto start_token = peek();
     auto left = parse_atom();
     auto next_token = peek();
+    auto following_token = try_peek(1);
     while (next_token.type == TokenType::DOT || next_token.type == TokenType::NUMBER_FIELD ||
            next_token.type == TokenType::LEFT_BRACKET_NO_W ||
            next_token.type == TokenType::LEFT_PAREN_NO_W ||
            next_token.type == TokenType::DOUBLE_COLON_NO_W ||
            next_token.type == TokenType::QUESTION_NO_W ||
-           next_token.type == TokenType::EXCLAM_NO_W) {
+           next_token.type == TokenType::EXCLAM_NO_W ||
+           (next_token.type == TokenType::LEFT_BRACE &&
+            // .value() is safe here, because if next_token is not EOF then
+            // there is definitely a following token
+            following_token.value().type == TokenType::DOT)) {
       if (next_token.type == TokenType::DOT) {
         ++m_token_index; // consume the '.' operator
         auto next_type = peek().type;
@@ -1853,10 +1858,20 @@ public:
       } else if (next_token.type == TokenType::EXCLAM_NO_W) {
         ++m_token_index; // consume the '!'
         left = m_output.add_node(start_token.id, m_token_index, ExclamationMarkExprNode{left});
+      } else if (
+          next_token.type == TokenType::LEFT_BRACE && following_token.value().type == TokenType::DOT
+      ) {
+        ++m_token_index; // consume the '{'
+        List<NodeId> entries;
+        COMMA_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, entries.push_back(parse_key_value_entry()));
+        left = m_output.add_node(
+            start_token.id, m_token_index, AggregateInitNode{left, move(entries)}
+        );
       } else {
         throw_runtime_error("parse_descend_expr_postfix: unknown next token type");
       }
       next_token = peek();
+      following_token = try_peek(1);
     }
     return left;
   }
@@ -2593,19 +2608,19 @@ public:
   NodeId parse_object_literal() {
     auto open_brace = next();
     List<NodeId> entries;
-    COMMA_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, {
-      read_dot("Expected dot before field name in object literal");
-      auto field_token = peek();
-      auto field = expect_identifier("Expected field name immediately after dot in object literal");
-      read_token_type(TokenType::ASSIGN, "Expected '=' after field name in object literal");
-      NodeId value = parse_expr();
-      entries.push_back(
-          m_output.add_node(field_token.id, m_token_index, KeyValueEntryNode{field, value})
-      );
-    });
+    COMMA_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, entries.push_back(parse_key_value_entry()));
     return m_output.add_node(
         open_brace.id, m_token_index, AnonymousStructLiteralNode{move(entries)}
     );
+  }
+
+  NodeId parse_key_value_entry() {
+    read_dot("Expected dot before field name in object literal");
+    auto field_token = peek();
+    auto field = expect_identifier("Expected field name immediately after dot in object literal");
+    read_token_type(TokenType::ASSIGN, "Expected '=' after field name in object literal");
+    NodeId value = parse_expr();
+    return m_output.add_node(field_token.id, m_token_index, KeyValueEntryNode{field, value});
   }
 
   NodeId parse_object_type() {
@@ -2818,8 +2833,16 @@ private:
   }
 
   TokenWithId peek(TokenId n = 0) const {
-    if (m_token_index + n >= static_cast<TokenId>(m_input.tokens().size())) {
+    auto result = try_peek(n);
+    if (!result.has_value()) {
       throw_runtime_error("Attempting to peek past end of token stream");
+    }
+    return result.value();
+  }
+
+  Option<TokenWithId> try_peek(TokenId n = 0) const {
+    if (m_token_index + n >= static_cast<TokenId>(m_input.tokens().size())) {
+      return {};
     }
     auto token = m_input.get_token(m_token_index + n);
     return TokenWithId{m_token_index + n, token.type, token.location, token.contents};

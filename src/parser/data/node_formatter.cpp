@@ -156,6 +156,12 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
     print_node_field(out, "entries", n.entries);
     break;
   }
+  case NodeType::AggregateInitNode: {
+    const auto &n = node.as_AggregateInitNode();
+    print_node_field(out, "type", n.type);
+    print_node_field(out, "entries", n.entries);
+    break;
+  }
   case NodeType::KeyValueEntryNode: {
     const auto &n = node.as_KeyValueEntryNode();
     print_node_field(out, "key", n.key);
