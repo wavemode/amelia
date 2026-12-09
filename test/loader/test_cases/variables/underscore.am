@@ -1,0 +1,17 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+const _ = f()
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default"
+    )
+  ]
+)
+*/

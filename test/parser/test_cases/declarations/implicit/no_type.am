@@ -1,0 +1,14 @@
+implicit f
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    ImplicitDeclNode(
+      name=IdentifierNode(
+        raw=false,
+        contents="f"
+      )
+    )
+  ]
+)
+*/

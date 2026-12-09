@@ -1,0 +1,29 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+local const { [a, b] = y } = f()
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="a",
+          visibility="Local",
+          kind="variable"
+        ),
+        LoadedTopLevelDecl(
+          name="b",
+          visibility="Local",
+          kind="variable"
+        )
+      ]
+    )
+  ]
+)
+*/

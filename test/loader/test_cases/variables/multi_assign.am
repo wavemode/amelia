@@ -1,0 +1,34 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+const x = 1, y = 2, z = 3
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="y",
+          visibility="Default",
+          kind="variable"
+        ),
+        LoadedTopLevelDecl(
+          name="x",
+          visibility="Default",
+          kind="variable"
+        ),
+        LoadedTopLevelDecl(
+          name="z",
+          visibility="Default",
+          kind="variable"
+        )
+      ]
+    )
+  ]
+)
+*/

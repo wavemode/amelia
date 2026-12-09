@@ -728,7 +728,7 @@ struct MoveExprNode {
 
 struct ImplicitDeclNode {
   NodeId name;
-  NodeId type;
+  Option<NodeId> type;
 };
 
 struct ClassBodyImplicitDeclNode {

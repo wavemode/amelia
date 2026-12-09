@@ -275,8 +275,11 @@ public:
   NodeId parse_implicit_decl() {
     auto start_token = next();
     auto name = expect_identifier("Expected identifier after 'implicit' keyword");
-    read_token_type(TokenType::COLON, "Implicit decl must have a type signature");
-    auto type = parse_type_expr();
+    Option<NodeId> type;
+    if (peek().type == TokenType::COLON) {
+      ++m_token_index; // consume the ':' token
+      type = parse_type_expr();
+    }
     return m_output.add_node(start_token.id, m_token_index, ImplicitDeclNode{name, type});
   }
 
