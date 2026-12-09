@@ -3,5 +3,5 @@ let x = when (y) {
 }
 
 /* EXPECTED_OUTPUT:
-ERROR("Expected comma between successive items (at test/parser/test_cases/expressions/atoms/when/error_statement.am:2:12)")
+ERROR("Expected expression, got token ASSIGN (at test/parser/test_cases/expressions/atoms/when/error_statement.am:2:12)")
 */

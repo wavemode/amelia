@@ -1,0 +1,7 @@
+let x = when (y) {
+    5 => 10     10 => 20
+}
+
+/* EXPECTED_OUTPUT:
+ERROR("Expected semicolon separator between 'when' clauses on the same line (at test/parser/test_cases/expressions/atoms/when/error_multiple_clauses_same_line_no_sep.am:2:17)")
+*/

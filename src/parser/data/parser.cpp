@@ -946,8 +946,7 @@ public:
     read_left_paren("Expected '(' after 'catch'");
     Option<NodeId> var;
     auto next_token = peek();
-    auto following_token = peek(1);
-    if (is_identifier(next_token.type) && following_token.type == TokenType::COLON) {
+    if (is_identifier(next_token.type) && peek(1).type == TokenType::COLON) {
       var = parse_identifier();
       ++m_token_index; // consume the ':' token
     }
@@ -1665,7 +1664,8 @@ public:
     auto start_token = peek();
     NodeId left = parse_descend_expr_prefix();
     auto next_token = peek();
-    while (next_token.type == TokenType::KEYWORD_AS || next_token.type == TokenType::KEYWORD_IS) {
+    while (next_token.type == TokenType::KEYWORD_AS ||
+           (next_token.type == TokenType::KEYWORD_IS && peek(-1).loc.line == next_token.loc.line)) {
       ++m_token_index; // consume the keyword
       if (next_token.type == TokenType::KEYWORD_AS) {
         NodeId type = parse_descend_type_expr_prefix();
@@ -1762,17 +1762,14 @@ public:
     auto start_token = peek();
     auto left = parse_atom();
     auto next_token = peek();
-    auto following_token = try_peek(1);
     while (next_token.type == TokenType::DOT || next_token.type == TokenType::NUMBER_FIELD ||
            next_token.type == TokenType::LEFT_BRACKET_NO_W ||
            next_token.type == TokenType::LEFT_PAREN_NO_W ||
            next_token.type == TokenType::DOUBLE_COLON_NO_W ||
            next_token.type == TokenType::QUESTION_NO_W ||
            next_token.type == TokenType::EXCLAM_NO_W ||
-           (next_token.type == TokenType::LEFT_BRACE &&
-            // .value() is safe here, because if next_token is not EOF then
-            // there is definitely a following token
-            following_token.value().type == TokenType::DOT)) {
+           (next_token.type == TokenType::LEFT_BRACE && peek(1).type == TokenType::DOT &&
+            next_token.loc.line == peek(-1).loc.line)) {
       if (next_token.type == TokenType::DOT) {
         ++m_token_index; // consume the '.' operator
         auto next_type = peek().type;
@@ -1848,9 +1845,7 @@ public:
       } else if (next_token.type == TokenType::EXCLAM_NO_W) {
         ++m_token_index; // consume the '!'
         left = m_output.add_node(start_token.id, m_token_index, ExclamationMarkExprNode{left});
-      } else if (
-          next_token.type == TokenType::LEFT_BRACE && following_token.value().type == TokenType::DOT
-      ) {
+      } else if (next_token.type == TokenType::LEFT_BRACE) {
         ++m_token_index; // consume the '{'
         List<NodeId> entries;
         COMMA_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, entries.push_back(parse_key_value_entry()));
@@ -1861,7 +1856,6 @@ public:
         throw_runtime_error("parse_descend_expr_postfix: unknown next token type");
       }
       next_token = peek();
-      following_token = try_peek(1);
     }
     return left;
   }
@@ -2002,10 +1996,15 @@ public:
     auto expr = parse_expr();
     read_token_type(TokenType::RIGHT_PAREN, "Expected ')' after 'when' subject");
     read_token_type(TokenType::LEFT_BRACE, "Expected '{' after 'when' header");
+    while (peek().type == TokenType::SEMICOLON) {
+      ++m_token_index; // consume any leading ';' characters
+    }
+    
     List<NodeId> clauses;
     Option<NodeId> else_body;
     bool saw_else = false;
-    COMMA_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, {
+    bool previous_token_was_semicolon = false;
+    while (peek().type != TokenType::RIGHT_BRACE) {
       if (peek().type == TokenType::KEYWORD_ELSE) {
         ++m_token_index;
         read_token_type(TokenType::FAT_ARROW, "Expected '=>' after 'else' in 'when' block");
@@ -2023,10 +2022,23 @@ public:
         }
         clauses.push_back(parse_when_clause(stmt));
         if (clauses.size() > 1) {
-          enforce_statement_separator(clauses[clauses.size() - 2], clauses[clauses.size() - 1]);
+          if (!previous_token_was_semicolon && (node_location(clauses[clauses.size() - 2]).line ==
+                                                node_location(clauses[clauses.size() - 1]).line)) {
+            throw_parser_error_at_location(
+                node_location(clauses[clauses.size() - 1]),
+                "Expected semicolon separator between 'when' clauses on the same line"
+            );
+          }
         }
       }
-    });
+
+      previous_token_was_semicolon = false;
+      while (peek().type == TokenType::SEMICOLON) {
+        ++m_token_index; // consume the ';'
+        previous_token_was_semicolon = true;
+      }
+    };
+    ++m_token_index; // consume the '}'
     return m_output.add_node(
         when_token.id,
         m_token_index,
@@ -2844,6 +2856,10 @@ private:
     }
     auto token = m_input.get_token(m_token_index + n);
     return TokenWithId{m_token_index + n, token.type, token.location, token.contents};
+  }
+
+  const Location &node_location(NodeId node_id) const {
+    return m_input.get_token(m_output.get_node(node_id).start_token()).location;
   }
 
   [[noreturn]] void throw_parser_error_at_current_location(String message) const {

@@ -1,6 +1,6 @@
 let x = when (y) {
-    1, 2, 3 => 10,
-    is int, is float => "huh?",
+    1, 2, 3 => 10
+    is int, is float => "huh?"
     else => 30
 }
 

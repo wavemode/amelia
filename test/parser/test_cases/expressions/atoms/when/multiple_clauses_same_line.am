@@ -1,0 +1,59 @@
+let x = when (y) {
+    5 => 10 ;    10 => 20 ;   else => 30
+}
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    LetDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            )
+          ),
+          expr=WhenExprNode(
+            expr=IdentifierNode(
+              raw=false,
+              contents="y"
+            ),
+            clauses=[
+              WhenClauseNode(
+                items=[
+                  WhenClauseItemNode(
+                    is=false,
+                    expr=NumberLiteralNode(
+                      contents="5"
+                    )
+                  )
+                ],
+                body=NumberLiteralNode(
+                  contents="10"
+                )
+              ),
+              WhenClauseNode(
+                items=[
+                  WhenClauseItemNode(
+                    is=false,
+                    expr=NumberLiteralNode(
+                      contents="10"
+                    )
+                  )
+                ],
+                body=NumberLiteralNode(
+                  contents="20"
+                )
+              )
+            ],
+            else_expr=NumberLiteralNode(
+              contents="30"
+            )
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

@@ -1,5 +1,5 @@
 let x = when (y) {
-    5 => 10
+    ; 5 => 10
 }
 
 /* EXPECTED_OUTPUT:
