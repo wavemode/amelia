@@ -1,0 +1,17 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a (...)
+
+// file: test/loader/a.am
+import b (...)
+const x = 1
+
+// file: test/loader/b.am
+import example (...)
+const y = 1
+
+/* EXPECTED_OUTPUT:
+ERROR("Wildcard import of module 'a' is circular (at test/loader/example.am:1:1)")
+*/

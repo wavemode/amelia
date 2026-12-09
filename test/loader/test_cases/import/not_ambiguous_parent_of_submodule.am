@@ -1,0 +1,73 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a::b::c
+
+// file: test/loader/a.am
+module b {}
+
+// file: test/loader/a/b.am
+module c {
+  /* no error because the parent of a submodule is predetermined */
+  const x = 10
+}
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="b",
+          visibility="Default",
+          kind="submodule"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default",
+      imports=[
+        ResolvedImportDetails(
+          imported_name="c",
+          target_module="a::b::c"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="a::b",
+      location="test/loader/a.am:1:1",
+      visibility="Default"
+    ),
+    ModuleResolutionResult(
+      name="a::b",
+      location="test/loader/a/b.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="c",
+          visibility="Default",
+          kind="submodule"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="a::b::c",
+      location="test/loader/a/b.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="x",
+          visibility="Default",
+          kind="variable"
+        )
+      ]
+    )
+  ]
+)
+*/

@@ -197,8 +197,6 @@ ModuleResolutionResult &build_resolved_module_details(
     Option<ConstRef<LoadedSubmoduleDecl>> parent_submodule_decl
 ) {
   const auto &module_name = module_body.name;
-  String name_text;
-  module_name.to_string(name_text);
   auto &resolved_modules_list = resolved_modules.get_or_default(module_name, {});
   auto result = Box<ModuleResolutionResult>::emplace(
       module_file_details,
@@ -330,6 +328,18 @@ void resolve_wildcard_import(
       added_import.state = ModuleImportState::RESOLVED;
       module.resolved_imports.set(name, {target_module, name});
     }
+  }
+
+  for (const auto &[imported_name, import_details] : target_module.named_imports) {
+    if (hidden_items.has(imported_name) || target_module.decls.has(imported_name) ||
+        !is_visible_to_module(module.body->name, import_details.decl->visibility, false)) {
+      continue;
+    }
+
+    auto &added_import =
+        add_named_import(module, imported_name, import_details.target_name, import_details.decl);
+    added_import.state = ModuleImportState::RESOLVED;
+    module.resolved_imports.set(imported_name, {target_module, import_details.target_name});
   }
 }
 

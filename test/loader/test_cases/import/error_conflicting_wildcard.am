@@ -1,0 +1,16 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a (...)
+import b (...)
+
+// file: test/loader/a.am
+const x = 1
+
+// file: test/loader/b.am
+const x = 1
+
+/* EXPECTED_OUTPUT:
+ERROR("Conflicting import of name 'x' (at test/loader/example.am:2:1)")
+*/

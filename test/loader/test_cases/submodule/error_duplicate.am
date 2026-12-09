@@ -1,0 +1,10 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+module b {}
+module b {}
+
+/* EXPECTED_OUTPUT:
+ERROR("Duplicate submodule 'b' in module 'a' (at test/loader/a.am:1:1)")
+*/

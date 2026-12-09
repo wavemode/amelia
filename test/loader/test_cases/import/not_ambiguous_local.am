@@ -1,0 +1,54 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a::b
+
+// file: test/loader/a/b.am
+/* first */
+
+// file: test/loader/a.am
+
+local module b {
+  /* second */
+}
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="b",
+          visibility="Local",
+          kind="submodule"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default",
+      imports=[
+        ResolvedImportDetails(
+          imported_name="b",
+          target_module="a::b"
+        )
+      ]
+    ),
+    ModuleResolutionResult(
+      name="a::b",
+      location="test/loader/a.am:2:7",
+      visibility="Local"
+    ),
+    ModuleResolutionResult(
+      name="a::b",
+      location="test/loader/a/b.am:1:1",
+      visibility="Default"
+    )
+  ]
+)
+*/

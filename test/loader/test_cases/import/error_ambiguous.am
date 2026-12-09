@@ -1,0 +1,16 @@
+// path: test/loader
+// path: test/loader2
+// main: example
+
+// file: test/loader/example.am
+import a
+
+// file: test/loader/a.am
+/* first */
+
+// file: test/loader2/a.am
+/* second */
+
+/* EXPECTED_OUTPUT:
+ERROR("Import of module 'a' is ambiguous (candidates: test/loader/a.am:1:1, test/loader2/a.am:1:1) (at test/loader/example.am:1:1)")
+*/
