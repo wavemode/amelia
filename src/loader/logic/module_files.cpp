@@ -22,19 +22,18 @@ namespace amelia {
 namespace {
 
 Option<Box<ModuleFileContents>> read_module_file(IFileLoader &file_loader, const FilePath &path) {
-  String contents;
-  auto err = file_loader.try_load_file(contents, path);
+  auto result = Box<ModuleFileContents>::emplace(String(), LexerResult(), ParserResult());
+
+  auto err = file_loader.try_load_file(result->text_contents, path);
   if (err.has_value()) {
     return {};
   }
 
-  LexerResult tokens;
-  tokens.set_filename(FilePath(path));
-  Lexer::tokenize(tokens, contents);
-  ParserResult ast;
-  Parser::parse_module(ast, tokens);
+  result->tokens.set_filename(FilePath(path));
+  Lexer::tokenize(result->tokens, result->text_contents);
+  Parser::parse_module(result->ast, result->tokens);
 
-  return Box<ModuleFileContents>::emplace(move(contents), move(tokens), move(ast));
+  return result;
 }
 
 void add_to_module_body(

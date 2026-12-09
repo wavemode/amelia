@@ -4,7 +4,6 @@
 
 #include "util/data/string.hpp"
 
-
 namespace amelia {
 
 namespace internal {
@@ -29,9 +28,7 @@ concept HasSerialize = requires(const T &t) {
 };
 
 template <typename T>
-concept HasToString = requires(const T &t, String &out) {
-  t.to_string(out);
-};
+concept HasToString = requires(const T &t, String &out) { t.to_string(out); };
 
 class Serialize {
 public:

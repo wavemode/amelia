@@ -16,7 +16,6 @@
 #include "loader/logic/util.hpp"
 #include "module_files.hpp"
 #include "source/data/module_name.hpp"
-#include "source/logic/util.hpp"
 #include "util/data/box.hpp"
 #include "util/data/list.hpp"
 #include "util/data/map.hpp"
@@ -24,15 +23,6 @@
 namespace amelia {
 
 namespace {
-
-const Location &module_location(const ModuleResolutionResult &module) {
-  NodeId root_node_id = module.parent_submodule_decl.has_value()
-                            ? module.parent_submodule_decl.value()->node_id
-                            : module.file->contents->ast.get_root_node_id();
-  const auto &root_node = module.file->contents->ast.get_node(root_node_id);
-  const auto &root_token = module.file->contents->tokens.get_token(root_node.start_token());
-  return root_token.location;
-}
 
 Option<Ref<ModuleResolutionResult>> get_parent_module(
     Map<ModuleName, ResolvedModuleCandidateList> &resolved_modules, ModuleResolutionResult &module
@@ -71,9 +61,7 @@ Option<Ref<ModuleResolutionResult>> get_parent_module(
         if (i > 0) {
           error_message.append(", ");
         }
-        const auto &candidate_module = *top_level_candidates[i];
-        const auto &loc = module_location(candidate_module);
-        location_to_string(error_message, loc);
+        module_location(*top_level_candidates[i]).to_string(error_message);
       }
       error_message.append(')');
 
@@ -144,9 +132,7 @@ ModuleResolutionResult &lookup_imported_module(
       if (i > 0) {
         error_message.append(", ");
       }
-      const auto &candidate_module = *found_modules_list[i];
-      const auto &loc = module_location(candidate_module);
-      location_to_string(error_message, loc);
+      module_location(*found_modules_list[i]).to_string(error_message);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
@@ -160,9 +146,7 @@ ModuleResolutionResult &lookup_imported_module(
       if (i > 0) {
         error_message.append(", ");
       }
-      const auto &candidate_module = *visible_modules[i];
-      const auto &loc = module_location(candidate_module);
-      location_to_string(error_message, loc);
+      module_location(*visible_modules[i]).to_string(error_message);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
@@ -437,6 +421,15 @@ void resolve_all_imports(Map<ModuleName, ResolvedModuleCandidateList> &resolved_
 }
 
 } // namespace
+
+const Location &module_location(const ModuleResolutionResult &module) {
+  NodeId root_node_id = module.parent_submodule_decl.has_value()
+                            ? module.parent_submodule_decl.value()->node_id
+                            : module.file->contents->ast.get_root_node_id();
+  const auto &root_node = module.file->contents->ast.get_node(root_node_id);
+  const auto &root_token = module.file->contents->tokens.get_token(root_node.start_token());
+  return root_token.location;
+}
 
 void resolve_modules(
     Map<ModuleName, ResolvedModuleCandidateList> &output,

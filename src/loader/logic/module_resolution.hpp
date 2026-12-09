@@ -8,6 +8,10 @@ struct ModuleName;
 struct ResolvedModuleCandidateList;
 struct FilePath;
 struct ModuleFileDetails;
+struct Location;
+struct ModuleResolutionResult;
+
+const Location &module_location(const ModuleResolutionResult &module);
 
 void resolve_modules(
     Map<ModuleName, ResolvedModuleCandidateList> &output,

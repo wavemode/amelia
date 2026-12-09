@@ -1,0 +1,7 @@
+const x = 5
+
+fun y() {
+  return 10
+}
+
+class z {}
