@@ -1,4 +1,4 @@
-sealed class A
+sealed class A {}
 record class B(b: int) : A
 record class C(c: float) : A
 record class D(d: double) : A
@@ -11,7 +11,8 @@ ModuleNode(
         name=IdentifierNode(
           raw=false,
           contents="A"
-        )
+        ),
+        body=ClassBodyNode()
       )
     ),
     RecordDeclNode(

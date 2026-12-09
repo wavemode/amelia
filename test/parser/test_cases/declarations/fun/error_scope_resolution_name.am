@@ -1,0 +1,5 @@
+fun A::B::c() {}
+
+/* EXPECTED_OUTPUT:
+ERROR("Expected '(' at the beginning of function parameter list (at test/parser/test_cases/declarations/fun/error_scope_resolution_name.am:1:6)")
+*/

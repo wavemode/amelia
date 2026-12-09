@@ -2,7 +2,7 @@
 // main: example
 
 // file: test/loader/example.am
-record class A
+record class A()
 
 /* EXPECTED_OUTPUT:
 LoaderResult(

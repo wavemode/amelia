@@ -1,0 +1,5 @@
+class A
+
+/* EXPECTED_OUTPUT:
+ERROR("Missing body in class declaration (at test/parser/test_cases/declarations/class/error_no_body.am:1:1)")
+*/

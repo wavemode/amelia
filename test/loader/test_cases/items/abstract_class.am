@@ -2,7 +2,7 @@
 // main: example
 
 // file: test/loader/example.am
-abstract class A
+abstract class A {}
 
 /* EXPECTED_OUTPUT:
 LoaderResult(

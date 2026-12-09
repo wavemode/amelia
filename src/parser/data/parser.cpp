@@ -342,7 +342,7 @@ public:
 
   NodeId parse_union_decl() {
     auto union_token = next();
-    auto name = parse_scoped_name();
+    auto name = expect_identifier("Expected union name after 'union' keyword");
     Option<NodeId> generic_parameter_list = try_parse_generic_parameter_list();
     Option<NodeId> body = try_parse_class_body();
     return m_output.add_node(
@@ -587,12 +587,17 @@ public:
           "Expected identifier after 'class' keyword in class declaration"
       );
     }
-    auto name = parse_scoped_name();
+    auto name = expect_identifier("Expected class name after 'class' keyword");
     Option<NodeId> generic_parameter_list = try_parse_generic_parameter_list();
     Option<NodeId> header_decls = try_parse_class_header_decls();
     Option<NodeId> base_class_list = try_parse_base_type_list();
     Option<NodeId> implicit_parameter_list = try_parse_implicit_parameter_list();
     Option<NodeId> body = try_parse_class_body();
+
+    if (!header_decls.has_value() && !body.has_value()) {
+      throw_parser_error(class_token.id, "Missing body in class declaration");
+    }
+
     return m_output.add_node(
         class_token.id,
         m_token_index,
@@ -968,7 +973,7 @@ public:
     if (!is_identifier(peek().type)) {
       throw_parser_error_at_current_location("Expected type name after 'type' keyword");
     }
-    auto name = parse_scoped_name();
+    auto name = expect_identifier("Expected type name after 'type' keyword");
     Option<NodeId> generic_parameter_list = try_parse_generic_parameter_list();
     Option<NodeId> type_expr;
     if (peek().type == TokenType::ASSIGN) {
@@ -1002,7 +1007,7 @@ public:
     if (!is_identifier(peek().type)) {
       throw_parser_error_at_current_location("Expected function name after 'fun' keyword");
     }
-    auto name = parse_scoped_name();
+    auto name = expect_identifier("Expected function name after 'fun' keyword");
 
     NodeId signature = parse_function_signature();
     Option<NodeId> body = try_parse_function_body();

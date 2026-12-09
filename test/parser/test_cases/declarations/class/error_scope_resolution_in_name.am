@@ -1,0 +1,5 @@
+class A::B::C {}
+
+/* EXPECTED_OUTPUT:
+ERROR("Missing body in class declaration (at test/parser/test_cases/declarations/class/error_scope_resolution_in_name.am:1:1)")
+*/

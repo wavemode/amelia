@@ -2,7 +2,7 @@
 // main: example
 
 // file: test/loader/example.am
-open class A
+open class A {}
 
 /* EXPECTED_OUTPUT:
 LoaderResult(
