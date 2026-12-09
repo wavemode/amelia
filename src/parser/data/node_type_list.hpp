@@ -748,12 +748,6 @@ struct OverrideDeclNode {
   NodeId decl;
 };
 
-struct DefaultDeclNode {
-  NodeId decl;
-};
-
-struct DefaultLiteralNode {};
-
 struct AsyncDeclNode {
   NodeId decl;
 };
@@ -1032,8 +1026,6 @@ struct TypeFieldNode {};
   X(ImplicitDeclNode)                                                                              \
   X(OpenDeclNode)                                                                                  \
   X(OverrideDeclNode)                                                                              \
-  X(DefaultDeclNode)                                                                               \
-  X(DefaultLiteralNode)                                                                            \
   X(BuiltinTypeNode)                                                                               \
   X(BitIntTypeNode)                                                                                \
   X(ImportDeclNode)                                                                                \

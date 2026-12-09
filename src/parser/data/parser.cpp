@@ -715,8 +715,6 @@ public:
       return parse_class_body_visibility_decl();
     case TokenType::KEYWORD_IMPLICIT:
       return parse_class_body_implicit_decl();
-    case TokenType::KEYWORD_DEFAULT:
-      return parse_class_body_default_decl();
     case TokenType::KEYWORD_OPEN:
       return parse_class_body_open_decl();
     case TokenType::KEYWORD_OVERRIDE:
@@ -768,12 +766,6 @@ public:
     auto override_token = next();
     NodeId decl = parse_class_body_decl();
     return m_output.add_node(override_token.id, m_token_index, OverrideDeclNode{decl});
-  }
-
-  NodeId parse_class_body_default_decl() {
-    auto default_token = next();
-    auto decl = parse_class_body_decl();
-    return m_output.add_node(default_token.id, m_token_index, DefaultDeclNode{decl});
   }
 
   NodeId parse_class_body_implicit_decl() {
@@ -1912,8 +1904,6 @@ public:
       return parse_this_literal();
     case TokenType::KEYWORD_SUPER:
       return parse_super_literal();
-    case TokenType::KEYWORD_DEFAULT:
-      return parse_default_literal();
     case TokenType::KEYWORD_BOOL:
     case TokenType::KEYWORD_BYTE:
     case TokenType::KEYWORD_SHORT:
@@ -1999,7 +1989,7 @@ public:
     while (peek().type == TokenType::SEMICOLON) {
       ++m_token_index; // consume any leading ';' characters
     }
-    
+
     List<NodeId> clauses;
     Option<NodeId> else_body;
     bool saw_else = false;
@@ -2343,12 +2333,6 @@ public:
     }
     return m_output.add_node(type_token.id, m_token_index, BuiltinTypeNode{kind});
   }
-
-  NodeId parse_default_literal() {
-    auto default_token = next();
-    return m_output.add_node(default_token.id, m_token_index, DefaultLiteralNode{});
-  }
-
   NodeId parse_this_literal() {
     auto this_token = next();
     return m_output.add_node(this_token.id, m_token_index, ThisLiteralNode{});
