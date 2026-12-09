@@ -1,8 +1,8 @@
 fun f() {
   static when (x) {
-    5 => y = 5;
-    10 => z = 10;
-    else => t = 20;
+    5 => y = 5,
+    10 => z = 10,
+    else => t = 20,
   }
 }
 

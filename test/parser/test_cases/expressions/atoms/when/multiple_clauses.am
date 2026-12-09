@@ -1,7 +1,7 @@
 let x = when (y) {
-    5 => 10;
-    10 => 20;
-    else => 30;
+    5 => 10,
+    10 => 20,
+    else => 30,
 }
 
 /* EXPECTED_OUTPUT:

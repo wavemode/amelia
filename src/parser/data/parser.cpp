@@ -51,17 +51,6 @@ public:
   }                                                                                                \
   read_token_type(TOKEN_TYPE, "Expected comma between successive items");
 
-#define COMMA_OR_SEMICOLON_SEPARATED_UNTIL(TOKEN_TYPE, CODE)                                       \
-  while (peek().type != TOKEN_TYPE) {                                                              \
-    CODE;                                                                                          \
-    if (peek().type == TokenType::COMMA || peek().type == TokenType::SEMICOLON) {                  \
-      ++m_token_index;                                                                             \
-    } else {                                                                                       \
-      break;                                                                                       \
-    }                                                                                              \
-  }                                                                                                \
-  read_token_type(TOKEN_TYPE, "Expected comma or semicolon between successive items");
-
   void parse_module() {
     List<NodeId> decls;
     auto start_token = peek();
@@ -2016,7 +2005,7 @@ public:
     List<NodeId> clauses;
     Option<NodeId> else_body;
     bool saw_else = false;
-    COMMA_OR_SEMICOLON_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, {
+    COMMA_SEPARATED_UNTIL(TokenType::RIGHT_BRACE, {
       if (peek().type == TokenType::KEYWORD_ELSE) {
         ++m_token_index;
         read_token_type(TokenType::FAT_ARROW, "Expected '=>' after 'else' in 'when' block");

@@ -1,8 +1,8 @@
 fun f() {
     when (y) {
-        1, 2, 3 =>           z = 10;
-        is int, is float =>  z = "huh?";
-        else =>              z = 30;
+        1, 2, 3 =>           z = 10,
+        is int, is float =>  z = "huh?",
+        else =>              z = 30,
     }
 }
 
