@@ -5,7 +5,7 @@
 #include "testing/data/compiler_test_case_collection.hpp"
 #include "testing/data/compiler_test_case_outcome.hpp"
 #include "testing/data/compiler_test_execution_context.hpp"
-#include "testing/effect/lexer_test_case_runner.hpp"
+#include "testing/data/lexer_test_case_runner.hpp"
 #include "testing/logic/compiler_test_cases.hpp"
 #include "util/data/text_utils.hpp"
 #include "util/effect/console_printer.hpp"
