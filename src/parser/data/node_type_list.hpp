@@ -675,7 +675,7 @@ struct ConceptDeclNode {
   Option<NodeId> generic_parameter_list;
   Option<NodeId> base_concept_list;
   Option<NodeId> implicit_parameter_list;
-  Option<NodeId> body;
+  NodeId body;
 };
 
 struct GenericParameterNode {
@@ -801,7 +801,7 @@ struct RecordDeclNode {
 struct UnionDeclNode {
   NodeId name;
   Option<NodeId> generic_parameter_list;
-  Option<NodeId> body;
+  NodeId body;
 };
 
 struct EnumDeclNode {

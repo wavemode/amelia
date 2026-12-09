@@ -334,8 +334,11 @@ public:
     auto name = expect_identifier("Expected union name after 'union' keyword");
     Option<NodeId> generic_parameter_list = try_parse_generic_parameter_list();
     Option<NodeId> body = try_parse_class_body();
+    if (!body.has_value()) {
+      throw_parser_error_at_current_location("Expected '{' to begin union declaration");
+    }
     return m_output.add_node(
-        union_token.id, m_token_index, UnionDeclNode{name, generic_parameter_list, body}
+        union_token.id, m_token_index, UnionDeclNode{name, generic_parameter_list, body.value()}
     );
   }
 
@@ -560,11 +563,14 @@ public:
     Option<NodeId> base_concept_list = try_parse_base_type_list();
     Option<NodeId> implicit_parameter_list = try_parse_implicit_parameter_list();
     Option<NodeId> body = try_parse_class_body();
+    if (!body.has_value()) {
+      throw_parser_error_at_current_location("Expected '{' to begin concept declaration");
+    }
     return m_output.add_node(
         concept_token.id,
         m_token_index,
         ConceptDeclNode{
-            name, generic_parameter_list, base_concept_list, implicit_parameter_list, body
+            name, generic_parameter_list, base_concept_list, implicit_parameter_list, body.value()
         }
     );
   }
