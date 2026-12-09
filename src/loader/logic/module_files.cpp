@@ -19,7 +19,15 @@
 #include "util/interface/file_loader.hpp"
 
 namespace amelia {
+
 namespace {
+
+const Location &get_identifier_text(
+    String &output, const ModuleFileContents &file_contents, NodeId node_id
+) {
+  get_identifier_text(output, file_contents.tokens, file_contents.ast, node_id);
+  return node_location(file_contents.tokens, file_contents.ast, node_id);
+}
 
 Option<Box<ModuleFileContents>> read_module_file(IFileLoader &file_loader, const FilePath &path) {
   auto result = Box<ModuleFileContents>::emplace(String(), LexerResult(), ParserResult());
@@ -84,7 +92,7 @@ NodeId extract_visibility(
       }
 
       String scope;
-      get_identifier_text(scope, module_file_contents.ast, visibility_node.scope.value());
+      get_identifier_text(scope, module_file_contents, visibility_node.scope.value());
       output.scope = ModuleName(scope);
     }
 
@@ -116,7 +124,7 @@ void get_init_pattern_names(
     break;
   case NodeType::IdentifierPatternNode:
     get_identifier_text(
-        output.emplace_back(), module_file_contents.ast, node.as_IdentifierPatternNode().identifier
+        output.emplace_back(), module_file_contents, node.as_IdentifierPatternNode().identifier
     );
     break;
   case NodeType::ArrayPatternNode:
@@ -175,7 +183,7 @@ void extract_item_name(
   const auto &node = module_file_contents.ast.get_node(node_id);
   switch (node.type()) {
   case NodeType::ClassDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_ClassDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_ClassDeclNode().name);
     break;
   case NodeType::OpenDeclNode:
     extract_item_name(output, module_file_contents, node.as_OpenDeclNode().decl);
@@ -187,25 +195,25 @@ void extract_item_name(
     extract_item_name(output, module_file_contents, node.as_RecordDeclNode().decl);
     break;
   case NodeType::ConceptDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_ConceptDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_ConceptDeclNode().name);
     break;
   case NodeType::EnumDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_EnumDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_EnumDeclNode().name);
     break;
   case NodeType::FunctionDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_FunctionDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_FunctionDeclNode().name);
     break;
   case NodeType::AsyncDeclNode:
     extract_item_name(output, module_file_contents, node.as_AsyncDeclNode().decl);
     break;
   case NodeType::ImplicitDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_ImplicitDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_ImplicitDeclNode().name);
     break;
   case NodeType::TypeDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_TypeDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_TypeDeclNode().name);
     break;
   case NodeType::UnionDeclNode:
-    get_identifier_text(output, module_file_contents.ast, node.as_UnionDeclNode().name);
+    get_identifier_text(output, module_file_contents, node.as_UnionDeclNode().name);
     break;
   default:
     throw_not_implemented();
@@ -243,7 +251,7 @@ Box<LoadedModuleImportDecl> build_module_import_decl(
 
   Option<String> alias;
   if (node.alias.has_value()) {
-    get_identifier_text(alias.emplace(), module_file_contents.ast, node.alias.value());
+    get_identifier_text(alias.emplace(), module_file_contents, node.alias.value());
   }
   return Box<LoadedModuleImportDecl>::emplace(
       LoadedImportDecl{
@@ -287,10 +295,10 @@ Box<LoadedNamedImportDecl> build_named_import_decl(
 
     const auto &named_item_node = item_node.as_ImportItemNode();
     auto &item = items.emplace_back();
-    get_identifier_text(item.name, module_file_contents.ast, named_item_node.name);
+    get_identifier_text(item.name, module_file_contents, named_item_node.name);
     if (named_item_node.alias.has_value()) {
       get_identifier_text(
-          item.alias.emplace(), module_file_contents.ast, named_item_node.alias.value()
+          item.alias.emplace(), module_file_contents, named_item_node.alias.value()
       );
     }
   }
@@ -318,7 +326,7 @@ Box<LoadedWildcardImportDecl> build_wildcard_import_decl(
         module_file_contents.ast.get_node(node.hiding_clause.value()).as_ImportHidingClauseNode();
     for (NodeId hidden_item_node_id : hiding_clause_node.hidden_items) {
       String hidden_name;
-      get_identifier_text(hidden_name, module_file_contents.ast, hidden_item_node_id);
+      get_identifier_text(hidden_name, module_file_contents, hidden_item_node_id);
       hidden_items.add(move(hidden_name));
     }
   }
@@ -340,7 +348,7 @@ Box<LoadedImportDecl> build_import_decl(
   const auto &node = module_file_contents.ast.get_node(node_id).as_ImportDeclNode();
 
   String module_name_text;
-  get_identifier_text(module_name_text, module_file_contents.ast, node.module);
+  get_identifier_text(module_name_text, module_file_contents, node.module);
   ModuleName module_name(module_name_text);
 
   if (node.items.has_value()) {
@@ -458,7 +466,7 @@ Box<LoadedTopLevelDecl> build_module_decl(
   const auto &node = module_file_contents.ast.get_node(node_id).as_ModuleNode();
 
   String module_name_text;
-  get_identifier_text(module_name_text, module_file_contents.ast, node.name.value());
+  get_identifier_text(module_name_text, module_file_contents, node.name.value());
 
   if (node.decls.has_value()) {
     // this is a submodule declaration
