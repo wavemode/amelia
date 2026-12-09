@@ -1,0 +1,13 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+import b
+module a
+
+// file: test/loader/b.am
+const x = 10
+
+/* EXPECTED_OUTPUT:
+ERROR("Module name declaration must appear before any declarations or imports (at test/loader/a.am:2:1)")
+*/

@@ -1,8 +1,9 @@
 #include "module_resolution_result.hpp"
 
-#include "loaded_variable_decl.hpp"
+#include "loader/data/loaded_item_decl.hpp"
+#include "loader/data/loaded_submodule_decl.hpp"
+#include "loader/data/loaded_variable_decl.hpp"
 #include "loader/data/module_file_details.hpp"
-#include "loader/logic/module_resolution.hpp"
 #include "util/data/serialize.hpp"
 
 namespace amelia {
@@ -12,14 +13,8 @@ Serialize serialize_module_resolution_result(const ModuleResolutionResult &modul
   result.set_object_name("ModuleResolutionResult");
 
   result.add_object_field("name", Serialize::of(module.body->name).quoted());
-  result.add_object_field("location", Serialize::of(module_location(module)).quoted());
+  result.add_object_field("location", Serialize::of(module.location).quoted());
   result.add_object_field("visibility", serialize_loaded_declaration_visibility(module.visibility));
-
-  Serialize submodules;
-  for (const auto &submodule_name : module.submodules.keys()) {
-    submodules.add_list_item(Serialize::quoted(submodule_name));
-  }
-  result.add_object_field("submodules", submodules);
 
   Serialize decls;
   for (const auto &[decl_name, decl_list] : module.decls) {
@@ -30,10 +25,15 @@ Serialize serialize_module_resolution_result(const ModuleResolutionResult &modul
       decl_serialized.add_object_field(
           "visibility", serialize_loaded_declaration_visibility(decl->visibility)
       );
-      decl_serialized.add_object_field(
-          "kind",
-          decl->is<LoadedVariableDecl>() ? Serialize::quoted("variable") : Serialize::quoted("item")
-      );
+      Serialize kind;
+      if (decl->is<LoadedVariableDecl>()) {
+        kind = Serialize::quoted("variable");
+      } else if (decl->is<LoadedItemDecl>()) {
+        kind = Serialize::quoted("item");
+      } else if (decl->is<LoadedSubmoduleDecl>()) {
+        kind = Serialize::quoted("submodule");
+      }
+      decl_serialized.add_object_field("kind", kind);
       decls.add_list_item(decl_serialized);
     }
   }

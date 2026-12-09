@@ -73,15 +73,9 @@ void ModuleName::to_string(AbstractString &output) const {
 }
 
 uint64_t ModuleName::hash_code() const noexcept {
-  HashState st;
-  st.init();
-  for (size_t i = 0; i < m_parts.size(); ++i) {
-    st.update(m_parts[i].data().ptr(), m_parts[i].data().size());
-    if (i < m_parts.size() - 1) {
-      st.update("::", 2);
-    }
-  }
-  return st.finalize();
+  String out;
+  to_string(out);
+  return out.hash_code();
 }
 
 bool ModuleName::operator==(const ModuleName &other) const noexcept {

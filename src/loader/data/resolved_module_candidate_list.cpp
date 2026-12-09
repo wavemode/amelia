@@ -4,13 +4,18 @@
 
 namespace amelia {
 
-void ResolvedModuleCandidateList::add_module(Box<ModuleResolutionResult> module) {
+ModuleResolutionResult &ResolvedModuleCandidateList::add_module(
+    Box<ModuleResolutionResult> module
+) {
   auto module_contents = module->file->contents->text_contents.text();
-  if (m_seen_contents.has(module_contents)) {
-    return;
+  auto existing_module = m_seen_contents.find(module_contents);
+  if (existing_module.has_value()) {
+    return *existing_module.value();
   }
+  auto &module_ref = *module;
   m_candidates.push_back(move(module));
-  m_seen_contents.add(module_contents);
+  m_seen_contents.set(module_contents, module_ref);
+  return module_ref;
 }
 
 Slice<Box<ModuleResolutionResult>> ResolvedModuleCandidateList::modules() {

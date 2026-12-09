@@ -8,7 +8,7 @@
 namespace amelia {
 
 struct ResolvedModuleCandidateList {
-  void add_module(Box<ModuleResolutionResult> module);
+  ModuleResolutionResult &add_module(Box<ModuleResolutionResult> module);
 
   Slice<Box<ModuleResolutionResult>> modules();
   ConstSlice<Box<ModuleResolutionResult>> modules() const;
@@ -24,7 +24,7 @@ struct ResolvedModuleCandidateList {
   const Box<ModuleResolutionResult> &operator[](size_t index) const;
 
 private:
-  Set<Text> m_seen_contents;
+  Map<Text, Ref<ModuleResolutionResult>> m_seen_contents;
   List<Box<ModuleResolutionResult>> m_candidates;
 };
 

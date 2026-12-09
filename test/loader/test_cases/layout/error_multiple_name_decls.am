@@ -1,0 +1,10 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+module a
+module a
+
+/* EXPECTED_OUTPUT:
+ERROR("Duplicate module name declaration (at test/loader/a.am:2:1)")
+*/

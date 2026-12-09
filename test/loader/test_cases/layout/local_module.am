@@ -1,0 +1,17 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+local module a
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Local"
+    )
+  ]
+)
+*/

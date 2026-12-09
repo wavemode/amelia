@@ -1,0 +1,18 @@
+// path: test/loader
+// path: test/loader2
+// main: example
+
+// file: test/loader/example.am
+import a::b::c
+
+// file: test/loader2/a/b.am
+
+
+// file: test/loader/a/b.am
+
+// file: test/loader/a/b/c.am
+const x = 10
+
+/* EXPECTED_OUTPUT:
+ERROR("Module 'a::b::c' has an ambiguous parent (candidates: test/loader2/a/b.am:1:1, test/loader/a/b.am:1:1) (at test/loader/a/b/c.am:1:1)")
+*/

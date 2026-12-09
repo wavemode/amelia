@@ -68,16 +68,9 @@ void FilePath::to_string(AbstractString &output) const {
 }
 
 uint64_t FilePath::hash_code() const {
-  HashState st;
-  st.init();
-  if (m_absolute) {
-    st.update("/", 1);
-  }
-  for (const auto &path_part : m_parts) {
-    st.update(path_part.data().ptr(), path_part.data().size());
-  }
-  st.update(m_extension.data().ptr(), m_extension.data().size());
-  return st.finalize();
+  String out;
+  to_string(out);
+  return out.hash_code();
 }
 
 bool FilePath::operator==(const FilePath &other) const {

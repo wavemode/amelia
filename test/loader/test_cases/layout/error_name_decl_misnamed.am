@@ -1,0 +1,9 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+module b
+
+/* EXPECTED_OUTPUT:
+ERROR("Module name declaration does not match file name (at test/loader/a.am:1:1)")
+*/

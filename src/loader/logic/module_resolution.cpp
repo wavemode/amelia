@@ -61,12 +61,14 @@ Option<Ref<ModuleResolutionResult>> get_parent_module(
         if (i > 0) {
           error_message.append(", ");
         }
-        module_location(*top_level_candidates[i]).to_string(error_message);
+        top_level_candidates[i]->location.to_string(error_message);
       }
       error_message.append(')');
 
-      throw LoaderError(module_location(module), move(error_message));
+      throw LoaderError(module.location, move(error_message));
     }
+
+    working_module_name.pop_part();
   }
 
   return {};
@@ -111,12 +113,6 @@ ModuleResolutionResult &lookup_imported_module(
   }
 
   auto &found_modules_list = *found_modules.value();
-  if (found_modules_list.size() == 1) {
-    auto &target_module = *found_modules_list[0];
-    importer.lookup_cache.set(target_module_name, target_module);
-    return target_module;
-  }
-
   List<Ref<ModuleResolutionResult>> visible_modules;
   for (auto &candidate_module : found_modules_list) {
     if (module_is_visible_to_importer(resolved_modules, importer.body->name, *candidate_module)) {
@@ -132,7 +128,7 @@ ModuleResolutionResult &lookup_imported_module(
       if (i > 0) {
         error_message.append(", ");
       }
-      module_location(*found_modules_list[i]).to_string(error_message);
+      found_modules_list[i]->location.to_string(error_message);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
@@ -146,7 +142,7 @@ ModuleResolutionResult &lookup_imported_module(
       if (i > 0) {
         error_message.append(", ");
       }
-      module_location(*visible_modules[i]).to_string(error_message);
+      visible_modules[i]->location.to_string(error_message);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
@@ -178,10 +174,19 @@ void add_submodule(ModuleResolutionResult &parent_module, ModuleResolutionResult
     parent_module.body->name.to_string(error_message);
     error_message.append("'");
 
-    throw LoaderError(module_location(submodule), move(error_message));
+    throw LoaderError(submodule.location, move(error_message));
   }
 
   parent_module.submodules.set(submodule_name, submodule);
+}
+
+const Location &submodule_location(
+    ConstRef<ModuleFileDetails> file, ConstRef<LoadedSubmoduleDecl> submodule_decl
+) {
+  NodeId root_node_id = submodule_decl->node_id;
+  const auto &root_node = file->contents->ast.get_node(root_node_id);
+  const auto &root_token = file->contents->tokens.get_token(root_node.start_token());
+  return root_token.location;
 }
 
 ModuleResolutionResult &build_resolved_module_details(
@@ -192,11 +197,23 @@ ModuleResolutionResult &build_resolved_module_details(
     Option<ConstRef<LoadedSubmoduleDecl>> parent_submodule_decl
 ) {
   const auto &module_name = module_body.name;
+  String name_text;
+  module_name.to_string(name_text);
   auto &resolved_modules_list = resolved_modules.get_or_default(module_name, {});
-  auto result = Box<ModuleResolutionResult>::emplace(module_file_details, module_body);
+  auto result = Box<ModuleResolutionResult>::emplace(
+      module_file_details,
+      module_body,
+      parent_submodule_decl.has_value()
+          ? submodule_location(module_file_details, parent_submodule_decl.value())
+          : Location{
+                module_file_details.contents->tokens.filename(),
+                module_file_details.contents->text_contents.begin(),
+                1,
+                1
+            }
+  );
 
-  auto &result_ref = *result;
-  resolved_modules_list.add_module(move(result));
+  auto &result_ref = resolved_modules_list.add_module(move(result));
 
   if (parent_module.has_value()) {
     result_ref.cached_parent = parent_module;
@@ -421,15 +438,6 @@ void resolve_all_imports(Map<ModuleName, ResolvedModuleCandidateList> &resolved_
 }
 
 } // namespace
-
-const Location &module_location(const ModuleResolutionResult &module) {
-  NodeId root_node_id = module.parent_submodule_decl.has_value()
-                            ? module.parent_submodule_decl.value()->node_id
-                            : module.file->contents->ast.get_root_node_id();
-  const auto &root_node = module.file->contents->ast.get_node(root_node_id);
-  const auto &root_token = module.file->contents->tokens.get_token(root_node.start_token());
-  return root_token.location;
-}
 
 void resolve_modules(
     Map<ModuleName, ResolvedModuleCandidateList> &output,

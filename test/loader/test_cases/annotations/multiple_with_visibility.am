@@ -12,7 +12,7 @@ LoaderResult(
   modules=[
     ModuleResolutionResult(
       name="example",
-      location="test/loader/example.am:2:1",
+      location="test/loader/example.am:1:1",
       visibility="Default",
       decls=[
         LoadedTopLevelDecl(
