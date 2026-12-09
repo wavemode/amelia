@@ -1,0 +1,15 @@
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="empty",
+      location="examples/loader/empty.am:1:1",
+      visibility="Default"
+    )
+  ]
+)
+*/
+
+// path: examples/loader
+// main: empty
+// file: examples/loader/empty.am

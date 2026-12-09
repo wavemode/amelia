@@ -1,9 +1,13 @@
 #include "compiler_test_cases.hpp"
 
+#include "directives.hpp"
 #include "lexer/data/lexer.hpp"
 #include "lexer/data/lexer_context.hpp"
 #include "lexer/data/lexer_result.hpp"
 #include "lexer/data/token.hpp"
+#include "loader/data/loader_result.hpp"
+#include "loader/data/loader_settings.hpp"
+#include "loader/logic/main.hpp"
 #include "parser/data/node_formatter.hpp"
 #include "parser/data/parser.hpp"
 #include "parser/data/parser_result.hpp"
@@ -12,7 +16,10 @@
 #include "testing/data/compiler_test_case_collection.hpp"
 #include "testing/data/compiler_test_case_outcome.hpp"
 #include "testing/data/compiler_test_execution_context.hpp"
+#include "testing/data/fake_file_loader.hpp"
+#include "testing/data/structured_compiler_test_case.hpp"
 #include "testing/interface/test_case_runner.hpp"
+#include "util/data/serialize.hpp"
 #include "util/data/slice_utils.hpp"
 #include "util/data/text_utils.hpp"
 #include "util/interface/environment_reader.hpp"
@@ -221,6 +228,33 @@ void run_parser_test_case(AbstractString &output, const CompilerTestCase &test_c
   NodeFormatter node_formatter(parser_result);
   node_formatter.format_node(output, parser_result.get_root_node_id());
   output.append("\n");
+}
+
+void run_loader_test_case(AbstractString &output, const CompilerTestCase &test_case) {
+  StructuredCompilerTestCase structured_test_case;
+  structured_test_case.test_case = test_case;
+  parse_directives(structured_test_case, test_case);
+
+  LoaderSettings loader_settings;
+  for (const auto &path_directive : structured_test_case.path) {
+    loader_settings.search_path.push_back(FilePath(path_directive.path));
+  }
+
+  FakeFileLoader file_loader;
+  for (const auto &file_directive : structured_test_case.files) {
+    file_loader.add_file(file_directive.path, String(file_directive.contents));
+  }
+
+  LoaderResult loader_result;
+  import_module(
+      loader_result,
+      file_loader,
+      ModuleName(structured_test_case.main_module.value()),
+      loader_settings
+  );
+
+  serialize_loader_result(loader_result).to_string(output);
+  output.append('\n');
 }
 
 } // namespace amelia

@@ -1,3 +1,8 @@
+// path: example/loader
+// main: single
+
+// file: example/loader/single.am
+
 const x = 5
 
 fun y() {
@@ -5,3 +10,32 @@ fun y() {
 }
 
 class z {}
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="single",
+      location="example/loader/single.am:2:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="y",
+          visibility="Default",
+          kind="item"
+        ),
+        LoadedTopLevelDecl(
+          name="x",
+          visibility="Default",
+          kind="variable"
+        ),
+        LoadedTopLevelDecl(
+          name="z",
+          visibility="Default",
+          kind="item"
+        )
+      ]
+    )
+  ]
+)
+*/
