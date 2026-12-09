@@ -1,0 +1,15 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+import a (b)
+
+// file: test/loader/a.am
+import c (b)
+
+// file: test/loader/c.am
+const b = 1
+
+/* EXPECTED_OUTPUT:
+ERROR("Name 'b' not importable from module 'a' (at test/loader/example.am:1:1)")
+*/

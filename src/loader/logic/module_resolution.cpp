@@ -396,10 +396,37 @@ void resolve_named_import(
   if (import.target_name.has_value()) {
     const String &target_name = import.target_name.value();
 
-    if (!target_module.decls.has(target_name)) {
+    auto target_decl_list = target_module.decls.find(target_name);
+    if (target_decl_list.has_value()) {
+      bool any_visible = false;
+      for (const auto &decl : *target_decl_list.value()) {
+        if (is_visible_to_module(module.body->name, decl->visibility)) {
+          any_visible = true;
+          break;
+        }
+      }
+      if (!any_visible) {
+        String error_message("Name '");
+        error_message.append(target_name);
+        error_message.append("' not importable from module '");
+        target_module.body->name.to_string(error_message);
+        error_message.append('\'');
+        throw_error_at_node_id(*module.file->contents, import.decl->node_id, move(error_message));
+      }
+
+    } else {
       auto named_import_in_target = target_module.named_imports.find(target_name);
       if (named_import_in_target.has_value()) {
         auto &target_import = *named_import_in_target.value();
+
+        if (!is_visible_to_module(module.body->name, target_import.decl->visibility, false)) {
+          String error_message("Name '");
+          error_message.append(target_name);
+          error_message.append("' not importable from module '");
+          target_module.body->name.to_string(error_message);
+          error_message.append('\'');
+          throw_error_at_node_id(*module.file->contents, import.decl->node_id, move(error_message));
+        }
 
         if (target_import.state == ModuleImportState::RESOLUTION_IN_PROGRESS) {
           String error_message("Import of name '");
@@ -418,7 +445,7 @@ void resolve_named_import(
         error_message.append(target_name);
         error_message.append("' not found in module '");
         target_module.body->name.to_string(error_message);
-        error_message.append("'");
+        error_message.append('\'');
         throw_error_at_node_id(*module.file->contents, import.decl->node_id, move(error_message));
       }
     }

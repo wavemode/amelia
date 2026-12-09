@@ -1,0 +1,12 @@
+// path: test/loader
+// main: a
+
+// file: test/loader/a.am
+public import b (b)
+
+// file: test/loader/b.am
+public import a (b)
+
+/* EXPECTED_OUTPUT:
+ERROR("Import of name 'b' from module 'a' is circular (at test/loader/b.am:1:8)")
+*/
