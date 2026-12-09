@@ -78,6 +78,9 @@ public:
 
     m_indent_level += 2;
     for (const auto &field : detail.fields) {
+      if (field.second.m_kind == SerializeKind::Null) {
+        continue;
+      }
       open_line();
       m_out.append(field.first);
       m_out.append("=");

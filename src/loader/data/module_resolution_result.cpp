@@ -16,16 +16,11 @@ Serialize serialize_module_resolution_result(const ModuleResolutionResult &modul
   result.add_object_field("visibility", serialize_loaded_declaration_visibility(module.visibility));
 
   Serialize submodules;
-  bool has_submodules = false;
   for (const auto &submodule_name : module.submodules.keys()) {
     submodules.add_list_item(Serialize::quoted(submodule_name));
-    has_submodules = true;
   }
-  if (has_submodules) {
-    result.add_object_field("submodules", submodules);
-  }
+  result.add_object_field("submodules", submodules);
 
-  bool has_decls = false;
   Serialize decls;
   for (const auto &[decl_name, decl_list] : module.decls) {
     for (const auto &decl : decl_list) {
@@ -40,14 +35,10 @@ Serialize serialize_module_resolution_result(const ModuleResolutionResult &modul
           decl->is<LoadedVariableDecl>() ? Serialize::quoted("variable") : Serialize::quoted("item")
       );
       decls.add_list_item(decl_serialized);
-      has_decls = true;
     }
   }
-  if (has_decls) {
-    result.add_object_field("decls", decls);
-  }
+  result.add_object_field("decls", decls);
 
-  bool has_imports = false;
   Serialize imports;
   for (const auto &[imported_name, import_details] : module.resolved_imports) {
     Serialize import;
@@ -60,11 +51,8 @@ Serialize serialize_module_resolution_result(const ModuleResolutionResult &modul
         "target_module", Serialize::of(import_details.target_module->body->name).quoted()
     );
     imports.add_list_item(import);
-    has_imports = true;
   }
-  if (has_imports) {
-    result.add_object_field("imports", imports);
-  }
+  result.add_object_field("imports", imports);
 
   return result;
 }

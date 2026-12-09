@@ -15,7 +15,7 @@ int main() {
   import_module(
       loader_result,
       file_loader,
-      ModuleName("single"),
+      ModuleName("empty"),
       LoaderSettings{List({FilePath("test/loader/test_cases")})}
   );
 
