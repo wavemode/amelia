@@ -1,0 +1,27 @@
+// path: test/loader
+// main: example
+
+// file: test/loader/example.am
+
+@annotation("test 1")
+@annotation("test 2")
+local const z = 10
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:2:1",
+      visibility="Default",
+      decls=[
+        LoadedTopLevelDecl(
+          name="z",
+          visibility="Local",
+          kind="variable"
+        )
+      ]
+    )
+  ]
+)
+*/

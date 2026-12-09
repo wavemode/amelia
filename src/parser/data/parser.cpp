@@ -141,6 +141,8 @@ public:
       return parse_import_decl();
     case TokenType::KEYWORD_MODULE:
       return parse_module_decl();
+    case TokenType::AT:
+      return parse_annotated_decl(true);
     default:
       break;
     }
@@ -164,7 +166,6 @@ public:
       );
     }
     auto path = parse_scoped_name();
-    auto items_token = peek();
     auto items = try_parse_import_items();
     auto hiding_clause = try_parse_import_hiding_clause();
     auto alias = try_parse_import_alias();
@@ -291,11 +292,12 @@ public:
     return m_output.add_node(sealed_token.id, m_token_index, SealedDeclNode{decl});
   }
 
-  NodeId parse_annotated_decl() {
+  NodeId parse_annotated_decl(bool top_level = false) {
     auto at_token = next();
     auto name = parse_annotation_name();
     auto args = try_parse_annotation_arguments();
-    auto stmt = expect_decl("Expected declaration after annotation");
+    auto stmt = top_level ? expect_top_level_decl("Expected declaration after annotation")
+                          : expect_decl("Expected declaration after annotation");
     return m_output.add_node(at_token.id, m_token_index, AnnotationNode{name, args, stmt});
   }
 

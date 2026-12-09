@@ -1,0 +1,9 @@
+// path: test/loader
+// main: err::a
+
+// file: test/loader/err/a.am
+local (err::a::b) const z = 10
+
+/* EXPECTED_OUTPUT:
+ERROR("Current module is not within declared visibility scope (at test/loader/err/a.am:1:1)")
+*/

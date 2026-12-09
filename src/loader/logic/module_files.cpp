@@ -376,12 +376,15 @@ Box<LoadedTopLevelDecl> build_top_level_declaration(
   List<NodeId> annotations;
   node_id = extract_annotations(annotations, module_file_contents, node_id);
   LoadedDeclarationVisibility visibility;
+  NodeId visibility_node_id = node_id;
   node_id = extract_visibility(visibility, module_file_contents, node_id);
 
   if (visibility.scope.has_value() &&
       !is_module_within_scope(module_name, visibility.scope.value())) {
     throw_error_at_node_id(
-        module_file_contents, node_id, "Current module is not within declared visibility scope"
+        module_file_contents,
+        visibility_node_id,
+        "Current module is not within declared visibility scope"
     );
   }
 

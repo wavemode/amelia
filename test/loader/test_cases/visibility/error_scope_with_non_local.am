@@ -1,0 +1,9 @@
+// path: test/loader
+// main: err
+
+// file: test/loader/err.am
+public (a::b) const z = 10
+
+/* EXPECTED_OUTPUT:
+ERROR("Visibility scope is only allowed with 'local' visibility (at test/loader/err.am:1:1)")
+*/
