@@ -24,14 +24,14 @@ Rational::Rational(uint64_t value) : m_numerator(value), m_denominator(1) {}
 
 Rational::Rational(int64_t value) : m_numerator(value), m_denominator(1) {}
 
-Rational::Rational(Integer value) : m_numerator(value), m_denominator(1) {}
-
-Rational::Rational(Integer numerator, Integer denominator)
-    : m_numerator(numerator), m_denominator(denominator) {
-  normalize();
-}
+Rational::Rational(Integer value) : m_numerator(move(value)), m_denominator(1) {}
 
 Rational::Rational(const String &value) : Rational(value.text()) {}
+
+Rational::Rational(Integer numerator, Integer denominator)
+    : m_numerator(move(numerator)), m_denominator(move(denominator)) {
+  normalize();
+}
 
 Rational::Rational(Text value) {
   if (TextUtils::contains(value, ".")) {

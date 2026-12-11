@@ -1,0 +1,35 @@
+// path: test/loader
+// path: test/loader2
+// main: example
+
+// file: test/loader/a.am
+/* same */
+
+// file: test/loader2/a.am
+/* same */
+
+// file: test/loader/example.am
+import a
+
+/* EXPECTED_OUTPUT:
+LoaderResult(
+  modules=[
+    ModuleResolutionResult(
+      name="a",
+      location="test/loader/a.am:1:1",
+      visibility="Default"
+    ),
+    ModuleResolutionResult(
+      name="example",
+      location="test/loader/example.am:1:1",
+      visibility="Default",
+      imports=[
+        ResolvedImportDetails(
+          imported_name="a",
+          target_module="a"
+        )
+      ]
+    )
+  ]
+)
+*/

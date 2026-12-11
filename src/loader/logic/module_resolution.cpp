@@ -37,35 +37,10 @@ Option<Ref<ModuleResolutionResult>> get_parent_module(
   while (working_module_name.num_parts() > 0) {
     auto candidates = resolved_modules.find(working_module_name);
     if (candidates.has_value()) {
-
-      auto &candidate_list = *candidates.value();
-      List<Ref<ModuleResolutionResult>> top_level_candidates;
-      for (auto &candidate_module : candidate_list) {
-        if (candidate_module->body->is<LoadedTopLevelModuleBody>()) {
-          top_level_candidates.push_back(*candidate_module);
-        }
-      }
-
-      if (top_level_candidates.size() == 1) {
-        auto &parent_module = *top_level_candidates[0];
-        module.cached_parent = parent_module;
-        module.is_parent_cached = true;
-        return parent_module;
-      }
-
-      String error_message("Module '");
-      module.body->name.to_string(error_message);
-      error_message.append("' has an ambiguous parent (candidates: ");
-
-      for (size_t i = 0; i < top_level_candidates.size(); ++i) {
-        if (i > 0) {
-          error_message.append(", ");
-        }
-        top_level_candidates[i]->location.to_string(error_message);
-      }
-      error_message.append(')');
-
-      throw LoaderError(module.location, move(error_message));
+      auto &parent_module = *(*candidates.value())[0];
+      module.cached_parent = parent_module;
+      module.is_parent_cached = true;
+      return parent_module;
     }
 
     working_module_name.pop_part();
@@ -129,20 +104,6 @@ ModuleResolutionResult &lookup_imported_module(
         error_message.append(", ");
       }
       found_modules_list[i]->location.to_string(error_message);
-    }
-    error_message.append(')');
-    throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
-  }
-
-  if (visible_modules.size() > 1) {
-    String error_message("Import of module '");
-    target_module_name.to_string(error_message);
-    error_message.append("' is ambiguous (candidates: ");
-    for (size_t i = 0; i < visible_modules.size(); ++i) {
-      if (i > 0) {
-        error_message.append(", ");
-      }
-      visible_modules[i]->location.to_string(error_message);
     }
     error_message.append(')');
     throw_error_at_node_id(*importer.file->contents, import_decl.node_id, move(error_message));
@@ -212,6 +173,20 @@ ModuleResolutionResult &build_resolved_module_details(
   );
 
   auto &result_ref = resolved_modules_list.add_module(move(result));
+
+  if (resolved_modules_list.size() > 1) {
+    String error_message = "Multiple modules with name '";
+    result_ref.body->name.to_string(error_message);
+    error_message.append("' present in package (found at: ");
+    for (size_t i = 0; i < resolved_modules_list.size(); ++i) {
+      resolved_modules_list[i]->location.to_string(error_message);
+      if (i < resolved_modules_list.size() - 1) {
+        error_message.append(", ");
+      }
+    }
+    error_message.append(")");
+    throw LoaderError(result_ref.location, error_message);
+  }
 
   if (parent_module.has_value()) {
     result_ref.cached_parent = parent_module;
@@ -477,12 +452,18 @@ void resolve_all_imports(Map<ModuleName, ResolvedModuleCandidateList> &resolved_
 } // namespace
 
 void resolve_modules(
-    Map<ModuleName, ResolvedModuleCandidateList> &output,
+    Map<ModuleName, Box<ModuleResolutionResult>> &output,
     const Map<FilePath, Box<ModuleFileDetails>> &loaded_files
 ) {
-  build_resolved_module_mapping(output, loaded_files);
-  populate_all_names(output);
-  resolve_all_imports(output);
+  Map<ModuleName, ResolvedModuleCandidateList> result;
+  build_resolved_module_mapping(result, loaded_files);
+  populate_all_names(result);
+  resolve_all_imports(result);
+  for (auto &resolved_modules_list : result.values()) {
+    for (auto &module : resolved_modules_list) {
+      output.set(module->body->name, move(module));
+    }
+  }
 }
 
 } // namespace amelia

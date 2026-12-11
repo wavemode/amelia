@@ -4,6 +4,7 @@
 #include "loader/logic/module_files.hpp"
 #include "loader/logic/module_resolution.hpp"
 #include "util/data/runtime_error.hpp"
+#include "util/data/set.hpp"
 
 namespace amelia {
 

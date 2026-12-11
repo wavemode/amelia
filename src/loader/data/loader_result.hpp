@@ -1,7 +1,7 @@
 #pragma once
 
 #include "loader/data/module_file_details.hpp"
-#include "loader/data/resolved_module_candidate_list.hpp"
+#include "loader/data/module_resolution_result.hpp"
 #include "source/data/module_name.hpp"
 #include "util/data/box.hpp"
 #include "util/data/file_path.hpp"
@@ -12,7 +12,7 @@ namespace amelia {
 class Serialize;
 
 struct LoaderResult {
-  Map<ModuleName, ResolvedModuleCandidateList> modules;
+  Map<ModuleName, Box<ModuleResolutionResult>> modules;
   Map<FilePath, Box<ModuleFileDetails>> files;
 };
 

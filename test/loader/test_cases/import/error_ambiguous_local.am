@@ -9,10 +9,10 @@ import a::b
 
 // file: test/loader/a.am
 
-module b {
+local module b {
   /* second */
 }
 
 /* EXPECTED_OUTPUT:
-ERROR("Import of module 'a::b' is ambiguous (candidates: test/loader/a.am:2:1, test/loader/a/b.am:1:1) (at test/loader/example.am:1:1)")
+ERROR("Multiple modules with name 'a::b' present in package (found at: test/loader/a.am:2:7, test/loader/a/b.am:1:1) (at test/loader/a/b.am:1:1)")
 */

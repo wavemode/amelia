@@ -1,5 +1,5 @@
 concept A
 
 /* EXPECTED_OUTPUT:
-ERROR("Expected '{' to begin concept declaration (at test/parser/test_cases/declarations/concept/error_no_body.am:15:1)")
+ERROR("Expected '{' to begin concept declaration (at test/parser/test_cases/declarations/concept/error_no_body.am:6:1)")
 */

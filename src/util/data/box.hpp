@@ -20,7 +20,7 @@ public:
 
   ~Box() { delete m_obj; }
 
-  template <typename U> static Box<T> downcast(Box<U> &&other) {
+  template <typename U> static Box<T> downcast(Box<U> other) {
     T *downcasted = dynamic_cast<T *>(other.m_obj);
     if (downcasted == nullptr) {
       throw_runtime_error("Failed to downcast Box");
