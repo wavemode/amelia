@@ -848,8 +848,6 @@ struct AbstractDeclNode {
   NodeId decl;
 };
 
-struct TypeFieldNode {};
-
 #define NODE_TYPE_LIST                                                                             \
   X(ModuleNode)                                                                                    \
   X(IdentifierNode)                                                                                \
@@ -1044,7 +1042,6 @@ struct TypeFieldNode {};
   X(ExclamationMarkExprNode)                                                                       \
   X(SealedDeclNode)                                                                                \
   X(MutDeclNode)                                                                                   \
-  X(AbstractDeclNode)                                                                              \
-  X(TypeFieldNode)
+  X(AbstractDeclNode)
 
 } // namespace amelia

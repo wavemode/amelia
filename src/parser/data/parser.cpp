@@ -1774,17 +1774,14 @@ public:
         auto next_type = peek().type;
         if (next_type == TokenType::KEYWORD_THIS_TYPE ||
             (!is_identifier(next_type) && next_type != TokenType::KEYWORD_OPERATOR &&
-             next_type != TokenType::KEYWORD_TYPE && next_type != TokenType::KEYWORD_SUPER)) {
+             next_type != TokenType::KEYWORD_SUPER)) {
           throw_parser_error_at_current_location(
               "Expected identifier immediately after '.' in field access "
               "expression"
           );
         }
         NodeId ident_id;
-        if (next_type == TokenType::KEYWORD_TYPE) {
-          ident_id = m_output.add_node(m_token_index, m_token_index + 1, TypeFieldNode{});
-          ++m_token_index;
-        } else if (next_type == TokenType::KEYWORD_SUPER) {
+        if (next_type == TokenType::KEYWORD_SUPER) {
           ident_id = parse_super_literal();
         } else {
           ident_id = parse_identifier();
