@@ -1,0 +1,5 @@
+let x = constexpr f()
+
+/* EXPECTED_OUTPUT:
+ERROR("Unexpected token after 'constexpr' (at test/parser/test_cases/expressions/atoms/constexpr/error_invalid.am:1:19)")
+*/

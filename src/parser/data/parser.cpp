@@ -98,7 +98,7 @@ public:
     return decls;
   }
 
-  void enforce_statement_separator(NodeId left, NodeId right) {
+  void enforce_statement_separator(NodeId left, NodeId right) const {
     const Node &stmt = m_output.get_node(left);
     const Node &next_stmt = m_output.get_node(right);
     if (stmt.type() != NodeType::EmptyStmtNode && next_stmt.type() != NodeType::EmptyStmtNode) {
@@ -114,7 +114,9 @@ public:
     }
   }
 
-  void enforce_separator_after_introductory_decls(const List<NodeId> &decls, NodeId next_stmt_id) {
+  void enforce_separator_after_introductory_decls(
+      const List<NodeId> &decls, NodeId next_stmt_id
+  ) const {
     if (decls.size() > 0) {
       enforce_statement_separator(decls[decls.size() - 1], next_stmt_id);
     }
@@ -432,8 +434,8 @@ public:
       return parse_annotated_statement();
     case TokenType::KEYWORD_WITH:
       return parse_with_stmt();
-    case TokenType::KEYWORD_STATIC:
-      return parse_static_stmt();
+    case TokenType::KEYWORD_CONSTEXPR:
+      return parse_constexpr_stmt();
     default:
       break;
     }
@@ -444,7 +446,7 @@ public:
     return parse_expr_statement();
   }
 
-  NodeId parse_static_stmt() {
+  NodeId parse_constexpr_stmt() {
     auto static_token = next();
     NodeId result;
     switch (peek().type) {
@@ -458,9 +460,9 @@ public:
       result = parse_when(true);
       break;
     default:
-      throw_parser_error_at_current_location("Unexpected token after 'static'");
+      throw_parser_error_at_current_location("Unexpected token after 'constexpr'");
     }
-    return m_output.add_node(static_token.id, m_token_index, StaticStmtNode{result});
+    return m_output.add_node(static_token.id, m_token_index, ConstexprStmtNode{result});
   }
 
   NodeId parse_with_stmt() {
@@ -1944,8 +1946,8 @@ public:
       return parse_with_expr();
     case TokenType::KEYWORD_TYPEOF:
       return parse_typeof_expr();
-    case TokenType::KEYWORD_STATIC:
-      return parse_static_expr();
+    case TokenType::KEYWORD_CONSTEXPR:
+      return parse_constexpr_expr();
     case TokenType::KEYWORD_CONST_TYPE:
       return parse_const_type_expr();
     default:
@@ -1955,7 +1957,7 @@ public:
     }
   }
 
-  NodeId parse_static_expr() {
+  NodeId parse_constexpr_expr() {
     auto static_token = next();
     NodeId result;
     switch (peek().type) {
@@ -1966,9 +1968,9 @@ public:
       result = parse_when(false);
       break;
     default:
-      throw_parser_error_at_current_location("Unexpected token after 'static'");
+      throw_parser_error_at_current_location("Unexpected token after 'constexpr'");
     }
-    return m_output.add_node(static_token.id, m_token_index, StaticExprNode{result});
+    return m_output.add_node(static_token.id, m_token_index, ConstexprExprNode{result});
   }
 
   NodeId parse_when_clause_item() {
@@ -2869,7 +2871,9 @@ private:
     throw_parser_error(m_token_index, move(message));
   }
 
-  [[noreturn]] void throw_parser_error_at_location(const Location &location, String message) const {
+  [[noreturn]] static void throw_parser_error_at_location(
+      const Location &location, String message
+  ) {
     throw ParserError(location, move(message));
   }
 

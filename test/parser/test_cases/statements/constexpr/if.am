@@ -1,7 +1,5 @@
 fun f() {
-  static if (x == 10) {
-    y = 5
-  }
+  constexpr if (x == 10) y = 5
 }
 
 
@@ -16,7 +14,7 @@ ModuleNode(
       signature=FunctionSignatureNode(),
       body=FunctionBodyNode(
         stmts=[
-          StaticStmtNode(
+          ConstexprStmtNode(
             stmt=IfStmtNode(
               condition=EqualsExprNode(
                 left=IdentifierNode(
@@ -27,19 +25,13 @@ ModuleNode(
                   contents="10"
                 )
               ),
-              then_branch=ExprStmtNode(
-                expr=BlockExprNode(
-                  stmts=[
-                    AssignmentStmtNode(
-                      target=IdentifierNode(
-                        raw=false,
-                        contents="y"
-                      ),
-                      expr=NumberLiteralNode(
-                        contents="5"
-                      )
-                    )
-                  ]
+              then_branch=AssignmentStmtNode(
+                target=IdentifierNode(
+                  raw=false,
+                  contents="y"
+                ),
+                expr=NumberLiteralNode(
+                  contents="5"
                 )
               )
             )

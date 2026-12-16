@@ -1,4 +1,4 @@
-let x = static when (y) {
+let x = constexpr when (y) {
     2 => 4
     6 => 8
     else => 12
@@ -16,7 +16,7 @@ ModuleNode(
               contents="x"
             )
           ),
-          expr=StaticExprNode(
+          expr=ConstexprExprNode(
             expr=WhenExprNode(
               expr=IdentifierNode(
                 raw=false,

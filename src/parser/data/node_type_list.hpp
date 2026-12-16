@@ -352,11 +352,11 @@ struct WhenStmtNode {
   Option<NodeId> else_stmt;
 };
 
-struct StaticExprNode {
+struct ConstexprExprNode {
   NodeId expr;
 };
 
-struct StaticStmtNode {
+struct ConstexprStmtNode {
   NodeId stmt;
 };
 
@@ -867,7 +867,7 @@ struct AbstractDeclNode {
   X(InitializerNode)                                                                               \
   X(LetDeclNode)                                                                                   \
   X(ConstDeclNode)                                                                                 \
-  X(ConstexprDeclNode)                                                                                 \
+  X(ConstexprDeclNode)                                                                             \
   X(StringLiteralNode)                                                                             \
   X(StringLiteralSeriesNode)                                                                       \
   X(CharLiteralNode)                                                                               \
@@ -892,8 +892,8 @@ struct AbstractDeclNode {
   X(WhenClauseNode)                                                                                \
   X(WhenExprNode)                                                                                  \
   X(WhenStmtNode)                                                                                  \
-  X(StaticExprNode)                                                                                \
-  X(StaticStmtNode)                                                                                \
+  X(ConstexprExprNode)                                                                             \
+  X(ConstexprStmtNode)                                                                             \
   X(OrExprNode)                                                                                    \
   X(AndExprNode)                                                                                   \
   X(BitwiseOrExprNode)                                                                             \

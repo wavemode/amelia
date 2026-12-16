@@ -1,5 +1,5 @@
 fun f() {
-  static for (x in y) {
+  constexpr for (x in y) {
     z += x
   }
 }
@@ -15,7 +15,7 @@ ModuleNode(
       signature=FunctionSignatureNode(),
       body=FunctionBodyNode(
         stmts=[
-          StaticStmtNode(
+          ConstexprStmtNode(
             stmt=ForInStmtNode(
               pattern=IdentifierPatternNode(
                 identifier=IdentifierNode(

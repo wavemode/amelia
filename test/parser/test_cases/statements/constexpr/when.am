@@ -1,5 +1,5 @@
 fun f() {
-  static when (x) {
+  constexpr when (x) {
     5 => y = 5
     10 => z = 10
     else => t = 20
@@ -17,7 +17,7 @@ ModuleNode(
       signature=FunctionSignatureNode(),
       body=FunctionBodyNode(
         stmts=[
-          StaticStmtNode(
+          ConstexprStmtNode(
             stmt=WhenExprNode(
               expr=IdentifierNode(
                 raw=false,
