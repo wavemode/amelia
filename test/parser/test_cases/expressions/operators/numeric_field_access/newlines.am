@@ -1,0 +1,35 @@
+let x = y
+  .0.1
+  .2
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    LetDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            )
+          ),
+          expr=NumericFieldAccessExprNode(
+            object=NumericFieldAccessExprNode(
+              object=NumericFieldAccessExprNode(
+                object=IdentifierNode(
+                  raw=false,
+                  contents="y"
+                ),
+                field="0"
+              ),
+              field="1"
+            ),
+            field="2"
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

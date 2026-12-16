@@ -981,10 +981,10 @@ private:
   void read_number(const Location &start_location) {
     NumberLiteral result;
     read_number_literal_contents(result);
-    if (!previous_char_was_whitespace() && result.base_prefix.size() == 0 &&
-        result.exponent_digits.size() == 0 && result.exponent_sign.size() == 0 &&
-        result.exponent_prefix.size() == 0 && result.integer_digits.size() == 0 &&
-        result.has_decimal_point && result.fractional_digits.size() > 0) {
+    if (result.base_prefix.size() == 0 && result.exponent_digits.size() == 0 &&
+        result.exponent_sign.size() == 0 && result.exponent_prefix.size() == 0 &&
+        result.integer_digits.size() == 0 && result.has_decimal_point &&
+        result.fractional_digits.size() > 0) {
       emit_token(TokenType::NUMBER_FIELD, start_location);
     } else {
       emit_token(TokenType::NUMBER, start_location);

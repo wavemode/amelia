@@ -204,11 +204,13 @@ struct WithAssignmentNode {
 };
 
 struct WithExprNode {
+  List<NodeId> introductory_decls;
   List<NodeId> args;
   NodeId body;
 };
 
 struct WithStmtNode {
+  List<NodeId> introductory_decls;
   List<NodeId> args;
   NodeId body;
 };

@@ -1,0 +1,66 @@
+let x = {
+  with(
+    let x = 5
+    a = x
+  ) ++d
+}
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    LetDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            )
+          ),
+          expr=BlockExprNode(
+            stmts=[
+              WithStmtNode(
+                introductory_decls=[
+                  LetDeclNode(
+                    inits=[
+                      InitializerNode(
+                        pattern=IdentifierPatternNode(
+                          identifier=IdentifierNode(
+                            raw=false,
+                            contents="x"
+                          )
+                        ),
+                        expr=NumberLiteralNode(
+                          contents="5"
+                        )
+                      )
+                    ]
+                  )
+                ],
+                args=[
+                  WithAssignmentNode(
+                    var=IdentifierNode(
+                      raw=false,
+                      contents="a"
+                    ),
+                    expr=IdentifierNode(
+                      raw=false,
+                      contents="x"
+                    )
+                  )
+                ],
+                body=PreIncrementStmtNode(
+                  target=IdentifierNode(
+                    raw=false,
+                    contents="d"
+                  )
+                )
+              )
+            ]
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

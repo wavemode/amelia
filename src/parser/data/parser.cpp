@@ -464,10 +464,13 @@ public:
   NodeId parse_with_stmt() {
     auto with_token = next();
     read_left_paren("Expected '(' after 'with' keyword in with statement");
+    auto introductory_decls = parse_introductory_decls();
     List<NodeId> args;
     COMMA_SEPARATED_UNTIL(TokenType::RIGHT_PAREN, args.push_back(parse_with_assignment()));
     NodeId body = parse_statement();
-    return m_output.add_node(with_token.id, m_token_index, WithStmtNode{move(args), body});
+    return m_output.add_node(
+        with_token.id, m_token_index, WithStmtNode{move(introductory_decls), move(args), body}
+    );
   }
 
   NodeId parse_annotated_statement() {
@@ -2274,10 +2277,13 @@ public:
   NodeId parse_with_expr() {
     auto with_token = next();
     read_left_paren("Expected '(' after 'with' keyword in with expression");
+    auto introductory_decls = parse_introductory_decls();
     List<NodeId> args;
     COMMA_SEPARATED_UNTIL(TokenType::RIGHT_PAREN, args.push_back(parse_with_assignment()));
     NodeId body = parse_expr();
-    return m_output.add_node(with_token.id, m_token_index, WithExprNode{move(args), body});
+    return m_output.add_node(
+        with_token.id, m_token_index, WithExprNode{move(introductory_decls), move(args), body}
+    );
   }
 
   NodeId parse_builtin_type() {
