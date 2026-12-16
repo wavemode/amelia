@@ -1,0 +1,24 @@
+constexpr x = y
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    ConstexprDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            )
+          ),
+          expr=IdentifierNode(
+            raw=false,
+            contents="y"
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

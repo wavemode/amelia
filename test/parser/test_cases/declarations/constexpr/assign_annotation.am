@@ -1,0 +1,26 @@
+constexpr x : int = 5
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    ConstexprDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            ),
+            type_annotation=BuiltinTypeNode(
+              kind=int
+            )
+          ),
+          expr=NumberLiteralNode(
+            contents="5"
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

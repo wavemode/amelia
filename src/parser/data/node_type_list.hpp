@@ -166,6 +166,10 @@ struct ConstDeclNode {
   List<NodeId> inits;
 };
 
+struct ConstexprDeclNode {
+  List<NodeId> inits;
+};
+
 struct PreIncrementStmtNode {
   NodeId target;
 };
@@ -863,6 +867,7 @@ struct AbstractDeclNode {
   X(InitializerNode)                                                                               \
   X(LetDeclNode)                                                                                   \
   X(ConstDeclNode)                                                                                 \
+  X(ConstexprDeclNode)                                                                                 \
   X(StringLiteralNode)                                                                             \
   X(StringLiteralSeriesNode)                                                                       \
   X(CharLiteralNode)                                                                               \

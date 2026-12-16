@@ -1,0 +1,56 @@
+constexpr x, y : int = 10, z = 10, t : float
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    ConstexprDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x"
+            )
+          )
+        ),
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="y"
+            ),
+            type_annotation=BuiltinTypeNode(
+              kind=int
+            )
+          ),
+          expr=NumberLiteralNode(
+            contents="10"
+          )
+        ),
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="z"
+            )
+          ),
+          expr=NumberLiteralNode(
+            contents="10"
+          )
+        ),
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="t"
+            ),
+            type_annotation=BuiltinTypeNode(
+              kind=float
+            )
+          )
+        )
+      ]
+    )
+  ]
+)
+*/

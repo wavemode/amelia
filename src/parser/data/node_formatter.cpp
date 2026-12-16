@@ -71,6 +71,11 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
     print_node_field(out, "inits", n.inits);
     break;
   }
+  case NodeType::ConstexprDeclNode: {
+    const auto &n = node.as_ConstexprDeclNode();
+    print_node_field(out, "inits", n.inits);
+    break;
+  }
   case NodeType::StringLiteralNode: {
     const auto &n = node.as_StringLiteralNode();
     print_boolean_field(out, "raw", n.raw);

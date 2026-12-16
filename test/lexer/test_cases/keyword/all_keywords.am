@@ -38,6 +38,7 @@ type
 concept
 let
 const
+constexpr
 Const
 impl
 any
@@ -115,6 +116,7 @@ KEYWORD_TYPE(type)
 KEYWORD_CONCEPT(concept)
 KEYWORD_LET(let)
 KEYWORD_CONST(const)
+KEYWORD_CONSTEXPR(constexpr)
 KEYWORD_CONST_TYPE(Const)
 KEYWORD_IMPL(impl)
 KEYWORD_ANY(any)

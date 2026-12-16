@@ -54,6 +54,7 @@ const Map<Text, TokenType> RESERVED_WORDS = Map<Text, TokenType>({
     {"concept", TokenType::KEYWORD_CONCEPT},
     {"let", TokenType::KEYWORD_LET},
     {"const", TokenType::KEYWORD_CONST},
+    {"constexpr", TokenType::KEYWORD_CONSTEXPR},
     {"Const", TokenType::KEYWORD_CONST_TYPE},
     {"impl", TokenType::KEYWORD_IMPL},
     {"any", TokenType::KEYWORD_ANY},

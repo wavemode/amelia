@@ -222,6 +222,8 @@ public:
       return parse_let_decl();
     case TokenType::KEYWORD_CONST:
       return parse_const_decl();
+    case TokenType::KEYWORD_CONSTEXPR:
+      return parse_constexpr_decl();
     case TokenType::KEYWORD_FUN: {
       if (is_identifier(peek(1).type)) {
         return parse_function_decl();
@@ -1440,6 +1442,13 @@ public:
     List<NodeId> inits;
     parse_initializer_list(inits);
     return m_output.add_node(const_token.id, m_token_index, ConstDeclNode{move(inits)});
+  }
+
+  NodeId parse_constexpr_decl() {
+    auto constexpr_token = next();
+    List<NodeId> inits;
+    parse_initializer_list(inits);
+    return m_output.add_node(constexpr_token.id, m_token_index, ConstexprDeclNode{move(inits)});
   }
 
   NodeId parse_let_decl() {

@@ -1,0 +1,47 @@
+constexpr ( a, b : int, (c) ) = d
+
+/* EXPECTED_OUTPUT:
+ModuleNode(
+  decls=[
+    ConstexprDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=TuplePatternNode(
+            elements=[
+              IdentifierPatternNode(
+                identifier=IdentifierNode(
+                  raw=false,
+                  contents="a"
+                )
+              ),
+              IdentifierPatternNode(
+                identifier=IdentifierNode(
+                  raw=false,
+                  contents="b"
+                ),
+                type_annotation=BuiltinTypeNode(
+                  kind=int
+                )
+              ),
+              TuplePatternNode(
+                elements=[
+                  IdentifierPatternNode(
+                    identifier=IdentifierNode(
+                      raw=false,
+                      contents="c"
+                    )
+                  )
+                ]
+              )
+            ]
+          ),
+          expr=IdentifierNode(
+            raw=false,
+            contents="d"
+          )
+        )
+      ]
+    )
+  ]
+)
+*/
