@@ -37,8 +37,6 @@ template <typename T> struct FlexFromThis;
  */
 template <typename T> class Flex {
 public:
-  Flex() noexcept {}
-
   Flex(const Flex<T> &other) noexcept : m_object(other.m_object), m_ref_count(other.m_ref_count) {
     acquire();
   }
@@ -99,10 +97,13 @@ public:
     return m_ref_count && internal::ControlBlock::is_strong(m_ref_count);
   }
 
-  bool is_null() const noexcept {
-    return m_object == nullptr || m_ref_count == nullptr ||
-           (!is_strong() && *(m_ref_count - 1) == 0);
+  bool is_valid() const noexcept {
+    return !(
+        m_object == nullptr || m_ref_count == nullptr || (!is_strong() && *(m_ref_count - 1) == 0)
+    );
   }
+
+  static Flex<T> invalid() noexcept { return Flex<T>(nullptr, nullptr); }
 
   uint64_t hash_code() const noexcept { return bit_hash(reinterpret_cast<uintptr_t>(m_object)); }
 
@@ -180,8 +181,8 @@ public:
   friend Flex<U> emplace_flex(Args &&...args);
 
 private:
-  T *m_object = nullptr;
-  uint32_t *m_ref_count = nullptr;
+  T *m_object;
+  uint32_t *m_ref_count;
 
   Flex(T *object, uint32_t *ref_count) : m_object(object), m_ref_count(ref_count) {}
 

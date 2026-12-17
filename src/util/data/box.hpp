@@ -30,7 +30,9 @@ public:
     return result;
   }
 
-  bool is_null() const { return m_obj == nullptr; }
+  bool is_valid() const { return m_obj != nullptr; }
+
+  static Box<T> invalid() noexcept { return Box<T>(nullptr); }
 
   Box<T> &operator=(const Box<T> &other) = delete;
 

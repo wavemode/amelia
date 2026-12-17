@@ -8,7 +8,7 @@ namespace amelia {
 
 class RuntimeError : public std::exception {
 public:
-  explicit RuntimeError(String &&message) : m_message(static_cast<String &&>(message)) {}
+  explicit RuntimeError(String &&message) : m_message(move(message)) {}
 
   const char *what() const noexcept override { return m_message.c_str(); }
 

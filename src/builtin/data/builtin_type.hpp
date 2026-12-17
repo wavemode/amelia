@@ -8,10 +8,7 @@ namespace amelia {
 struct BuiltinType : Type {
   BuiltinKind kind;
 
-  explicit BuiltinType(BuiltinKind kind);
-
-  bool unify(const Type &other) const override;
-  Text name() const override;
+  explicit BuiltinType(BuiltinKind kind) : kind(kind) {}
 };
 
 } // namespace amelia
