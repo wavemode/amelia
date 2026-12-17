@@ -23,6 +23,9 @@ auto str_name = Text::from("str");
 auto null_name = Text::from("null");
 auto never_name = Text::from("never");
 auto unknown_name = Text::from("unknown");
+auto bitint_name = Text::from("bitint");
+auto ubitint_name = Text::from("ubitint");
+auto const_name = Text::from("Const");
 
 } // namespace
 
@@ -39,8 +42,7 @@ bool BuiltinType::unify(const Type &other) const {
     const auto &other_builtin = other.as<BuiltinType>();
 
     if (kind == BuiltinKind::Char) {
-      return other_builtin.kind == BuiltinKind::Char
-        || other_builtin.kind == BuiltinKind::UInt;
+      return other_builtin.kind == BuiltinKind::Char || other_builtin.kind == BuiltinKind::UInt;
     }
 
     return other_builtin.kind == kind;
@@ -85,6 +87,12 @@ Text BuiltinType::name() const {
     return never_name;
   case BuiltinKind::Unknown:
     return unknown_name;
+  case BuiltinKind::BitintCtor:
+    return bitint_name;
+  case BuiltinKind::UBitintCtor:
+    return ubitint_name;
+  case BuiltinKind::ConstCtor:
+    return const_name;
   }
 }
 

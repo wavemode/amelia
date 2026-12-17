@@ -59,6 +59,15 @@ Serialize serialize_builtin_kind(BuiltinKind kind) {
   case BuiltinKind::Unknown:
     result.append("unknown");
     break;
+  case BuiltinKind::BitintCtor:
+    result.append("bitint");
+    break;
+  case BuiltinKind::UBitintCtor:
+    result.append("ubitint");
+    break;
+  case BuiltinKind::ConstCtor:
+    result.append("Const");
+    break;
   }
   return Serialize::literal(move(result));
 } // namespace amelia

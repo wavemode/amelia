@@ -24,6 +24,9 @@ enum class BuiltinKind : uint8_t {
   Null,
   Never,
   Unknown,
+  BitintCtor,
+  UBitintCtor,
+  ConstCtor,
 };
 Serialize serialize_builtin_kind(BuiltinKind kind);
 

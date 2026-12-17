@@ -766,20 +766,12 @@ struct AnyTypeExprNode {
   NodeId type;
 };
 
-struct ConstTypeExprNode {
-  NodeId expr;
-};
-
 struct AsyncExprNode {
   NodeId expr;
 };
 
 struct BuiltinTypeNode {
   BuiltinKind kind;
-};
-
-struct BitIntTypeNode {
-  bool is_signed;
 };
 
 struct ImportDeclNode {
@@ -1023,7 +1015,6 @@ struct AbstractDeclNode {
   X(TypeConstraintNode)                                                                            \
   X(ImplTypeExprNode)                                                                              \
   X(AnyTypeExprNode)                                                                               \
-  X(ConstTypeExprNode)                                                                             \
   X(AsyncExprNode)                                                                                 \
   X(CopyExprNode)                                                                                  \
   X(MoveExprNode)                                                                                  \
@@ -1032,7 +1023,6 @@ struct AbstractDeclNode {
   X(OpenDeclNode)                                                                                  \
   X(OverrideDeclNode)                                                                              \
   X(BuiltinTypeNode)                                                                               \
-  X(BitIntTypeNode)                                                                                \
   X(ImportDeclNode)                                                                                \
   X(ImportItemNode)                                                                                \
   X(ImportItemWildcardNode)                                                                        \

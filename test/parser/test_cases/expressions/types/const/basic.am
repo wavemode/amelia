@@ -11,10 +11,17 @@ ModuleNode(
               raw=false,
               contents="x"
             ),
-            type_annotation=ConstTypeExprNode(
-              expr=NumberLiteralNode(
-                contents="5"
-              )
+            type_annotation=IndexingExprNode(
+              object=BuiltinTypeNode(
+                kind=Const
+              ),
+              indices=[
+                IndexNode(
+                  value=NumberLiteralNode(
+                    contents="5"
+                  )
+                )
+              ]
             )
           ),
           expr=NumberLiteralNode(

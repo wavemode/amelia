@@ -826,11 +826,6 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
     print_node_field(out, "type", n.type);
     break;
   }
-  case NodeType::ConstTypeExprNode: {
-    const auto &n = node.as_ConstTypeExprNode();
-    print_node_field(out, "expr", n.expr);
-    break;
-  }
   case NodeType::AsyncExprNode: {
     const auto &n = node.as_AsyncExprNode();
     print_node_field(out, "expr", n.expr);
@@ -922,11 +917,6 @@ void NodeFormatter::format_node(AbstractString &out, NodeId node_id) {
     open_line(out);
     out.append("kind=");
     serialize_builtin_kind(n.kind).to_string(out);
-    break;
-  }
-  case NodeType::BitIntTypeNode: {
-    const auto &n = node.as_BitIntTypeNode();
-    print_boolean_field(out, "is_signed", n.is_signed);
     break;
   }
   case NodeType::ImportDeclNode: {

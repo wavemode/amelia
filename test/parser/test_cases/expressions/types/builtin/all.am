@@ -12,6 +12,7 @@ let x_float : float
 let x_double : double
 let x_bitint : bitint
 let x_ubitint : ubitint
+let x_const : Const
 let x_char : char
 let x_str : str
 let x_null : null
@@ -208,8 +209,8 @@ ModuleNode(
               raw=false,
               contents="x_bitint"
             ),
-            type_annotation=BitIntTypeNode(
-              is_signed=true
+            type_annotation=BuiltinTypeNode(
+              kind=bitint
             )
           )
         )
@@ -223,8 +224,23 @@ ModuleNode(
               raw=false,
               contents="x_ubitint"
             ),
-            type_annotation=BitIntTypeNode(
-              is_signed=false
+            type_annotation=BuiltinTypeNode(
+              kind=ubitint
+            )
+          )
+        )
+      ]
+    ),
+    LetDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x_const"
+            ),
+            type_annotation=BuiltinTypeNode(
+              kind=Const
             )
           )
         )
@@ -254,7 +270,7 @@ ModuleNode(
               contents="x_str"
             ),
             type_annotation=BuiltinTypeNode(
-              kind=text
+              kind=str
             )
           )
         )

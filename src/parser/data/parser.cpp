@@ -1938,18 +1938,16 @@ public:
     case TokenType::KEYWORD_STR:
     case TokenType::KEYWORD_NULL:
     case TokenType::KEYWORD_NEVER:
-      return parse_builtin_type();
     case TokenType::KEYWORD_BITINT:
     case TokenType::KEYWORD_UBITINT:
-      return parse_bitint_type();
+    case TokenType::KEYWORD_CONST_TYPE:
+      return parse_builtin_type();
     case TokenType::KEYWORD_WITH:
       return parse_with_expr();
     case TokenType::KEYWORD_TYPEOF:
       return parse_typeof_expr();
     case TokenType::KEYWORD_CONSTEXPR:
       return parse_constexpr_expr();
-    case TokenType::KEYWORD_CONST_TYPE:
-      return parse_const_type_expr();
     default:
       String err = "Expected expression, got token ";
       token_type_to_string(err, type);
@@ -2187,27 +2185,17 @@ public:
     case TokenType::KEYWORD_STR:
     case TokenType::KEYWORD_NULL:
     case TokenType::KEYWORD_NEVER:
-      return parse_builtin_type();
     case TokenType::KEYWORD_BITINT:
     case TokenType::KEYWORD_UBITINT:
-      return parse_bitint_type();
+    case TokenType::KEYWORD_CONST_TYPE:
+      return parse_builtin_type();
     case TokenType::KEYWORD_TYPEOF:
       return parse_typeof_expr();
-    case TokenType::KEYWORD_CONST_TYPE:
-      return parse_const_type_expr();
     default:
       String err = "Expected type expression, got token ";
       token_type_to_string(err, type);
       throw_parser_error_at_current_location(move(err));
     }
-  }
-
-  NodeId parse_const_type_expr() {
-    auto const_token = next();
-    read_left_bracket("Expected '[' after 'Const' keyword");
-    NodeId expr = parse_expr();
-    read_token_type(TokenType::RIGHT_BRACKET, "Expected ']' after expression in Const type");
-    return m_output.add_node(const_token.id, m_token_index, ConstTypeExprNode{expr});
   }
 
   NodeId parse_scoped_name() {
@@ -2261,12 +2249,6 @@ public:
         m_token_index,
         ArrayExprNode{size, infer_size, is_const, type_expr, elements}
     );
-  }
-
-  NodeId parse_bitint_type() {
-    auto type_token = next();
-    bool is_signed = type_token.type == TokenType::KEYWORD_BITINT;
-    return m_output.add_node(type_token.id, m_token_index, BitIntTypeNode{is_signed});
   }
 
   NodeId parse_typeof_expr() {
@@ -2348,6 +2330,15 @@ public:
       break;
     case TokenType::KEYWORD_NEVER:
       kind = BuiltinKind::Never;
+      break;
+    case TokenType::KEYWORD_BITINT:
+      kind = BuiltinKind::BitintCtor;
+      break;
+    case TokenType::KEYWORD_UBITINT:
+      kind = BuiltinKind::UBitintCtor;
+      break;
+    case TokenType::KEYWORD_CONST_TYPE:
+      kind = BuiltinKind::ConstCtor;
       break;
     default:
       throw_runtime_error("parse_builtin_type: unknown builtin type");
