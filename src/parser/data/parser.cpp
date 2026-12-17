@@ -2271,9 +2271,9 @@ public:
 
   NodeId parse_typeof_expr() {
     auto typeof_token = next();
-    read_left_paren("Expected '(' after 'typeof' keyword in typeof expression");
+    read_left_paren("Expected '(' after 'typeof' keyword");
     NodeId expr = parse_expr();
-    read_token_type(TokenType::RIGHT_PAREN, "Expected ')' after expr in typeof expression");
+    read_token_type(TokenType::RIGHT_PAREN, "Expected ')' after typeof expr");
     return m_output.add_node(typeof_token.id, m_token_index, TypeOfExprNode{expr});
   }
 
@@ -2287,7 +2287,7 @@ public:
 
   NodeId parse_with_expr() {
     auto with_token = next();
-    read_left_paren("Expected '(' after 'with' keyword in with expression");
+    read_left_paren("Expected '(' after 'with' keyword");
     auto introductory_decls = parse_introductory_decls();
     List<NodeId> args;
     COMMA_SEPARATED_UNTIL(TokenType::RIGHT_PAREN, args.push_back(parse_with_assignment()));
@@ -2341,7 +2341,7 @@ public:
       kind = BuiltinKind::Char;
       break;
     case TokenType::KEYWORD_STR:
-      kind = BuiltinKind::Text;
+      kind = BuiltinKind::Str;
       break;
     case TokenType::KEYWORD_NULL:
       kind = BuiltinKind::Null;

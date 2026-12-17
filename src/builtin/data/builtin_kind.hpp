@@ -20,7 +20,7 @@ enum class BuiltinKind : uint8_t {
   Double,
   Bool,
   Char,
-  Text,
+  Str,
   Null,
   Never,
   Unknown,
