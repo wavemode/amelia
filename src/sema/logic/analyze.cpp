@@ -1,7 +1,7 @@
 #include "analyze.hpp"
 
-#include "sema/logic/infer.hpp"
 #include "sema/data/sema_context.hpp"
+#include "sema/logic/infer.hpp"
 #include "source/data/module_name.hpp"
 
 namespace amelia {
@@ -15,8 +15,9 @@ ModuleType &require_module(SemaContext &ctx, const ModuleName &module_name) {
 } // namespace
 
 void analyze_module(SemaContext &ctx, const ModuleName &module_name) {
-  auto module = require_module(ctx, module_name);
-  throw_not_implemented();
+  auto &module = require_module(ctx, module_name);
+  for (auto &decl : module.scope.decls.values()) {
+  }
 }
 
 void analyze_module_item(SemaContext &ctx, const ModuleName &module_name, const String &item_name) {

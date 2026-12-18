@@ -9,7 +9,7 @@
 
 namespace amelia {
 
-void typecheck_top_level_variable_decl(SemaContext &ctx, ModuleType &module, NodeRef node) {
+void typecheck_top_level_decl(SemaContext &ctx, ModuleType &module, NodeRef node) {
   if (node.is<LetDeclNode>()) {
     const auto &let_decl_node = node.as<LetDeclNode>();
     if (let_decl_node.inits.size() != 1) {
@@ -47,7 +47,7 @@ void typecheck_top_level_variable_decl(SemaContext &ctx, ModuleType &module, Nod
       return;
     }
 
-    var_decl.kind = VariableKind::Let; // TODO: determine actual kind
+    var_decl.value = make_unknown_value();
 
     var_decl.initializer =
         build_expression(ctx, module.scope, node.get(init.as<InitializerNode>().expr.value()));

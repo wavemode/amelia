@@ -4,6 +4,7 @@
 #include "type/data/type.hpp"
 
 namespace amelia {
+
 struct ModuleFileContents;
 
 struct ModuleType : Type {

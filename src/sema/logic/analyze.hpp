@@ -1,9 +1,9 @@
 #pragma once
 
 namespace amelia {
+
 struct Scope;
 struct Declaration;
-
 class String;
 struct ModuleName;
 struct SemaContext;

@@ -1,10 +1,10 @@
 #include "sema/logic/infer.hpp"
 
 #include "builtin/data/builtin_type.hpp"
-#include "module/logic/typecheck.hpp"
 #include "sema/data/global_var_decl.hpp"
 #include "sema/data/module_scope.hpp"
 #include "sema/data/scope.hpp"
+#include "sema/logic/typecheck.hpp"
 
 namespace amelia {
 
@@ -12,9 +12,11 @@ namespace {
 
 void infer_global_var_decl(SemaContext &ctx, ModuleScope &scope, GlobalVarDecl &decl) {
   if (decl.node.is<LetDeclNode>()) {
-    // TODO: look for type annotation for this specific decl, then fall back to analyzing entire let
-    // decl
-    typecheck_top_level_variable_decl(ctx, scope.module.value(), decl.node);
+    decl.kind = VariableKind::Let;
+
+    // TODO: look for type annotation for this specific decl, and only then fall back to evaluation
+
+    typecheck_top_level_decl(ctx, scope.module.value(), decl.node);
   } else {
     throw_not_implemented();
   }

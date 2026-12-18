@@ -122,9 +122,6 @@ inline bool is_first_bit_set_to_1(uint64_t hash) { return (hash & 0x800000000000
 
 inline bool is_second_bit_set_to_1(uint64_t hash) { return (hash & 0x4000000000000000ULL) != 0; }
 
-constexpr size_t HASH_STATE_SIZE = 303;
-constexpr size_t HASH_BLOCK_SIZE = 512;
-
 } // namespace internal
 
 uint64_t hash_str_64(const char *str, size_t len);
@@ -142,6 +139,10 @@ concept HasHashCode = requires(const T &t) {
 template <typename T> uint64_t hash(const T &val) { return bit_hash<T>(val); }
 
 template <HasHashCode T> uint64_t hash(const T &val) { return val.hash_code(); }
+
+template <typename T> void hash_combine(uint64_t &seed, const T &value) {
+  seed ^= hash(value) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+}
 
 template <typename T> struct remove_reference {
   using type = T;

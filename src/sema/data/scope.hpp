@@ -1,6 +1,6 @@
 #pragma once
 
-#include "declaration.hpp"
+#include "sema/data/declaration.hpp"
 #include "util/data/box.hpp"
 #include "util/data/map.hpp"
 #include "util/data/ref.hpp"

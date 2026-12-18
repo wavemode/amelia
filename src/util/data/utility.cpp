@@ -12,8 +12,6 @@ namespace {
 
 constexpr uint64_t SEED = 0xc0ffee;
 
-static_assert(sizeof(intrinhash_state) <= internal::HASH_STATE_SIZE);
-
 } // namespace
 
 [[noreturn]] void throw_runtime_error(const char *message) {
