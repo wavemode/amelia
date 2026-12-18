@@ -105,6 +105,8 @@ public:
 
   static Flex<T> invalid() noexcept { return Flex<T>(nullptr, nullptr); }
 
+  static Flex<T> of_global(T &object) noexcept { return Flex<T>(&object, nullptr); }
+
   uint64_t hash_code() const noexcept { return bit_hash(reinterpret_cast<uintptr_t>(m_object)); }
 
   Flex<T> &operator=(const Flex<T> &other) noexcept {

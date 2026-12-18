@@ -1,6 +1,6 @@
 #pragma once
 
-#include "scope.hpp"
+#include "sema/data/scope.hpp"
 
 namespace amelia {
 

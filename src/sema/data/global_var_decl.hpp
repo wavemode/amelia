@@ -1,6 +1,6 @@
 #pragma once
 
-#include "decl/data/declaration.hpp"
+#include "declaration.hpp"
 #include "expr/data/expression.hpp"
 #include "interp/data/value.hpp"
 #include "loader/data/node_ref.hpp"

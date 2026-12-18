@@ -3,7 +3,6 @@
 #include <cstddef>
 #include <cstdlib>
 
-#include "util/data/abstract_map.hpp"
 #include "util/data/option.hpp"
 #include "util/data/pair.hpp"
 #include "util/data/ref.hpp"
@@ -253,7 +252,7 @@ template <typename K, typename V> struct MapPair {
   V &second;
 };
 
-template <typename K, typename V> class Map : public AbstractMap<K, V> {
+template <typename K, typename V> class Map {
 public:
   Map() = default;
 
@@ -263,14 +262,14 @@ public:
     }
   }
 
-  bool has(const K &key) const override { return m_table.has(key); }
-  size_t size() const noexcept override { return m_table.live_elems; }
+  bool has(const K &key) const { return m_table.has(key); }
+  size_t size() const noexcept { return m_table.live_elems; }
 
-  V &set(const K &key, V value) override { return m_table.put(K(key), move(value)); }
+  V &set(const K &key, V value) { return m_table.put(K(key), move(value)); }
 
   V &get_or_default(const K &key, V value) { return m_table.put(K(key), move(value), false); }
 
-  V &get(const K &key) override {
+  V &get(const K &key) {
     int64_t index = m_table.index_of(key);
     if (index == -1) {
       throw_runtime_error("Attempted to get a key that doesn't exist in the Map");
@@ -278,7 +277,7 @@ public:
     return m_table.elems[index].pair.second;
   }
 
-  const V &get(const K &key) const override {
+  const V &get(const K &key) const {
     int64_t index = m_table.index_of(key);
     if (index == -1) {
       throw_runtime_error("Attempted to get a key that doesn't exist in the Map");
@@ -302,7 +301,7 @@ public:
     return Some(ConstRef<V>(static_cast<const V &>(m_table.elems[index].pair.second)));
   }
 
-  void remove(const K &key) override { m_table.remove(key); }
+  void remove(const K &key) { m_table.remove(key); }
 
   V remove_and_get(const K &key) {
     int64_t index = m_table.index_of(key);
@@ -314,7 +313,7 @@ public:
     return value;
   }
 
-  void clear() override { m_table.clear(); }
+  void clear() { m_table.clear(); }
 
   MapPairIterator<K, V> begin() { return MapPairIterator<K, V>(*this); }
 

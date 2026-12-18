@@ -1,10 +1,10 @@
-#include "module_creation.hpp"
+#include "create_module.hpp"
 
-#include "decl/data/global_var_decl.hpp"
 #include "loader/data/module_file_contents.hpp"
 #include "loader/logic/module_resolution.hpp"
 #include "loader/logic/util.hpp"
 #include "parser/logic/ast.hpp"
+#include "sema/data/global_var_decl.hpp"
 #include "sema/data/sema_result.hpp"
 
 namespace amelia {

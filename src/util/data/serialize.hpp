@@ -27,9 +27,6 @@ concept HasSerialize = requires(const T &t) {
   { t.serialize() } -> amelia::matches_type<Serialize>;
 };
 
-template <typename T>
-concept HasToString = requires(const T &t, String &out) { t.to_string(out); };
-
 class Serialize {
 public:
   Serialize();

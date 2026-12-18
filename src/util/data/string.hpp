@@ -11,6 +11,9 @@ namespace amelia {
 template <typename T> class ConstSlice;
 class CharIterator;
 
+template <typename T>
+concept HasToString = requires(const T &t, String &out) { t.to_string(out); };
+
 /**
  * @class String
  * @brief A simple string class. Guaranteed to contain valid UTF-8 data.
@@ -27,6 +30,11 @@ public:
    * be valid UTF-8.
    */
   template <size_t N> String(const char (&str)[N]) : String(Text(str)) {}
+
+  /**
+   * @brief Construct a String from an object with a method `to_string(String&)`
+   */
+  template <HasToString T> explicit String(const T &t) { t.to_string(*this); }
 
   /**
    * @brief Construct a String from a sequence of bytes. Must be valid UTF-8.

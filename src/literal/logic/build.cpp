@@ -1,4 +1,4 @@
-#include "builder.hpp"
+#include "build.hpp"
 
 #include <climits>
 
@@ -25,47 +25,47 @@ Flex<Type> make_const_type(Flex<Type> const_type_type, Flex<Value> const_type_va
 }
 
 Flex<Type> make_primitive_int_const_type(PrimitiveNumberValueKind kind, const Integer &value) {
-  auto const_type_type = emplace_flex<BuiltinType>();
+  Option<Flex<BuiltinType>> const_type_type;
   auto const_type_value = emplace_flex<PrimitiveNumberValue>();
 
   switch (kind) {
   case PrimitiveNumberValueKind::Byte:
-    const_type_type->kind = BuiltinKind::Byte;
+    const_type_type = make_byte_type();
     const_type_value->value.as_byte = value.to_int8();
     break;
   case PrimitiveNumberValueKind::UByte:
-    const_type_type->kind = BuiltinKind::UByte;
+    const_type_type = make_ubyte_type();
     const_type_value->value.as_ubyte = value.to_uint8();
     break;
   case PrimitiveNumberValueKind::Short:
-    const_type_type->kind = BuiltinKind::Short;
+    const_type_type = make_short_type();
     const_type_value->value.as_short = value.to_int16();
     break;
   case PrimitiveNumberValueKind::UShort:
-    const_type_type->kind = BuiltinKind::UShort;
+    const_type_type = make_ushort_type();
     const_type_value->value.as_ushort = value.to_uint16();
     break;
   case PrimitiveNumberValueKind::Int:
-    const_type_type->kind = BuiltinKind::Int;
+    const_type_type = make_int_type();
     const_type_value->value.as_int = value.to_int32();
     break;
   case PrimitiveNumberValueKind::UInt:
-    const_type_type->kind = BuiltinKind::UInt;
+    const_type_type = make_uint_type();
     const_type_value->value.as_uint = value.to_uint32();
     break;
   case PrimitiveNumberValueKind::Long:
-    const_type_type->kind = BuiltinKind::Long;
+    const_type_type = make_long_type();
     const_type_value->value.as_long = value.to_int64();
     break;
   case PrimitiveNumberValueKind::ULong:
-    const_type_type->kind = BuiltinKind::ULong;
+    const_type_type = make_ulong_type();
     const_type_value->value.as_ulong = value.to_uint64();
     break;
   default:
     throw_runtime_error("make_primitive_const_type: not implemented");
   }
 
-  return make_const_type(move(const_type_type), move(const_type_value));
+  return make_const_type(move(const_type_type.value()), move(const_type_value));
 }
 
 Flex<Type> make_bitint_const_type(const Integer &value) {
