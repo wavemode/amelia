@@ -1,6 +1,6 @@
 #include "module_creation.hpp"
 
-#include "decl/data/variable_decl.hpp"
+#include "decl/data/global_var_decl.hpp"
 #include "loader/data/module_file_contents.hpp"
 #include "loader/logic/module_resolution.hpp"
 #include "loader/logic/util.hpp"
@@ -17,7 +17,7 @@ bool module_exists(SemaResult &result, const ModuleFileContents &new_contents) {
     return false;
   }
 
-  const auto &existing_module_contents = *(*found_module.value())->file_contents;
+  const auto &existing_module_contents = *(*found_module.value())->file_contents.value();
   if (existing_module_contents.tokens.filename() == new_contents.tokens.filename()) {
     return true;
   }
@@ -43,14 +43,15 @@ void add_variable_decl(
   String name;
   get_identifier_text(name, contents.tokens, contents.ast, identifier);
 
-  if (module.items.has(name)) {
+  if (module.scope.decls.has(name)) {
     String error_message("Top-level variable '");
     error_message.append(name);
     error_message.append("' already exists");
     throw_loader_error_at_node_id(contents, identifier, move(error_message));
   }
 
-  module.items.set(name, Box<VariableDecl>::emplace(decl_node_id));
+  auto &result = module.scope.decls.set(name, Box<GlobalVarDecl>::emplace());
+  result->as<GlobalVarDecl>().node = {contents, contents.ast.get_node(decl_node_id), decl_node_id};
 }
 
 void populate_variable_decls(
@@ -106,7 +107,7 @@ void populate_variable_decls(
     break;
   }
   default:
-    throw_not_implemented();
+    throw_runtime_error("populate_variable_decls: unknown node type");
   }
 }
 
@@ -132,7 +133,8 @@ void create_module(SemaResult &result, const ModuleFileContents &contents) {
     return;
   }
 
-  auto &module = *result.modules.set(contents.module_name, Box<ModuleType>::emplace(contents));
+  auto &module = *result.modules.set(contents.module_name, Box<ModuleType>::emplace());
+  module.file_contents = contents;
 
   NodeId root_node_id = contents.ast.get_root_node_id();
   const auto &module_node = contents.ast.get_node(root_node_id).as_ModuleNode();

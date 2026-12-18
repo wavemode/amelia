@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstddef>
-
 #include "util/data/list.hpp"
 #include "util/data/text.hpp"
 

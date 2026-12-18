@@ -6,9 +6,7 @@
 namespace amelia {
 
 struct BuiltinType : Type {
-  BuiltinKind kind;
-
-  explicit BuiltinType(BuiltinKind kind) : kind(kind) {}
+  BuiltinKind kind = BuiltinKind::Unknown;
 };
 
 } // namespace amelia

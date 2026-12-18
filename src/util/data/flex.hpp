@@ -278,7 +278,7 @@ private:
 template <typename U>
   requires(!internal::has_ref_count_field<U>)
 Flex<U> make_flex(U &&obj) {
-  Flex<U> result;
+  Flex<U> result = Flex<U>::invalid();
   result.m_object = new U(move(obj));
   result.m_ref_count = internal::ControlBlock::make();
   result.acquire();
@@ -288,7 +288,7 @@ Flex<U> make_flex(U &&obj) {
 template <typename U>
   requires(internal::has_ref_count_field<U>)
 Flex<U> make_flex(U &&obj) {
-  Flex<U> result;
+  Flex<U> result = Flex<U>::invalid();
   result.m_object = new U(move(obj));
   result.m_ref_count = internal::ControlBlock::make();
   result.acquire();
@@ -299,7 +299,7 @@ Flex<U> make_flex(U &&obj) {
 template <typename U, typename... Args>
   requires(!internal::has_ref_count_field<U>)
 Flex<U> emplace_flex(Args &&...args) {
-  Flex<U> result;
+  Flex<U> result = Flex<U>::invalid();
   result.m_object = new U(amelia::forward<Args>(args)...);
   result.m_ref_count = internal::ControlBlock::make();
   result.acquire();
@@ -309,7 +309,7 @@ Flex<U> emplace_flex(Args &&...args) {
 template <typename U, typename... Args>
   requires(internal::has_ref_count_field<U>)
 Flex<U> emplace_flex(Args &&...args) {
-  Flex<U> result;
+  Flex<U> result = Flex<U>::invalid();
   result.m_object = new U(amelia::forward<Args>(args)...);
   result.m_ref_count = internal::ControlBlock::make();
   result.acquire();
