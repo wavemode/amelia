@@ -97,11 +97,7 @@ public:
     return m_ref_count && internal::ControlBlock::is_strong(m_ref_count);
   }
 
-  bool is_valid() const noexcept {
-    return !(
-        m_object == nullptr || m_ref_count == nullptr || (!is_strong() && *(m_ref_count - 1) == 0)
-    );
-  }
+  bool is_valid() const noexcept { return m_object != nullptr; }
 
   static Flex<T> invalid() noexcept { return Flex<T>(nullptr, nullptr); }
 
@@ -220,11 +216,6 @@ private:
           --(*m_ref_count);
         }
       }
-    } else if (m_object) {
-      // if we have an object but no refcount, then this destructor is running
-      // due to an exception thrown after construction of the object but before
-      // construction of the control block
-      delete m_object;
     }
   }
 
@@ -281,8 +272,8 @@ template <typename U>
   requires(!internal::has_ref_count_field<U>)
 Flex<U> make_flex(U &&obj) {
   Flex<U> result = Flex<U>::invalid();
-  result.m_object = new U(move(obj));
   result.m_ref_count = internal::ControlBlock::make();
+  result.m_object = new U(move(obj));
   result.acquire();
   return result;
 }
@@ -291,8 +282,8 @@ template <typename U>
   requires(internal::has_ref_count_field<U>)
 Flex<U> make_flex(U &&obj) {
   Flex<U> result = Flex<U>::invalid();
-  result.m_object = new U(move(obj));
   result.m_ref_count = internal::ControlBlock::make();
+  result.m_object = new U(move(obj));
   result.acquire();
   result.m_object->m_ref_count = result.m_ref_count;
   return result;
@@ -302,8 +293,8 @@ template <typename U, typename... Args>
   requires(!internal::has_ref_count_field<U>)
 Flex<U> emplace_flex(Args &&...args) {
   Flex<U> result = Flex<U>::invalid();
-  result.m_object = new U(amelia::forward<Args>(args)...);
   result.m_ref_count = internal::ControlBlock::make();
+  result.m_object = new U(amelia::forward<Args>(args)...);
   result.acquire();
   return result;
 }
@@ -312,8 +303,8 @@ template <typename U, typename... Args>
   requires(internal::has_ref_count_field<U>)
 Flex<U> emplace_flex(Args &&...args) {
   Flex<U> result = Flex<U>::invalid();
-  result.m_object = new U(amelia::forward<Args>(args)...);
   result.m_ref_count = internal::ControlBlock::make();
+  result.m_object = new U(amelia::forward<Args>(args)...);
   result.acquire();
   result.m_object->m_ref_count = result.m_ref_count;
   return result;

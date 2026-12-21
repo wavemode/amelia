@@ -48,8 +48,8 @@ NODE_TYPE_LIST
 #define X(NODE_TYPE)                                                                               \
   template <> inline const NODE_TYPE &NodeRef::as<NODE_TYPE>() const {                             \
     return node.value()->as_##NODE_TYPE();                                                         \
-  }                                                                                                \
-  NODE_TYPE_LIST
+  }
+NODE_TYPE_LIST
 #undef X
 
 } // namespace amelia

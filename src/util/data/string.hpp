@@ -34,7 +34,7 @@ public:
   /**
    * @brief Construct a String from an object with a method `to_string(String&)`
    */
-  template <HasToString T> explicit String(const T &t) { t.to_string(*this); }
+  template <HasToString T> explicit String(const T &t) : String() { t.to_string(*this); }
 
   /**
    * @brief Construct a String from a sequence of bytes. Must be valid UTF-8.

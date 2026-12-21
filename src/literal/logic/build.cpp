@@ -70,7 +70,7 @@ Flex<Type> make_primitive_int_const_type(PrimitiveNumberValueKind kind, const In
 
 Flex<Type> make_bitint_const_type(const Integer &value) {
   Integer working_value = value.abs();
-  uint32_t bits_needed = 0;
+  uint32_t bits_needed = 1;
   while (working_value != 0) {
     working_value >>= 1;
     bits_needed++;
@@ -92,22 +92,11 @@ Flex<Type> make_bitint_const_type(const Integer &value) {
 }
 
 Flex<Type> make_const_type_for_int_literal(const Integer &value) {
-  if (value >= INT8_MIN && value <= INT8_MAX) {
-    return make_primitive_int_const_type(PrimitiveNumberValueKind::Byte, value);
-  } else if (value >= 0 && value <= UINT8_MAX) {
-    return make_primitive_int_const_type(PrimitiveNumberValueKind::UByte, value);
-  } else if (value >= INT16_MIN && value <= INT16_MAX) {
-    return make_primitive_int_const_type(PrimitiveNumberValueKind::Short, value);
-  } else if (value >= 0 && value <= UINT16_MAX) {
-    return make_primitive_int_const_type(PrimitiveNumberValueKind::UShort, value);
-  } else if (value >= INT32_MIN && value <= INT32_MAX) {
+  if (value >= INT32_MIN && value <= INT32_MAX) {
     return make_primitive_int_const_type(PrimitiveNumberValueKind::Int, value);
-  } else if (value >= 0 && value <= UINT32_MAX) {
-    return make_primitive_int_const_type(PrimitiveNumberValueKind::UInt, value);
-  } else if (value >= INT64_MIN && value <= INT64_MAX) {
+  }
+  if (value >= INT64_MIN && value <= INT64_MAX) {
     return make_primitive_int_const_type(PrimitiveNumberValueKind::Long, value);
-  } else if (value >= 0 && value <= UINT64_MAX) {
-    return make_primitive_int_const_type(PrimitiveNumberValueKind::ULong, value);
   } else {
     return make_bitint_const_type(value);
   }
@@ -122,7 +111,7 @@ Flex<Expression> build_literal_expr(NodeRef node) {
   case NodeType::StringLiteralNode:
     throw_not_implemented();
   case NodeType::NumberLiteralNode:
-    result->type = make_const_type_for_int_literal(Integer(node->as_NumberLiteralNode().contents));
+    result->type = make_const_type_for_int_literal(Integer(node.as<NumberLiteralNode>().contents));
     break;
   case NodeType::CharLiteralNode:
     throw_not_implemented();

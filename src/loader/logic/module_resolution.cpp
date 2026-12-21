@@ -103,6 +103,8 @@ void try_load_in_path(
   for (const auto &submodule_name_part : module_name.parts()) {
     working_file_path.add_part(submodule_name_part);
   }
+  working_file_path.set_extension(".am");
+
   ModuleName working_module_name = module_name;
   ConstSlice<String> working_submodule_name_parts(module_name.parts().end().ptr(), 0);
 
