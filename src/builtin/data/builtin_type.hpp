@@ -10,6 +10,8 @@ template <typename T> class Flex;
 struct BuiltinType : Type {
   BuiltinType(BuiltinKind kind) : kind(kind) {}
   const BuiltinKind kind;
+
+  Serialize serialize() const override;
 };
 
 Flex<BuiltinType> make_byte_type();

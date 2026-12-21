@@ -13,8 +13,6 @@ struct IFileLoader;
 
 using NodeId = int32_t;
 
-NodeId unwrap_decl(const ModuleFileContents &file_contents, NodeId node_id);
-
 ConstRef<ModuleFileContents> resolve_module(
     ModuleFileCache &cache,
     IFileLoader &file_loader,

@@ -126,7 +126,7 @@ TEST_CASE("pair iterator") {
 
   const Map<String, int> &const_map = map;
   Map<String, int> const_seen;
-  for (const auto &[key, value] : const_map) {
+  for (const auto [key, value] : const_map) {
     const_seen.set(key, value);
   }
   REQUIRE(const_seen.get("a") == 1);
@@ -140,7 +140,7 @@ TEST_CASE("pair iterator - manual") {
   auto end = map.end();
   Map<String, int> seen;
   for (; it != end; ++it) {
-    const auto &[key, value] = *it;
+    const auto [key, value] = *it;
     seen.set(key, value);
   }
   REQUIRE(seen.get("a") == 1);

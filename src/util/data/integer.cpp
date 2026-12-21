@@ -299,12 +299,6 @@ void Integer::to_hex_string(AbstractString &output) const {
   }
 }
 
-Serialize Integer::serialize() const {
-  String repr;
-  to_string(repr);
-  return Serialize::literal(repr);
-}
-
 void Integer::negate() { *this = -*this; }
 
 Integer Integer::abs() const {

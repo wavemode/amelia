@@ -39,14 +39,14 @@ struct NodeRef {
 };
 
 #define X(NODE_TYPE)                                                                               \
-  template <> bool NodeRef::is<NODE_TYPE>() const {                                                \
+  template <> inline bool NodeRef::is<NODE_TYPE>() const {                                         \
     return node.value()->type() == NodeType::NODE_TYPE;                                            \
   }
 NODE_TYPE_LIST
 #undef X
 
 #define X(NODE_TYPE)                                                                               \
-  template <> const NODE_TYPE &NodeRef::as<NODE_TYPE>() const {                                    \
+  template <> inline const NODE_TYPE &NodeRef::as<NODE_TYPE>() const {                             \
     return node.value()->as_##NODE_TYPE();                                                         \
   }                                                                                                \
   NODE_TYPE_LIST

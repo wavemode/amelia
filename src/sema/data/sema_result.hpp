@@ -8,6 +8,8 @@ namespace amelia {
 
 struct SemaResult {
   Map<ModuleName, Box<ModuleType>> modules;
+
+  Serialize serialize() const;
 };
 
 } // namespace amelia

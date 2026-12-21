@@ -1,6 +1,7 @@
 #include "builtin_type.hpp"
 
 #include "util/data/flex.hpp"
+#include "util/data/serialize.hpp"
 
 namespace amelia {
 
@@ -28,6 +29,8 @@ auto ubitintctor_type = BuiltinType(BuiltinKind::UBitintCtor);
 auto constctor_type = BuiltinType(BuiltinKind::ConstCtor);
 
 } // namespace
+
+Serialize BuiltinType::serialize() const { return serialize_builtin_kind(kind); }
 
 Flex<BuiltinType> make_byte_type() { return Flex<BuiltinType>::of_global(byte_type); }
 Flex<BuiltinType> make_ubyte_type() { return Flex<BuiltinType>::of_global(ubyte_type); }

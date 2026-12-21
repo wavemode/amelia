@@ -1,18 +1,15 @@
 #pragma once
 
-#include "declaration.hpp"
-#include "expr/data/expression.hpp"
-#include "interp/data/value.hpp"
-#include "loader/data/node_ref.hpp"
-#include "variable_kind.hpp"
+#include "sema/data/declaration.hpp"
 
 namespace amelia {
 
+struct ModuleAnalysisContext;
+struct GlobalVarItem;
+
 struct GlobalVarDecl : Declaration {
-  NodeRef node;
-  Option<Flex<Expression>> initializer;
-  Option<Flex<Value>> value;
-  VariableKind kind = VariableKind::Let;
+  Option<Ref<GlobalVarItem>> var;
+  Option<Ref<ModuleAnalysisContext>> ctx;
 };
 
 } // namespace amelia

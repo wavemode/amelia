@@ -9,6 +9,8 @@ namespace amelia {
 struct ConstantType : Type {
   Flex<Type> type = Flex<Type>::invalid();
   Flex<Value> value = Flex<Value>::invalid();
+
+  Serialize serialize() const override;
 };
 
 } // namespace amelia

@@ -7,6 +7,8 @@ namespace amelia {
 
 struct BitintValue : Value {
   Integer value;
+
+  Serialize serialize() const override;
 };
 
 } // namespace amelia

@@ -4,6 +4,10 @@
 
 namespace amelia {
 
-struct Type : Dynamic {};
+class Serialize;
+
+struct Type : Dynamic {
+  virtual Serialize serialize() const = 0;
+};
 
 } // namespace amelia

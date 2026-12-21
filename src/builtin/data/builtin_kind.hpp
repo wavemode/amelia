@@ -28,6 +28,7 @@ enum class BuiltinKind : uint8_t {
   UBitintCtor,
   ConstCtor,
 };
+
 Serialize serialize_builtin_kind(BuiltinKind kind);
 
 } // namespace amelia

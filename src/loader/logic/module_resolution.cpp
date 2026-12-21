@@ -5,6 +5,8 @@
 #include "loader/data/loader_settings.hpp"
 #include "loader/data/module_file_cache.hpp"
 #include "loader/data/module_file_contents.hpp"
+#include "loader/data/node_ref.hpp"
+#include "loader/logic/util.hpp"
 #include "parser/data/parser.hpp"
 #include "parser/logic/ast.hpp"
 #include "source/data/module_name.hpp"
@@ -126,17 +128,6 @@ void try_load_in_path(
 }
 
 } // namespace
-
-NodeId unwrap_decl(const ModuleFileContents &file_contents, NodeId node_id) {
-  const auto &node = file_contents.ast.get_node(node_id);
-  if (node.type() == NodeType::AnnotationNode) {
-    return unwrap_decl(file_contents, node.as_AnnotationNode().stmt);
-  }
-  if (node.type() == NodeType::VisibilityNode) {
-    return unwrap_decl(file_contents, node.as_VisibilityNode().decl);
-  }
-  return node_id;
-}
 
 ConstRef<ModuleFileContents> resolve_module(
     ModuleFileCache &cache,

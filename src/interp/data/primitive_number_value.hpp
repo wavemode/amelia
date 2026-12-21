@@ -5,6 +5,8 @@
 
 namespace amelia {
 
+class Serialize;
+
 struct PrimitiveNumberValue : Value {
   PrimitiveNumberValue() : value({.as_ulong = 0}), kind(PrimitiveNumberValueKind::ULong) {}
 
@@ -23,6 +25,8 @@ struct PrimitiveNumberValue : Value {
     uint32_t as_char;
   } value;
   PrimitiveNumberValueKind kind;
+
+  Serialize serialize() const override;
 };
 
 } // namespace amelia

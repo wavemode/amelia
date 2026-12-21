@@ -1,6 +1,5 @@
 #include "compiler_test_cases.hpp"
 
-#include "directives.hpp"
 #include "lexer/data/lexer.hpp"
 #include "lexer/data/lexer_context.hpp"
 #include "lexer/data/lexer_result.hpp"
@@ -16,7 +15,6 @@
 #include "testing/data/fake_file_loader.hpp"
 #include "testing/data/structured_compiler_test_case.hpp"
 #include "testing/interface/test_case_runner.hpp"
-#include "util/data/serialize.hpp"
 #include "util/data/slice_utils.hpp"
 #include "util/data/text_utils.hpp"
 #include "util/interface/environment_reader.hpp"
