@@ -1,13 +1,13 @@
 #pragma once
 
-#include "util/data/text.hpp"
+#include "util/data/string.hpp"
 
 namespace amelia {
 
 struct CompilerTestCaseDirective {
-  Text name;
-  Text header;
-  Text body;
+  String name;
+  String header;
+  String body;
 };
 
 } // namespace amelia

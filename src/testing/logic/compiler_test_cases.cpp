@@ -26,6 +26,7 @@
 namespace amelia {
 
 namespace {
+
 Text find_test_case_expected_output(const String &file_contents) {
   const auto expected_output_section_start =
       TextUtils::find(file_contents, COMPILER_TEST_CASE_EXPECTED_OUTPUT_HEADER);

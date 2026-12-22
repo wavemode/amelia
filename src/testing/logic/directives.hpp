@@ -2,9 +2,10 @@
 
 namespace amelia {
 
+template <typename T> class List;
 struct CompilerTestCase;
 struct StructuredCompilerTestCase;
 
-StructuredCompilerTestCase parse_directives(const CompilerTestCase &input);
+void parse_directives(List<StructuredCompilerTestCase> &output, const CompilerTestCase &input);
 
 } // namespace amelia

@@ -1,7 +1,6 @@
-#include <cstdint>
-#include <cstring>
-
 #include "string.hpp"
+
+#include <cstdint>
 
 #include "util/data/char_iterator.hpp"
 
@@ -21,6 +20,22 @@ String::String(Text text) {
   m_str.assign(text.data());
   m_str.push_back('\0');
 }
+
+String::String(const String &other) = default;
+
+String::String(String &&other) noexcept : m_str(move(other.m_str)) { other.m_str.push_back('\0'); }
+
+String &String::operator=(const String &other) = default;
+
+String &String::operator=(String &&other) noexcept {
+  if (this != &other) {
+    m_str = move(other.m_str);
+    other.m_str.push_back('\0');
+  }
+  return *this;
+}
+
+String::~String() = default;
 
 const char *String::c_str() const noexcept { return m_str.data().ptr(); }
 

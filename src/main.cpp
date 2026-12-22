@@ -10,9 +10,14 @@ using namespace amelia;
 int main() {
   CompilerTestCase test_case;
   test_case.filename = "test.am";
-  test_case.input = "// @path a/b/c\n// @module a/b/c/d.am\nlet x = 4";
+  test_case.input = "// @path a/b/c\n// @module a/b/c/d.am\nlet $x = 4\n// @case x is hello\nx: "
+                    "hello\n// @error_case x is ten\nx: 10";
 
-  auto structured_test_case = parse_directives(test_case);
+  List<StructuredCompilerTestCase> structured_compiler_test_cases;
+  parse_directives(structured_compiler_test_cases, test_case);
 
-  ConsolePrinter().println(String(structured_test_case.serialize()));
+  ConsolePrinter console_printer;
+  for (const auto &stc : structured_compiler_test_cases) {
+    console_printer.println(String(stc.serialize()));
+  }
 }
