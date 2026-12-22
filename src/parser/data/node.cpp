@@ -4,6 +4,14 @@
 
 namespace amelia {
 
+Node::Node(const Node &other)
+    : m_start(other.m_start), m_end(other.m_end), m_type(other.m_type),
+      m_data(other.m_type, other.m_data) {}
+
+Node::Node(Node &&other) noexcept
+    : m_start(other.m_start), m_end(other.m_end), m_type(other.m_type),
+      m_data(other.m_type, move(other.m_data)) {}
+
 Node &Node::operator=(Node &&other) {
   if (this != &other) {
     m_start = other.m_start;

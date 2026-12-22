@@ -223,6 +223,7 @@ private:
       }
       for (size_t i = 0; i < m_size; ++i) {
         initialize(i, move(old_buffer[i]));
+        old_buffer[i].~T();
       }
       std::free(old_buffer);
       m_capacity = new_cap;
