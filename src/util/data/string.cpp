@@ -23,26 +23,6 @@ String::String(Text text) {
   }
 }
 
-String::String(const String &other) : m_str(other.m_str) {}
-
-String::String(String &&other) noexcept : m_str(move(other.m_str)) {}
-
-String &String::operator=(const String &other) {
-  if (this != &other) {
-    m_str = other.m_str;
-  }
-  return *this;
-}
-
-String &String::operator=(String &&other) noexcept {
-  if (this != &other) {
-    m_str = move(other.m_str);
-  }
-  return *this;
-}
-
-String::~String() = default;
-
 const char *String::c_str() const noexcept {
   if (size() == 0) {
     return "";

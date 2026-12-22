@@ -44,16 +44,6 @@ public:
    */
   explicit String(Text text);
 
-  String(const String &other);
-
-  String(String &&other) noexcept;
-
-  String &operator=(const String &other);
-
-  String &operator=(String &&other) noexcept;
-
-  ~String() override;
-
   /**
    * @return A pointer to a null-terminated C-style string. The pointer is valid
    * until the next non-const method call on this String instance.
