@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstddef>
-
 #include "util/data/abstract_string.hpp"
 #include "util/data/list.hpp"
 #include "util/data/text.hpp"
@@ -54,7 +52,7 @@ public:
 
   String &operator=(String &&other) noexcept;
 
-  ~String();
+  ~String() override;
 
   /**
    * @return A pointer to a null-terminated C-style string. The pointer is valid

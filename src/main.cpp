@@ -10,8 +10,13 @@ using namespace amelia;
 int main() {
   CompilerTestCase test_case;
   test_case.filename = "test.am";
-  test_case.input = "// @path a/b/c\n// @module a/b/c/d.am\nlet $x = 4\n// @case x is hello\nx: "
-                    "hello\n// @error_case x is ten\nx: 10";
+  test_case.input = "// @path a/b/c\n"
+                    "// @module a/b/c/d.am\n"
+                    "let $x = 4\n"
+                    "// @case x is hello\n"
+                    "x: hello\n"
+                    "// @error_case x is ten\n"
+                    "x: 10\n";
 
   List<StructuredCompilerTestCase> structured_compiler_test_cases;
   parse_directives(structured_compiler_test_cases, test_case);

@@ -8,8 +8,9 @@ namespace amelia {
 class Serialize;
 
 struct StructuredCompilerTestCase {
-  List<CompilerTestCaseDirective> directives;
   bool should_error = false;
+  String name;
+  List<CompilerTestCaseDirective> directives;
   Serialize serialize() const;
 };
 

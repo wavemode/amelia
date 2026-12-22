@@ -7,6 +7,8 @@ namespace amelia {
 Serialize StructuredCompilerTestCase::serialize() const {
   Serialize result;
   result.set_object_name("StructuredCompilerTestCase");
+  result.add_object_field("name", Serialize::quoted(name));
+  result.add_object_field("should_error", Serialize::of(should_error));
 
   Serialize directives_ser;
   for (const auto &directive : directives) {

@@ -178,6 +178,7 @@ void expand_all_case_directives(
   for (const auto case_directive : case_directives) {
     auto &test_case = output.emplace_back();
     test_case.should_error = case_directive->name == "error_case";
+    test_case.name.assign(case_directive->header);
     for (const auto &non_case_directive : non_case_directives) {
       auto &new_directive = test_case.directives.emplace_back();
       apply_case_directive(new_directive, case_directive, non_case_directive);
@@ -208,6 +209,7 @@ void parse_directives(List<StructuredCompilerTestCase> &output, const CompilerTe
   if (state.saw_case) {
     expand_all_case_directives(output, result);
   } else {
+    result.name.assign(input.filename);
     result.should_error = filename_indicates_error_case(input.filename);
     output.push_back(move(result));
   }
