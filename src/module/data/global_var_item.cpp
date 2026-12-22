@@ -11,6 +11,7 @@ Serialize GlobalVarItem::serialize() const {
 
   result.add_object_field("kind", serialize_variable_kind(kind));
   if (type.has_value()) {
+    result.add_object_field("type", type.value()->serialize());
   }
   if (value.has_value()) {
     result.add_object_field("value", value.value()->serialize());

@@ -1,0 +1,18 @@
+// @path a
+
+// @module a/b/c.am
+let x = 5
+
+// @main b::c
+
+/* EXPECTED_OUTPUT:
+SemaResult(
+  [b::c]=ModuleType(
+    x=GlobalVarItem(
+      kind=Let,
+      type=Const[5],
+      value=5
+    )
+  )
+)
+*/

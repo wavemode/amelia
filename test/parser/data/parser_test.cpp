@@ -23,7 +23,7 @@ TEST_CASE("test suite") {
   FileWriter file_writer;
   ConsolePrinter console_printer;
   FilesystemWalker filesystem_walker;
-  ParserTestCaseRunner parser_test_case_runner;
+  ParserTestCaseRunner test_case_runner;
   EnvironmentReader env_reader;
 
   CompilerTestCaseCollection collection;
@@ -41,7 +41,7 @@ TEST_CASE("test suite") {
   for (const auto &test_case : collection.test_cases) {
     INFO(std::string(test_case.filename.data().ptr(), test_case.filename.data().size()));
     CHECK(execute_test_case(
-        parser_test_case_runner, file_writer, console_printer, outcome, test_case, execution_context
+        test_case_runner, file_writer, console_printer, outcome, test_case, execution_context
     ));
   }
 

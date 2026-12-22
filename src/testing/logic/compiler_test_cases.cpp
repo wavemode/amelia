@@ -1,5 +1,6 @@
 #include "compiler_test_cases.hpp"
 
+#include "directives.hpp"
 #include "lexer/data/lexer.hpp"
 #include "lexer/data/lexer_context.hpp"
 #include "lexer/data/lexer_result.hpp"
@@ -7,6 +8,8 @@
 #include "parser/data/node_formatter.hpp"
 #include "parser/data/parser.hpp"
 #include "parser/data/parser_result.hpp"
+#include "sema/data/sema_context.hpp"
+#include "sema/logic/analyze.hpp"
 #include "source/data/source_location_error.hpp"
 #include "testing/data/compiler_test_case.hpp"
 #include "testing/data/compiler_test_case_collection.hpp"
@@ -15,6 +18,7 @@
 #include "testing/data/fake_file_loader.hpp"
 #include "testing/data/structured_compiler_test_case.hpp"
 #include "testing/interface/test_case_runner.hpp"
+#include "util/data/serialize.hpp"
 #include "util/data/slice_utils.hpp"
 #include "util/data/text_utils.hpp"
 #include "util/interface/environment_reader.hpp"
@@ -67,6 +71,35 @@ void update_file_expected_output(
   new_file_contents.append(tail_text);
 
   file_writer.write_file(String(path), new_file_contents);
+}
+
+void prepare_fake_file_loader(
+    FakeFileLoader &fake_file_loader, ConstSlice<CompilerTestCaseDirective> directives
+) {
+  for (const auto &directive : directives) {
+    if (directive.name.text() == "module") {
+      fake_file_loader.add_file(FilePath(directive.header), String(directive.body));
+    }
+  }
+}
+
+void prepare_loader_search_path(
+    LoaderSettings &settings, ConstSlice<CompilerTestCaseDirective> directives
+) {
+  for (const auto &directive : directives) {
+    if (directive.name.text() == "path") {
+      settings.search_path.add(FilePath(directive.header));
+    }
+  }
+}
+
+Text main_module_directive(ConstSlice<CompilerTestCaseDirective> directives) {
+  for (const auto &directive : directives) {
+    if (directive.name.text() == "main") {
+      return directive.header.text();
+    }
+  }
+  throw_runtime_error("No @main directive found in file");
 }
 
 } // namespace
@@ -225,6 +258,28 @@ void run_parser_test_case(AbstractString &output, const CompilerTestCase &test_c
   NodeFormatter node_formatter(parser_result);
   node_formatter.format_node(output, parser_result.get_root_node_id());
   output.append("\n");
+}
+
+void run_sema_test_case(AbstractString &output, const CompilerTestCase &test_case) {
+  List<StructuredCompilerTestCase> structured_compiler_test_cases;
+  parse_directives(structured_compiler_test_cases, test_case);
+
+  for (const auto &structured_test_case : structured_compiler_test_cases) {
+    SemaResult result;
+    SemaContext ctx;
+    ctx.result = result;
+
+    prepare_loader_search_path(ctx.loader_settings, structured_test_case.directives.data());
+
+    FakeFileLoader file_loader;
+    prepare_fake_file_loader(file_loader, structured_test_case.directives.data());
+    ctx.file_loader = file_loader;
+
+    analyze_module(ctx, ModuleName(main_module_directive(structured_test_case.directives.data())));
+    result.serialize().to_string(output);
+
+    output.append('\n');
+  }
 }
 
 } // namespace amelia
