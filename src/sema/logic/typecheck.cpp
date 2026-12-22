@@ -1,6 +1,5 @@
 #include "typecheck.hpp"
 
-#include "const/data/constant_type.hpp"
 #include "expr/data/expression.hpp"
 #include "expr/logic/build.hpp"
 #include "interp/logic/eval.hpp"

@@ -220,11 +220,11 @@ private:
   }
 
   T *get() const {
-    if (!m_object || !m_ref_count) {
+    if (!m_object) {
       throw_runtime_error("Dereferencing null Flex");
     } else if (
         // if the strong count is zero, then the object has already been deleted
-        !is_strong() && *(m_ref_count - 1) == 0
+        m_ref_count && !is_strong() && *(m_ref_count - 1) == 0
     ) {
       throw_runtime_error("Dereferencing expired weak Flex");
     }
