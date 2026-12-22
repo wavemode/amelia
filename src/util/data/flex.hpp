@@ -60,7 +60,7 @@ public:
   ~Flex() { release(); }
 
   Flex<T> weak() const noexcept {
-    Flex<T> result;
+    Flex<T> result = Flex<T>::invalid();
     result.m_object = m_object;
     result.m_ref_count = m_ref_count;
     if (is_strong()) {
@@ -73,7 +73,7 @@ public:
   }
 
   Flex<T> strong() const noexcept {
-    Flex<T> result;
+    Flex<T> result = Flex<T>::invalid();
     result.m_object = m_object;
     result.m_ref_count = m_ref_count;
     if (!is_strong()) {

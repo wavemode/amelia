@@ -37,7 +37,7 @@ void typecheck_top_level_decl(SemaContext &ctx, ModuleAnalysisContext &module_ct
       throw_not_implemented();
     }
 
-    // TODO: parent module
+    // TODO: submodule
     auto &var_decl = module_ctx.root_scope.decls
                          .get(String(node.get(pattern.as<IdentifierPatternNode>().identifier)))
                          ->as<GlobalVarDecl>();

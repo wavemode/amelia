@@ -2,12 +2,18 @@
 
 // @module a/b/c.am
 let x = 5
+let y = x
 
 // @main b::c
 
 /* EXPECTED_OUTPUT:
 SemaResult(
   [b::c]=ModuleType(
+    y=GlobalVarItem(
+      kind=Let,
+      type=int,
+      value=5
+    ),
     x=GlobalVarItem(
       kind=Let,
       type=int,

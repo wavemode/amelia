@@ -70,6 +70,7 @@ void add_global_var_decl(
   global_var_decl->node = decl_node;
   global_var_decl->var = *global_var_item;
   global_var_decl->ctx = ctx;
+  global_var_decl->type = global_var_item->type;
 
   module.items.set(global_var_decl->name, move(global_var_item));
   ctx.root_scope.decls.set(global_var_decl->name, move(global_var_decl));

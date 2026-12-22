@@ -1,14 +1,16 @@
 #include "scopes.hpp"
 
+#include "expr/data/expression.hpp"
 #include "infer.hpp"
 #include "sema/data/scope.hpp"
+#include "util/data/flex.hpp"
 
 namespace amelia {
 
 namespace {
 
-Option<Ref<Declaration>> find_decl(const Scope &scope, const String &name) {
-  Option<Ref<Scope>> current_scope;
+Option<Ref<Declaration>> find_decl(Scope &scope, const String &name) {
+  Option<Ref<Scope>> current_scope = scope;
   while (current_scope.has_value()) {
     auto found_decl = current_scope.value()->decls.find(name);
     if (found_decl.has_value()) {
