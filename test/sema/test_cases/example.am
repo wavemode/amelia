@@ -10,7 +10,7 @@ SemaResult(
   [b::c]=ModuleType(
     x=GlobalVarItem(
       kind=Let,
-      type=Const[5],
+      type=int,
       value=5
     )
   )

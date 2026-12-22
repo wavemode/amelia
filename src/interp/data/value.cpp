@@ -1,13 +1,13 @@
 #include "value.hpp"
 
-#include "interp/data/primitive_number_value.hpp"
+#include "interp/data/integer_value.hpp"
 #include "util/data/flex.hpp"
 
 namespace amelia {
 
 namespace {
 
-auto unknown_value = PrimitiveNumberValue{};
+auto unknown_value = IntegerValue{};
 
 }
 

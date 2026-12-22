@@ -4,6 +4,8 @@
 
 namespace amelia {
 
-struct LiteralExpr : Expression {};
+struct LiteralExpr : Expression {
+  Flex<Value> value = Flex<Value>::invalid();
+};
 
 } // namespace amelia

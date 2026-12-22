@@ -5,8 +5,6 @@
 
 namespace amelia {
 
-Flex<Value> eval_literal_expression(const LiteralExpr &expr) {
-  return expr.type->as<ConstantType>().value;
-}
+Flex<Value> eval_literal_expression(const LiteralExpr &expr) { return expr.value; }
 
 } // namespace amelia

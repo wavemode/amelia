@@ -13,4 +13,6 @@ struct ConstantType : Type {
   Serialize serialize() const override;
 };
 
+Flex<ConstantType> make_constant_type(Flex<Type> type, Flex<Value> value);
+
 } // namespace amelia
