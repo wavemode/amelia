@@ -745,6 +745,19 @@ bool TextUtils::is_ascii(Text input) {
   return true;
 }
 
+bool TextUtils::is_whitespace(Text input) {
+  for (auto ch : input) {
+    if (!is_whitespace(ch)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool TextUtils::is_whitespace(uint32_t ch) {
+  return ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r';
+}
+
 Text TextUtils::text_from_subslice(ConstSlice<char> slice) {
   if (slice.size() > 0) {
     // raise an exception if this slice is not at a valid code point boundary

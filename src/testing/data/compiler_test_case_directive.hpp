@@ -4,8 +4,10 @@
 
 namespace amelia {
 
-struct CompilerTestCasePathDirective {
-  Text path;
+struct CompilerTestCaseDirective {
+  Text name;
+  Text header;
+  Text body;
 };
 
 } // namespace amelia

@@ -134,6 +134,9 @@ struct TextUtils {
   static bool is_ascii(Text input);
   static bool is_ascii(uint32_t ch);
 
+  static bool is_whitespace(Text input);
+  static bool is_whitespace(uint32_t ch);
+
   static size_t count(Text input, Text substring);
   static size_t count_chars(Text input);
 

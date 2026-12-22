@@ -2,9 +2,9 @@
 
 namespace amelia {
 
-struct StructuredCompilerTestCase;
 struct CompilerTestCase;
+struct StructuredCompilerTestCase;
 
-void parse_directives(StructuredCompilerTestCase &result, const CompilerTestCase &test_case);
+StructuredCompilerTestCase parse_directives(const CompilerTestCase &input);
 
 } // namespace amelia

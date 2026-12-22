@@ -1,9 +1,10 @@
 #include "directives.hpp"
 
+#include "testing/data/compiler_test_case.hpp"
+#include "testing/data/compiler_test_case_directive.hpp"
 #include "testing/data/structured_compiler_test_case.hpp"
 #include "util/data/file_path.hpp"
-#include "util/data/slice.hpp"
-#include "util/data/text.hpp"
+#include "util/data/option.hpp"
 #include "util/data/text_utils.hpp"
 
 namespace amelia {
@@ -11,124 +12,119 @@ namespace amelia {
 namespace {
 
 struct DirectiveParserState {
-  Text input;
-  size_t index;
+  StructuredCompilerTestCase &result;
+  size_t current_position;
+  Option<CompilerTestCaseDirective> current_directive;
+  Option<size_t> current_directive_header_end;
+  char previous_char;
 };
 
-bool is_next(const DirectiveParserState &state, Text str) {
-  auto str_data = str.data();
-  if (state.index + str.size() > state.input.size()) {
-    return false;
-  }
-  for (size_t i = 0; i < str.size(); ++i) {
-    if (state.input.data()[state.index + i] != str_data[i]) {
-      return false;
-    }
-  }
-  return true;
+DirectiveParserState init_state(StructuredCompilerTestCase &test_case) {
+  return DirectiveParserState{
+      .result = test_case,
+      .current_position = 0,
+      .current_directive = {},
+      .current_directive_header_end = {},
+      .previous_char = '\n',
+  };
 }
 
-bool at_end(const DirectiveParserState &state) { return state.index == state.input.size(); }
-
-void skip(DirectiveParserState &state, size_t count) {
-  state.index += count;
-  if (state.index > state.input.size()) {
-    state.index = state.input.size();
-  }
+size_t bytes_remaining(const DirectiveParserState &state) {
+  return state.result.test_case.input.size() - state.current_position;
 }
 
-void skip_to_next_line(DirectiveParserState &state) {
-  while (!at_end(state)) {
-    if (state.input.data()[state.index] == '\n') {
-      ++state.index;
-      return;
-    }
-    ++state.index;
-  }
+bool at_end(const DirectiveParserState &state) {
+  return state.current_position >= state.result.test_case.input.size();
 }
 
-void skip_non_breaking_whitespace(DirectiveParserState &state) {
-  while (!at_end(state)) {
-    char ch = state.input.data()[state.index];
-    if (ch == ' ' || ch == '\t') {
-      ++state.index;
-    } else {
-      return;
-    }
+void advance(DirectiveParserState &state) {
+  state.previous_char = state.result.test_case.input.data()[state.current_position++];
+}
+
+char peek(const DirectiveParserState &state, size_t offset = 0) {
+  return state.result.test_case.input.data()[state.current_position + offset];
+}
+
+bool at_whitespace(const DirectiveParserState &state) {
+  return TextUtils::is_whitespace(peek(state));
+}
+
+void skip_whitespace(DirectiveParserState &state) {
+  while (!at_end(state) && at_whitespace(state)) {
+    advance(state);
   }
 }
 
-void parse_path_directive(StructuredCompilerTestCase &test_case, DirectiveParserState &state) {
-  skip(state, Text("// path:").size());
-  skip_non_breaking_whitespace(state);
-  size_t path_start_index = state.index;
-  skip_to_next_line(state);
-  size_t path_length = state.index - path_start_index;
-
-  auto path = TextUtils::trim(TextUtils::slice_bytes(state.input, path_start_index, path_length));
-  test_case.path.push_back({path});
+Text make_slice(const DirectiveParserState &state, size_t start, size_t end) {
+  if (end > state.result.test_case.input.size()) {
+    end = state.result.test_case.input.size();
+  }
+  return TextUtils::substr_bytes(state.result.test_case.input, start, end);
 }
 
-void parse_file_directive(StructuredCompilerTestCase &test_case, DirectiveParserState &state) {
-  skip(state, Text("// file:").size());
-  skip_non_breaking_whitespace(state);
-  size_t file_path_start_index = state.index;
-  skip_to_next_line(state);
-  size_t file_path_length = state.index - file_path_start_index;
-  auto file_path =
-      TextUtils::trim(TextUtils::slice_bytes(state.input, file_path_start_index, file_path_length));
-
-  size_t file_contents_start_index = state.index;
-  while (!at_end(state)) {
-    if (is_next(state, "// file:")) {
-      break;
-    }
-    skip_to_next_line(state);
-  }
-  size_t file_contents_length = state.index - file_contents_start_index;
-  auto file_contents =
-      TextUtils::slice_bytes(state.input, file_contents_start_index, file_contents_length);
-
-  test_case.files.push_back({FilePath(file_path), file_contents});
+bool at_beginning_of_directive(const DirectiveParserState &state) {
+  return bytes_remaining(state) >= 4 && peek(state, 0) == '/' && peek(state, 1) == '/' &&
+         peek(state, 2) == ' ' && peek(state, 3) == '@';
 }
 
-void parse_main_module_directive(
-    StructuredCompilerTestCase &test_case, DirectiveParserState &state
-) {
-  if (test_case.main_module.has_value()) {
-    throw_runtime_error("Duplicate main module directive");
+Text parse_directive_name(DirectiveParserState &state) {
+  size_t start = state.current_position;
+  while (!at_end(state) && !at_whitespace(state)) {
+    advance(state);
   }
-
-  skip(state, Text("// main:").size());
-  skip_non_breaking_whitespace(state);
-  size_t module_name_start_index = state.index;
-  skip_to_next_line(state);
-  size_t module_name_length = state.index - module_name_start_index;
-  auto module_name = TextUtils::trim(
-      TextUtils::slice_bytes(state.input, module_name_start_index, module_name_length)
-  );
-  test_case.main_module = module_name;
+  return make_slice(state, start, state.current_position);
 }
 
-void parse_next_directive(StructuredCompilerTestCase &test_case, DirectiveParserState &state) {
-  if (is_next(state, "// path:")) {
-    parse_path_directive(test_case, state);
-  } else if (is_next(state, "// file:")) {
-    parse_file_directive(test_case, state);
-  } else if (is_next(state, "// main:")) {
-    parse_main_module_directive(test_case, state);
-  } else {
-    skip_to_next_line(state);
+Text parse_directive_header(DirectiveParserState &state) {
+  skip_whitespace(state);
+  size_t start = state.current_position;
+  while (!at_end(state) && peek(state) != '\n') {
+    advance(state);
   }
+  return make_slice(state, start, state.current_position);
+}
+
+void start_new_directive(DirectiveParserState &state) {
+  auto &current_directive = state.current_directive.emplace();
+  state.current_position += 4;
+  current_directive.name = parse_directive_name(state);
+  current_directive.header = parse_directive_header(state);
+
+  // skip newline after header
+  if (!at_end(state) && peek(state) == '\n') {
+    advance(state);
+  }
+
+  state.current_directive_header_end = state.current_position;
+}
+
+void complete_current_directive(DirectiveParserState &state) {
+  if (!state.current_directive.has_value()) {
+    return;
+  }
+  auto &current_directive = state.current_directive.value();
+  current_directive.body =
+      make_slice(state, state.current_directive_header_end.value(), state.current_position);
+  state.result.directives.push_back(current_directive);
+  state.current_directive.clear();
+  state.current_directive_header_end.clear();
 }
 
 } // namespace
 
-void parse_directives(StructuredCompilerTestCase &result, const CompilerTestCase &test_case) {
-  DirectiveParserState state{test_case.input, 0};
+StructuredCompilerTestCase parse_directives(const CompilerTestCase &input) {
+  StructuredCompilerTestCase result{input, {}};
+  auto state = init_state(result);
   while (!at_end(state)) {
-    parse_next_directive(result, state);
+    if (state.previous_char == '\n' && at_beginning_of_directive(state)) {
+      complete_current_directive(state);
+      start_new_directive(state);
+    } else {
+      advance(state);
+    }
   }
+  complete_current_directive(state);
+  return result;
 }
 
 } // namespace amelia
