@@ -86,7 +86,8 @@ public:
   }
 
   template <typename U> Flex<U> downcast() const noexcept {
-    Flex<U> result;
+    Flex<U> result = Flex<U>::invalid();
+    ;
     result.m_object = static_cast<U *>(m_object);
     result.m_ref_count = m_ref_count;
     result.acquire();

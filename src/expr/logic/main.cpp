@@ -1,9 +1,12 @@
 #include "main.hpp"
 #include "decl/logic/main.hpp"
+#include "type/logic/main.hpp"
 
 #include "builtin/data/builtin_type.hpp"
+#include "const/data/constant_type.hpp"
 #include "decl/data/declaration.hpp"
 #include "expr/data/identifier_expr.hpp"
+#include "interp/data/type_value.hpp"
 #include "literal/logic/build.hpp"
 #include "loader/data/node_ref.hpp"
 #include "parser/data/node_type.hpp"
@@ -81,11 +84,11 @@ Flex<Expression> build_builtin_type_expression(SemaContext &ctx, Scope &scope, N
     break;
   }
 
-  auto result_type = emplace_flex<TypeType>();
-  result_type->type = move(type);
+  auto result_value = emplace_flex<TypeValue>();
+  result_value->type = move(type);
 
   auto result = emplace_flex<BuiltinTypeExpr>();
-  result->type = move(result_type);
+  result->type = make_constant_type(make_type_type(), move(result_value));
   result->node_id = node.id.value();
   return result;
 }
@@ -102,7 +105,7 @@ Flex<Expression> build_identifier_expression(SemaContext &ctx, Scope &scope, Nod
 } // namespace
 
 Option<Flex<Expression>> try_coerce(Flex<Expression> expr, Flex<Type> target) {
-  if (is_unknown_type(target)) {
+  if (unify_types(expr->type, target)) {
     return expr;
   }
 

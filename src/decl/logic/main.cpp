@@ -4,9 +4,12 @@
 #include "decl/data/global_var_decl.hpp"
 #include "expr/logic/main.hpp"
 
+#include "builtin/data/builtin_type.hpp"
+#include "decl/data/module_analysis_context.hpp"
 #include "decl/data/scope.hpp"
 #include "interp/logic/eval.hpp"
 #include "loader/logic/util.hpp"
+#include "module/data/global_var_item.hpp"
 #include "parser/data/node_type_list.hpp"
 
 namespace amelia {
@@ -45,6 +48,17 @@ Option<Ref<Declaration>> find_decl(Scope &scope, const String &name) {
   throw_not_implemented();
 }
 
+bool try_infer_global_var_decl_type_from_specifier(SemaContext &ctx, GlobalVarDecl &decl) {
+  if (!decl.type_specifier.has_value()) {
+    return false;
+  }
+
+  auto type_expr =
+      build_type_expression(ctx, decl.ctx.value()->root_scope, decl.type_specifier.value());
+
+  throw_not_implemented();
+}
+
 } // namespace
 
 Declaration &lookup_decl(
@@ -62,15 +76,36 @@ Declaration &lookup_decl(
   throw_not_implemented();
 }
 
-bool is_decl_typechecked(const Declaration &decl) { throw_not_implemented(); }
+bool is_decl_typechecked(const Declaration &decl) {
+  if (decl.is<GlobalVarDecl>()) {
+    return decl.as<GlobalVarDecl>().var.value()->value.has_value();
+  }
 
-bool is_decl_type_inferred(const Declaration &decl) { throw_not_implemented(); }
+  throw_not_implemented();
+}
 
-void assign_unknown_type_to_decl(Declaration &decl) { throw_not_implemented(); }
+bool is_decl_type_inferred(const Declaration &decl) {
+  return decl.type.value()->has_value() && !is_unknown_type(decl.type.value()->value());
+}
 
-void error_if_unknown_type_assigned(Declaration &decl) { throw_not_implemented(); }
+void assign_unknown_type_to_decl(Declaration &decl) { *decl.type.value() = make_unknown_type(); }
+
+void error_if_unknown_type_assigned(Declaration &decl) {
+  if (decl.type.value()->has_value() && is_unknown_type(decl.type.value()->value())) {
+    // TODO: proper error message
+    throw_not_implemented();
+  }
+}
 
 bool try_infer_decl_type_from_specifier(SemaContext &ctx, Declaration &decl) {
+  if (is_decl_type_inferred(decl)) {
+    return true;
+  }
+
+  if (decl.is<GlobalVarDecl>()) {
+    return try_infer_global_var_decl_type_from_specifier(ctx, decl.as<GlobalVarDecl>());
+  }
+
   throw_not_implemented();
 }
 
