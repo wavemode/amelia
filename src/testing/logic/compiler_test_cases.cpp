@@ -9,7 +9,7 @@
 #include "parser/data/parser.hpp"
 #include "parser/data/parser_result.hpp"
 #include "sema/data/sema_context.hpp"
-#include "sema/logic/analyze.hpp"
+#include "sema/logic/main.hpp"
 #include "source/data/source_location_error.hpp"
 #include "testing/data/compiler_test_case.hpp"
 #include "testing/data/compiler_test_case_collection.hpp"
@@ -275,9 +275,17 @@ void run_sema_test_case(AbstractString &output, const CompilerTestCase &test_cas
     prepare_fake_file_loader(file_loader, structured_test_case.directives.data());
     ctx.file_loader = file_loader;
 
-    analyze_module(ctx, ModuleName(main_module_directive(structured_test_case.directives.data())));
-    result.serialize().to_string(output);
+    output.append("Test Case: ");
+    output.append(structured_test_case.name);
+    output.append('\n');
 
+    // TODO: error cases
+    // (lexer and parser test case runners will also have handling logic, using filenames)
+
+    analyze_module(ctx, ModuleName(main_module_directive(structured_test_case.directives.data())));
+
+    result.serialize().to_string(output);
+    output.append('\n');
     output.append('\n');
   }
 }

@@ -1,8 +1,8 @@
 #include "scopes.hpp"
 
 #include "expr/data/expression.hpp"
-#include "infer.hpp"
 #include "sema/data/scope.hpp"
+#include "sema/logic/main.hpp"
 #include "util/data/flex.hpp"
 
 namespace amelia {
@@ -30,7 +30,7 @@ Declaration &lookup_decl(SemaContext &ctx, Scope &scope, const String &name) {
 
   if (found_decl.has_value()) {
     auto &decl = *found_decl.value();
-    infer_type_of_decl(ctx, decl);
+    infer_decl_type(ctx, decl);
     return decl;
   }
 

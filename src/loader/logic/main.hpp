@@ -10,6 +10,8 @@ struct ModuleName;
 struct LoaderSettings;
 struct ModuleFileCache;
 struct IFileLoader;
+struct ModuleAnalysisContext;
+struct SemaContext;
 
 using NodeId = int32_t;
 
@@ -19,5 +21,7 @@ ConstRef<ModuleFileContents> resolve_module(
     const LoaderSettings &settings,
     const ModuleName &module_name
 );
+
+ModuleAnalysisContext &create_module(SemaContext &ctx, const ModuleFileContents &contents);
 
 } // namespace amelia

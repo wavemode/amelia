@@ -1,0 +1,7 @@
+// @path a/b
+
+// @main c
+
+// @module a/b/c.am
+let x : byte = 5
+
