@@ -1,4 +1,4 @@
-#include "variable_kind.hpp"
+#include "decl/data/variable_kind.hpp"
 
 #include "util/data/serialize.hpp"
 

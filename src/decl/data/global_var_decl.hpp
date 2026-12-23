@@ -1,6 +1,6 @@
 #pragma once
 
-#include "sema/data/declaration.hpp"
+#include "declaration.hpp"
 
 namespace amelia {
 

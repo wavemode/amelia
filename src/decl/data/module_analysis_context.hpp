@@ -1,7 +1,7 @@
 #pragma once
 
+#include "decl/data/scope.hpp"
 #include "loader/data/node_ref.hpp"
-#include "scope.hpp"
 #include "util/data/ref.hpp"
 
 namespace amelia {

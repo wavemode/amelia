@@ -3,10 +3,6 @@
 #include "expr/data/identifier_expr.hpp"
 #include "interp/data/value.hpp"
 #include "literal/data/literal_expr.hpp"
-#include "module/data/global_var_item.hpp"
-#include "sema/data/global_var_decl.hpp"
-#include "sema/data/sema_context.hpp"
-#include "sema/logic/scopes.hpp"
 #include "util/data/flex.hpp"
 
 namespace amelia {

@@ -1,8 +1,8 @@
 #pragma once
 
+#include "decl/data/module_analysis_context.hpp"
 #include "loader/data/loader_settings.hpp"
 #include "loader/data/module_file_cache.hpp"
-#include "sema/data/module_analysis_context.hpp"
 #include "sema/data/sema_result.hpp"
 
 namespace amelia {

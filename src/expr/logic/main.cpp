@@ -1,12 +1,12 @@
 #include "main.hpp"
+#include "decl/logic/main.hpp"
 
 #include "builtin/data/builtin_type.hpp"
+#include "decl/data/declaration.hpp"
 #include "expr/data/identifier_expr.hpp"
 #include "literal/logic/build.hpp"
 #include "loader/data/node_ref.hpp"
 #include "parser/data/node_type.hpp"
-#include "sema/data/declaration.hpp"
-#include "sema/logic/scopes.hpp"
 #include "type/data/builtin_type_expr.hpp"
 #include "type/data/type_type.hpp"
 #include "util/data/flex.hpp"
@@ -91,8 +91,8 @@ Flex<Expression> build_builtin_type_expression(SemaContext &ctx, Scope &scope, N
 }
 
 Flex<Expression> build_identifier_expression(SemaContext &ctx, Scope &scope, NodeRef node) {
-  auto name = String(node);
-  auto &decl = lookup_decl(ctx, scope, name);
+  String name(node);
+  auto &decl = lookup_decl(ctx, scope, name, node.id.value());
   auto result = emplace_flex<IdentifierExpr>();
   result->type = decl.type.value()->value().weak();
   result->name = move(name);

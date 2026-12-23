@@ -1,5 +1,7 @@
 #include "main.hpp"
 
+#include "decl/data/global_var_decl.hpp"
+#include "decl/data/module_analysis_context.hpp"
 #include "lexer/data/lexer.hpp"
 #include "loader/data/loader_error.hpp"
 #include "loader/data/loader_settings.hpp"
@@ -10,8 +12,6 @@
 #include "module/data/global_var_item.hpp"
 #include "parser/data/parser.hpp"
 #include "parser/logic/ast.hpp"
-#include "sema/data/global_var_decl.hpp"
-#include "sema/data/module_analysis_context.hpp"
 #include "sema/data/sema_context.hpp"
 #include "source/data/module_name.hpp"
 #include "util/interface/file_loader.hpp"
