@@ -64,8 +64,7 @@ Flex<Expression> build_literal_expr(NodeRef node) {
   case NodeType::BooleanLiteralNode:
     throw_not_implemented();
   default:
-    // should be unreachable
-    throw_runtime_error("build_literal_expr: not implemented");
+    throw_unreachable();
   }
 
   result->node_id = node.id.value();

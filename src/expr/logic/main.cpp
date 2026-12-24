@@ -82,13 +82,15 @@ Flex<Expression> build_builtin_type_expression(SemaContext &ctx, Scope &scope, N
   case BuiltinKind::ConstCtor:
     type = make_constctor_type();
     break;
+  case BuiltinKind::StaticTypeCtor:
+    type = make_statictypector_type();
+    break;
+  default:
+    throw_unreachable();
   }
 
-  auto result_value = emplace_flex<TypeValue>();
-  result_value->type = move(type);
-
   auto result = emplace_flex<BuiltinTypeExpr>();
-  result->type = make_constant_type(make_type_type(), move(result_value));
+  result->type = make_type_type(move(type));
   result->node_id = node.id.value();
   return result;
 }

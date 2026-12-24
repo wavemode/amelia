@@ -68,6 +68,11 @@ Serialize serialize_builtin_kind(BuiltinKind kind) {
   case BuiltinKind::ConstCtor:
     result.append("Const");
     break;
+  case BuiltinKind::StaticTypeCtor:
+    result.append("type");
+    break;
+  case BuiltinKind::DynamicType:
+    throw_unreachable();
   }
   return Serialize::literal(move(result));
 } // namespace amelia

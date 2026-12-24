@@ -30,6 +30,16 @@ namespace internal {
   throw RuntimeError(move(message));
 }
 
+[[noreturn]] void throw_unreachable_impl(const char *file, int line, const char *function) {
+  String message(Text::from(function));
+  message.append(": unreachable (at ");
+  message.append(Text::from(file));
+  message.append(":");
+  TextUtils::to_string(message, line);
+  message.append(")");
+  throw RuntimeError(move(message));
+}
+
 } // namespace internal
 
 uint64_t hash_str_64(const char *str, size_t len) {

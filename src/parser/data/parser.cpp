@@ -1863,7 +1863,7 @@ public:
             start_token.id, m_token_index, AggregateInitNode{left, move(entries)}
         );
       } else {
-        throw_runtime_error("parse_descend_expr_postfix: unknown next token type");
+        throw_unreachable();
       }
       next_token = peek();
     }
@@ -1941,6 +1941,7 @@ public:
     case TokenType::KEYWORD_BITINT:
     case TokenType::KEYWORD_UBITINT:
     case TokenType::KEYWORD_CONST_TYPE:
+    case TokenType::KEYWORD_TYPE:
       return parse_builtin_type();
     case TokenType::KEYWORD_WITH:
       return parse_with_expr();
@@ -2141,7 +2142,7 @@ public:
             start_token.id, m_token_index, ScopeResolutionExprNode{left, parse_identifier()}
         );
       } else {
-        throw_runtime_error("parse_descend_type_expr_postfix: unknown next token type");
+        throw_unreachable();
       }
       next_token = peek();
     }
@@ -2188,6 +2189,7 @@ public:
     case TokenType::KEYWORD_BITINT:
     case TokenType::KEYWORD_UBITINT:
     case TokenType::KEYWORD_CONST_TYPE:
+    case TokenType::KEYWORD_TYPE:
       return parse_builtin_type();
     case TokenType::KEYWORD_TYPEOF:
       return parse_typeof_expr();
@@ -2340,8 +2342,11 @@ public:
     case TokenType::KEYWORD_CONST_TYPE:
       kind = BuiltinKind::ConstCtor;
       break;
+    case TokenType::KEYWORD_TYPE:
+      kind = BuiltinKind::StaticTypeCtor;
+      break;
     default:
-      throw_runtime_error("parse_builtin_type: unknown builtin type");
+      throw_unreachable();
     }
     return m_output.add_node(type_token.id, m_token_index, BuiltinTypeNode{kind});
   }

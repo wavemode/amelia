@@ -64,6 +64,10 @@ bool is_integral_type(const Type &type) {
     return false;
   case BuiltinKind::ConstCtor:
     return false;
+  case BuiltinKind::StaticTypeCtor:
+    return false;
+  case BuiltinKind::DynamicType:
+    return false;
   }
 }
 
@@ -143,7 +147,7 @@ Integer get_min_value_of_integral_type(const Type &type) {
   case BuiltinKind::Char:
     return 0;
   default:
-    throw_runtime_error("unreachable");
+    throw_unreachable();
   }
 }
 
@@ -181,7 +185,7 @@ Integer get_max_value_of_integral_type(const Type &type) {
   case BuiltinKind::Char:
     return 0x10FFFF;
   default:
-    throw_runtime_error("unreachable");
+    throw_unreachable();
   }
 }
 

@@ -9,10 +9,14 @@ namespace amelia {
 
 namespace internal {
 [[noreturn]] void throw_not_implemented_impl(const char *file, int line, const char *function);
+[[noreturn]] void throw_unreachable_impl(const char *file, int line, const char *function);
 }
 
 #define throw_not_implemented()                                                                    \
   amelia::internal::throw_not_implemented_impl(__FILE__, __LINE__, __func__)
+
+#define throw_unreachable()                                                                    \
+  amelia::internal::throw_unreachable_impl(__FILE__, __LINE__, __func__)
 
 template <bool B, typename T = void> struct enable_if {};
 

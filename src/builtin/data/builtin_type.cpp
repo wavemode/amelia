@@ -27,6 +27,8 @@ auto unknown_type = BuiltinType(BuiltinKind::Unknown);
 auto bitintctor_type = BuiltinType(BuiltinKind::BitintCtor);
 auto ubitintctor_type = BuiltinType(BuiltinKind::UBitintCtor);
 auto constctor_type = BuiltinType(BuiltinKind::ConstCtor);
+auto statictypector_type = BuiltinType(BuiltinKind::StaticTypeCtor);
+auto dynamictype_type = BuiltinType(BuiltinKind::DynamicType);
 
 } // namespace
 
@@ -52,6 +54,10 @@ Flex<BuiltinType> make_unknown_type() { return Flex<BuiltinType>::of_global(unkn
 Flex<BuiltinType> make_bitintctor_type() { return Flex<BuiltinType>::of_global(bitintctor_type); }
 Flex<BuiltinType> make_ubitintctor_type() { return Flex<BuiltinType>::of_global(ubitintctor_type); }
 Flex<BuiltinType> make_constctor_type() { return Flex<BuiltinType>::of_global(constctor_type); }
+Flex<BuiltinType> make_statictypector_type() {
+  return Flex<BuiltinType>::of_global(statictypector_type);
+}
+Flex<BuiltinType> make_dynamictype_type() { return Flex<BuiltinType>::of_global(dynamictype_type); }
 
 bool is_byte_type(const Type &type) { return &type == &byte_type; }
 bool is_ubyte_type(const Type &type) { return &type == &ubyte_type; }
@@ -73,5 +79,7 @@ bool is_unknown_type(const Type &type) { return &type == &unknown_type; }
 bool is_bitintctor_type(const Type &type) { return &type == &bitintctor_type; }
 bool is_ubitintctor_type(const Type &type) { return &type == &ubitintctor_type; }
 bool is_constctor_type(const Type &type) { return &type == &constctor_type; }
+bool is_statictypector_type(const Type &type) { return &type == &statictypector_type; }
+bool is_dynamictype_type(const Type &type) { return &type == &dynamictype_type; }
 
 } // namespace amelia

@@ -268,7 +268,7 @@ void populate_global_var_decls(
     break;
   }
   default:
-    throw_runtime_error("populate_global_var_decls: unknown node type");
+    throw_unreachable();
   }
 }
 

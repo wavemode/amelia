@@ -17,6 +17,7 @@ let x_char : char
 let x_str : str
 let x_null : null
 let x_never : never
+let x_type : type
 
 /* EXPECTED_OUTPUT:
 ModuleNode(
@@ -301,6 +302,21 @@ ModuleNode(
             ),
             type_annotation=BuiltinTypeNode(
               kind=never
+            )
+          )
+        )
+      ]
+    ),
+    LetDeclNode(
+      inits=[
+        InitializerNode(
+          pattern=IdentifierPatternNode(
+            identifier=IdentifierNode(
+              raw=false,
+              contents="x_type"
+            ),
+            type_annotation=BuiltinTypeNode(
+              kind=type
             )
           )
         )
