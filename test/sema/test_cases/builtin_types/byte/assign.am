@@ -1,0 +1,31 @@
+// @path a/b
+
+// @main c
+
+// @module a/b/c.am
+let x : byte = $value
+
+// @case positive in range
+value: 127
+
+// @error_case too high
+value: 128
+
+
+// @end
+
+/* EXPECTED_OUTPUT:
+Test Case: positive in range
+SemaResult(
+  [c]=ModuleType(
+    [x]=GlobalVarItem(
+      kind=Let,
+      type=byte,
+      value=127
+    )
+  )
+)
+
+Test Case: too high
+ERROR("Could not coerce expression of type 'Const[128]' to expected type 'byte' (at a/b/c.am:1:16)")
+*/

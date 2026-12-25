@@ -17,6 +17,7 @@
 #include "testing/data/compiler_test_execution_context.hpp"
 #include "testing/data/fake_file_loader.hpp"
 #include "testing/data/structured_compiler_test_case.hpp"
+#include "testing/interface/structured_test_case_runner.hpp"
 #include "testing/interface/test_case_runner.hpp"
 #include "util/data/serialize.hpp"
 #include "util/data/slice_utils.hpp"
@@ -104,6 +105,58 @@ Text main_module_directive(ConstSlice<CompilerTestCaseDirective> directives) {
 
 } // namespace
 
+void execute_structured_test_cases(
+    AbstractString &output, IStructuredTestCaseRunner &runner, const CompilerTestCase &test_case
+) {
+  List<StructuredCompilerTestCase> structured_compiler_test_cases;
+  parse_directives(structured_compiler_test_cases, test_case);
+
+  for (size_t i = 0; i < structured_compiler_test_cases.size(); ++i) {
+    const auto &structured_test_case = structured_compiler_test_cases[i];
+    output.append("Test Case: ");
+    output.append(structured_test_case.name);
+    output.append('\n');
+
+    bool did_error = false;
+    try {
+      runner.run_structured_test_case(output, structured_test_case);
+    } catch (const SourceLocationError &e) {
+      if (structured_compiler_test_cases.size() == 1) {
+        // delegate to higher-level handling
+        throw;
+      }
+
+      did_error = true;
+      if (structured_test_case.should_error) {
+        output.append("ERROR(\"");
+        output.append(Text::from(e.what()));
+        output.append("\")\n");
+      } else {
+        String error_message;
+        error_message.append("Structured test case '");
+        error_message.append(structured_test_case.name);
+        error_message.append("' threw an unexpected exception: ");
+        error_message.append(" (error message: \"");
+        error_message.append(Text::from(e.what()));
+        error_message.append("\")");
+        throw RuntimeError(move(error_message));
+      }
+    }
+
+    if (structured_test_case.should_error && !did_error) {
+      String error_message;
+      error_message.append("Structured test case '");
+      error_message.append(structured_test_case.name);
+      error_message.append("' expected to raise an error but raised none.");
+      throw RuntimeError(move(error_message));
+    }
+
+    if (i < structured_compiler_test_cases.size() - 1) {
+      output.append('\n');
+    }
+  }
+}
+
 void collect_test_cases(
     IFilesystemWalker &filesystem_walker,
     IFileLoader &file_loader,
@@ -158,8 +211,7 @@ bool execute_test_case(
   }
 
   ++outcome.count_executed;
-  // TODO: need more robust logic for deciding that something is supposed to
-  // error
+  // TODO: need more robust logic for deciding that something is supposed to error
   bool should_error = TextUtils::contains(test_case.filename, "error_");
   bool did_error = false;
   String actual_output;
@@ -182,7 +234,7 @@ bool execute_test_case(
     actual_output.append("\")\n");
   }
 
-  if (actual_output.text() != test_case.expected_output) {
+  if (actual_output.text() != test_case.expected_output || (should_error != did_error)) {
     if (context.update_test_cases && (should_error == did_error)) {
       update_file_expected_output(file_writer, test_case.filename, test_case.input, actual_output);
       printer.print("Updated expected output for: ");
@@ -260,34 +312,21 @@ void run_parser_test_case(AbstractString &output, const CompilerTestCase &test_c
   output.append("\n");
 }
 
-void run_sema_test_case(AbstractString &output, const CompilerTestCase &test_case) {
-  List<StructuredCompilerTestCase> structured_compiler_test_cases;
-  parse_directives(structured_compiler_test_cases, test_case);
+void run_sema_test_case(AbstractString &output, const StructuredCompilerTestCase &test_case) {
+  SemaResult result;
+  SemaContext ctx;
+  ctx.result = result;
 
-  for (const auto &structured_test_case : structured_compiler_test_cases) {
-    SemaResult result;
-    SemaContext ctx;
-    ctx.result = result;
+  prepare_loader_search_path(ctx.loader_settings, test_case.directives.data());
 
-    prepare_loader_search_path(ctx.loader_settings, structured_test_case.directives.data());
+  FakeFileLoader file_loader;
+  prepare_fake_file_loader(file_loader, test_case.directives.data());
+  ctx.file_loader = file_loader;
 
-    FakeFileLoader file_loader;
-    prepare_fake_file_loader(file_loader, structured_test_case.directives.data());
-    ctx.file_loader = file_loader;
+  analyze_module(ctx, ModuleName(main_module_directive(test_case.directives.data())));
 
-    output.append("Test Case: ");
-    output.append(structured_test_case.name);
-    output.append('\n');
-
-    // TODO: error cases
-    // (lexer and parser test case runners will also have handling logic, using filenames)
-
-    analyze_module(ctx, ModuleName(main_module_directive(structured_test_case.directives.data())));
-
-    result.serialize().to_string(output);
-    output.append('\n');
-    output.append('\n');
-  }
+  result.serialize().to_string(output);
+  output.append('\n');
 }
 
 } // namespace amelia
