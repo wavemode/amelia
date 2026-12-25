@@ -9,6 +9,8 @@
 #include "util/data/flex.hpp"
 #include "util/data/integer.hpp"
 #include "util/data/option.hpp"
+#include "util/data/text.hpp"
+#include "util/effect/console_printer.hpp"
 
 namespace amelia {
 
@@ -64,9 +66,9 @@ bool is_integral_type(const Type &type) {
     return false;
   case BuiltinKind::ConstCtor:
     return false;
-  case BuiltinKind::StaticTypeCtor:
+  case BuiltinKind::TypeCtor:
     return false;
-  case BuiltinKind::DynamicType:
+  case BuiltinKind::AnyType:
     return false;
   }
 }
@@ -200,25 +202,80 @@ Flex<Expression> make_builtin_coerce_expr(Flex<Expression> expr, Flex<Type> targ
   return result;
 }
 
+Option<BuiltinKind> bitint_repr_kind(const BitintType &type) {
+  if (type.bits <= 8) {
+    if (type.is_signed) {
+      return BuiltinKind::Byte;
+    } else {
+      return BuiltinKind::UByte;
+    }
+  }
+
+  return {};
+}
+
+bool bitint_unifies(const BitintType &from, const Type &to) {
+  if (to.is<BitintType>()) {
+    const auto &to_bitint_type = to.as<BitintType>();
+    return to_bitint_type.bits == from.bits && to_bitint_type.is_signed == from.is_signed;
+  }
+
+  auto repr_kind = bitint_repr_kind(from);
+  return repr_kind.has_value() && repr_kind.value() == to.as<BuiltinType>().kind;
+}
+
+bool builtin_unifies_with_bitint(const BuiltinType &from, const BitintType &to) {
+  auto to_bitint_repr = bitint_repr_kind(to);
+  if (!to_bitint_repr.has_value()) {
+    return false;
+  }
+
+  return from.kind == to_bitint_repr.value();
+}
+
 } // namespace
 
-Option<Flex<Expression>> try_coerce_builtin(Flex<Expression> expr, Flex<Type> target) {
-  if (is_usize_type(expr->type) || is_usize_type(target)) {
+bool unify_builtin_types(const Type &from, const Type &to) {
+  if (from.is<BitintType>()) {
+    return bitint_unifies(from.as<BitintType>(), to);
+  }
+
+  if (to.is<BitintType>()) {
+    return builtin_unifies_with_bitint(from.as<BuiltinType>(), to.as<BitintType>());
+  }
+
+  const auto &from_builtin_type = from.as<BuiltinType>();
+  const auto &to_builtin_type = to.as<BuiltinType>();
+  if (from_builtin_type.kind == BuiltinKind::Char) {
+    return to_builtin_type.kind == BuiltinKind::Char || to_builtin_type.kind == BuiltinKind::UInt;
+  }
+
+  return from_builtin_type.kind == to_builtin_type.kind;
+}
+
+Option<Flex<Expression>> try_coerce_builtin(
+    Flex<Expression> expr, const Type &from, Flex<Type> to
+) {
+  if (is_usize_type(from) || is_usize_type(to)) {
     return {};
   }
 
-  if (is_char_type(target)) {
-    if (get_min_value_of_integral_type(expr->type) >= 0 &&
-        within_guaranteed_valid_char_range(get_max_value_of_integral_type(expr->type))) {
-      return make_builtin_coerce_expr(move(expr), move(target));
+  if (is_char_type(to)) {
+    if (get_min_value_of_integral_type(from) >= 0 &&
+        within_guaranteed_valid_char_range(get_max_value_of_integral_type(from))) {
+      return make_builtin_coerce_expr(move(expr), move(to));
     }
     return {};
   }
 
-  if (is_integral_type(expr->type) && is_integral_type(target)) {
-    if (get_min_value_of_integral_type(expr->type) >= get_min_value_of_integral_type(target) &&
-        get_max_value_of_integral_type(expr->type) <= get_max_value_of_integral_type(target)) {
-      return make_builtin_coerce_expr(move(expr), move(target));
+  if (is_float_type(from) && is_double_type(to)) {
+    return make_builtin_coerce_expr(move(expr), move(to));
+  }
+
+  if (is_integral_type(from) && is_integral_type(to)) {
+    if (get_min_value_of_integral_type(from) >= get_min_value_of_integral_type(to) &&
+        get_max_value_of_integral_type(from) <= get_max_value_of_integral_type(to)) {
+      return make_builtin_coerce_expr(move(expr), move(to));
     }
   }
 

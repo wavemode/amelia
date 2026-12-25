@@ -5,7 +5,7 @@
 namespace amelia {
 
 struct LiteralExpr : Expression {
-  Flex<Value> value = Flex<Value>::invalid();
+  Serialize serialize() const override;
 };
 
 } // namespace amelia

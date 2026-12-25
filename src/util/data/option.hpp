@@ -1,6 +1,6 @@
 #pragma once
 
-#include <type_traits>
+#include <new>
 
 #include "util/data/aligned_storage.hpp"
 #include "util/data/utility.hpp"

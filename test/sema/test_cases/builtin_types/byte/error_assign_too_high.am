@@ -1,0 +1,11 @@
+// @path a/b
+
+// @main c
+
+// @module a/b/c.am
+let x : byte = 128
+
+/* EXPECTED_OUTPUT:
+Test Case: test/sema/test_cases/builtin_types/byte/error_assign_too_high.am
+ERROR("Could not coerce expression of type 'Const[128]' to expected type 'byte' (at a/b/c.am:1:16)")
+*/

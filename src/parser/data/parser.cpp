@@ -2343,7 +2343,7 @@ public:
       kind = BuiltinKind::ConstCtor;
       break;
     case TokenType::KEYWORD_TYPE:
-      kind = BuiltinKind::StaticTypeCtor;
+      kind = BuiltinKind::TypeCtor;
       break;
     default:
       throw_unreachable();

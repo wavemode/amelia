@@ -9,7 +9,10 @@ Serialize ModuleType::serialize() const {
   result.set_object_name("ModuleType");
 
   for (const auto [item_name, item] : items) {
-    result.add_object_field(item_name, item->serialize());
+    String bracketed_name("[");
+    bracketed_name.append(item_name);
+    bracketed_name.append(']');
+    result.add_object_field(move(bracketed_name), item->serialize());
   }
 
   return result;

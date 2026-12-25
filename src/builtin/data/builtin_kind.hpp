@@ -27,8 +27,8 @@ enum class BuiltinKind : uint8_t {
   BitintCtor,
   UBitintCtor,
   ConstCtor,
-  StaticTypeCtor,
-  DynamicType,
+  TypeCtor,
+  AnyType,
 };
 
 Serialize serialize_builtin_kind(BuiltinKind kind);

@@ -68,10 +68,10 @@ Serialize serialize_builtin_kind(BuiltinKind kind) {
   case BuiltinKind::ConstCtor:
     result.append("Const");
     break;
-  case BuiltinKind::StaticTypeCtor:
+  case BuiltinKind::TypeCtor:
     result.append("type");
     break;
-  case BuiltinKind::DynamicType:
+  case BuiltinKind::AnyType:
     throw_unreachable();
   }
   return Serialize::literal(move(result));

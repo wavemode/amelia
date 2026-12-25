@@ -74,10 +74,10 @@ bool is_ubitintctor_type(const Type &type);
 Flex<BuiltinType> make_constctor_type();
 bool is_constctor_type(const Type &type);
 
-Flex<BuiltinType> make_statictypector_type();
-bool is_statictypector_type(const Type &type);
+Flex<BuiltinType> make_typector_type();
+bool is_typector_type(const Type &type);
 
-Flex<BuiltinType> make_dynamictype_type();
-bool is_dynamictype_type(const Type &type);
+Flex<BuiltinType> make_anytype_type();
+bool is_anytype_type(const Type &type);
 
 } // namespace amelia

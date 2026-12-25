@@ -16,7 +16,7 @@ namespace amelia {
 namespace {
 
 Flex<Type> make_bitint_type(const Integer &value) {
-  Integer working_value = value.abs();
+  Integer working_value = value.abs() - (value < 0 ? 1 : 0);
   uint32_t bits_needed = 1;
   while (working_value != 0) {
     working_value >>= 1;
@@ -55,8 +55,7 @@ Flex<Expression> build_literal_expr(NodeRef node) {
     throw_not_implemented();
   case NodeType::NumberLiteralNode: {
     auto value_ptr = emplace_flex<IntegerValue>(Integer(node.as<NumberLiteralNode>().contents));
-    result->type = make_type_for_int_literal(value_ptr->num);
-    result->value = move(value_ptr);
+    result->type = make_constant_type(make_type_for_int_literal(value_ptr->num), move(value_ptr));
     break;
   }
   case NodeType::CharLiteralNode:
@@ -67,7 +66,6 @@ Flex<Expression> build_literal_expr(NodeRef node) {
     throw_unreachable();
   }
 
-  result->node_id = node.id.value();
   return result;
 }
 

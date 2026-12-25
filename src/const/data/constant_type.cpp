@@ -11,7 +11,7 @@ Serialize ConstantType::serialize() const {
   return Serialize::literal(move(repr));
 }
 
-Flex<ConstantType> make_constant_type(Flex<Type> type, Flex<Value> value) {
+Flex<Type> make_constant_type(Flex<Type> type, Flex<Value> value) {
   if (type->is<ConstantType>()) {
     return type.downcast<ConstantType>();
   }

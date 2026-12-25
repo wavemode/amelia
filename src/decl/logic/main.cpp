@@ -11,6 +11,7 @@
 #include "loader/logic/util.hpp"
 #include "module/data/global_var_item.hpp"
 #include "parser/data/node_type_list.hpp"
+#include "type/data/type_type.hpp"
 
 namespace amelia {
 
@@ -55,8 +56,8 @@ bool try_infer_global_var_decl_type_from_specifier(SemaContext &ctx, GlobalVarDe
 
   auto type_expr =
       build_type_expression(ctx, decl.ctx.value()->root_scope, decl.type_specifier.value());
-
-  throw_not_implemented();
+  decl.var.value()->type = type_expr->type->as<TypeType>().type;
+  return true;
 }
 
 } // namespace

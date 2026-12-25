@@ -4,6 +4,8 @@
 
 namespace amelia {
 
-struct BuiltinTypeExpr : Expression {};
+struct BuiltinTypeExpr : Expression {
+  Serialize serialize() const override;
+};
 
 } // namespace amelia

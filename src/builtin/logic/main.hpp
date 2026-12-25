@@ -7,6 +7,8 @@ template <typename T> class Option;
 struct Expression;
 struct Type;
 
-Option<Flex<Expression>> try_coerce_builtin(Flex<Expression> expr, Flex<Type> target);
+bool unify_builtin_types(const Type &from, const Type &to);
+
+Option<Flex<Expression>> try_coerce_builtin(Flex<Expression> expr, const Type &from, Flex<Type> to);
 
 } // namespace amelia

@@ -10,7 +10,8 @@ using NodeId = int32_t;
 
 struct Expression : Dynamic {
   Flex<Type> type = Flex<Type>::invalid();
-  NodeId node_id = -1;
+
+  virtual Serialize serialize() const = 0;
 };
 
 } // namespace amelia
