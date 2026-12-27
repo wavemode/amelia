@@ -1,6 +1,7 @@
 #include "eval.hpp"
 
 #include "builtin/data/builtin_coerce_expr.hpp"
+#include "const/data/const_coerce_expr.hpp"
 #include "const/data/constant_type.hpp"
 #include "decl/data/global_var_decl.hpp"
 #include "decl/data/module_analysis_context.hpp"
@@ -63,6 +64,8 @@ Flex<Value> evaluate_expression(SemaContext &ctx, Scope &scope, const Expression
     return eval_identifier_expression(ctx, scope, expr.as<IdentifierExpr>());
   } else if (expr.is<BuiltinCoerceExpr>()) {
     return evaluate_expression(ctx, scope, expr.as<BuiltinCoerceExpr>().expr);
+  } else if (expr.is<ConstCoerceExpr>()) {
+    return expr.as<ConstCoerceExpr>().expr->type->as<ConstantType>().value;
   }
 
   throw_not_implemented();

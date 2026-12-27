@@ -1,23 +1,21 @@
 #include "bitint/data/bitint_type.hpp"
-#include "testing/data/compiler_test_case.hpp"
 #include "testing/data/structured_compiler_test_case.hpp"
-#include "testing/logic/directives.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/integer.hpp"
-#include "util/data/serialize.hpp"
 #include "util/data/string.hpp"
 #include "util/effect/console_printer.hpp"
 
 using namespace amelia;
 
 namespace {
-Integer get_max_value_of_bitint_type(uint32_t bits) {
+
+Integer get_min_value_of_bitint_type(uint32_t bits) {
   Integer result = 1;
   while (bits > 1) {
     result *= 2;
     --bits;
   }
-  --result;
+  result.negate();
   return result;
 }
 
@@ -44,17 +42,12 @@ Flex<Type> make_bitint_type(const Integer &value) {
 
 int main() {
   ConsolePrinter console_printer;
-  console_printer.println(String(make_bitint_type(0)->serialize()));
-  console_printer.println(String(make_bitint_type(1)->serialize()));
-  console_printer.println(String(make_bitint_type(2)->serialize()));
-  console_printer.println(String(make_bitint_type(3)->serialize()));
-  console_printer.println(String(make_bitint_type(INT8_MAX)->serialize()));
-  console_printer.println(String(make_bitint_type(INT8_MIN)->serialize()));
-  console_printer.println(String(make_bitint_type(INT16_MAX)->serialize()));
-  console_printer.println(String(make_bitint_type(INT16_MIN)->serialize()));
-  console_printer.println(String(make_bitint_type(INT32_MAX)->serialize()));
-  console_printer.println(String(make_bitint_type(INT32_MIN)->serialize()));
-  console_printer.println(String(make_bitint_type(INT64_MAX)->serialize()));
-  console_printer.println(String(make_bitint_type(INT64_MIN)->serialize()));
-  console_printer.println(String(make_bitint_type(UINT64_MAX)->serialize()));
+  console_printer.println(String(get_min_value_of_bitint_type(1)));
+  console_printer.println(String(get_min_value_of_bitint_type(2)));
+  console_printer.println(String(get_min_value_of_bitint_type(3)));
+  console_printer.println(String(get_min_value_of_bitint_type(4)));
+  console_printer.println(String(get_min_value_of_bitint_type(5)));
+  console_printer.println(String(get_min_value_of_bitint_type(6)));
+  console_printer.println(String(get_min_value_of_bitint_type(7)));
+  console_printer.println(String(get_min_value_of_bitint_type(8)));
 }

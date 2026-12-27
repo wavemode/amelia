@@ -1,16 +1,15 @@
 #include "main.hpp"
-#include "builtin/logic/main.hpp"
-#include "decl/logic/main.hpp"
-#include "type/logic/main.hpp"
 
 #include "bitint/data/bitint_type.hpp"
 #include "builtin/data/builtin_type.hpp"
+#include "builtin/logic/main.hpp"
 #include "const/data/constant_type.hpp"
+#include "const/logic/main.hpp"
 #include "decl/data/declaration.hpp"
 #include "decl/data/global_var_decl.hpp"
 #include "decl/data/module_analysis_context.hpp"
+#include "decl/logic/main.hpp"
 #include "expr/data/identifier_expr.hpp"
-#include "interp/data/type_value.hpp"
 #include "literal/logic/build.hpp"
 #include "loader/data/node_ref.hpp"
 #include "module/data/global_var_item.hpp"
@@ -18,6 +17,7 @@
 #include "sema/data/type_error.hpp"
 #include "type/data/builtin_type_expr.hpp"
 #include "type/data/type_type.hpp"
+#include "type/logic/main.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/serialize.hpp"
 #include "util/data/utility.hpp"
@@ -110,19 +110,23 @@ Flex<Expression> build_identifier_expression(SemaContext &ctx, Scope &scope, Nod
   return result;
 }
 
+} // namespace
+
 Option<Flex<Expression>> try_coerce(Flex<Expression> expr, Type &from, Flex<Type> to) {
   if (unify_types(from, to)) {
     return expr;
   }
 
-  if (to->is<BuiltinType>() || to->is<BitintType>()) {
+  if (from.is<ConstantType>()) {
+    return try_coerce_const_type(move(expr), from.as<ConstantType>(), move(to));
+  }
+
+  if (from.is<BuiltinType>() || from.is<BitintType>()) {
     return try_coerce_builtin(move(expr), from, move(to));
   }
 
   throw_not_implemented();
 }
-
-} // namespace
 
 Option<Flex<Expression>> try_coerce(Flex<Expression> expr, Flex<Type> to) {
   auto &expr_type = expr->type;
@@ -165,7 +169,7 @@ Flex<Expression> build_type_expression(SemaContext &ctx, Scope &scope, NodeRef n
   auto result = build_expression(ctx, scope, node);
   if (!result->type->is<TypeType>()) {
     // TODO: error message
-    throw_not_implemented();
+    throw_unreachable();
   }
   return result;
 }
