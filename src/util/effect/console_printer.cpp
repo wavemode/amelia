@@ -18,6 +18,7 @@ ConsolePrinter::ConsolePrinter() {
 
 void ConsolePrinter::print(Text str) {
   std::fwrite(str.data().ptr(), 1, str.data().size(), stdout);
+  std::fflush(stdout);
 }
 
 void ConsolePrinter::println(Text str) {
@@ -27,6 +28,7 @@ void ConsolePrinter::println(Text str) {
 
 void ConsolePrinter::err_print(Text str) {
   std::fwrite(str.data().ptr(), 1, str.data().size(), stderr);
+  std::fflush(stdout);
 }
 
 void ConsolePrinter::err_println(Text str) {
