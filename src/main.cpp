@@ -1,9 +1,17 @@
 #include "bitint/data/bitint_type.hpp"
 #include "testing/data/compiler_test_case.hpp"
+#include "testing/data/compiler_test_case_file.hpp"
+#include "testing/data/compiler_test_execution_context.hpp"
+#include "testing/logic/compiler_test_cases.hpp"
+#include "util/data/box.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/integer.hpp"
+#include "util/data/serialize.hpp"
 #include "util/data/string.hpp"
 #include "util/effect/console_printer.hpp"
+#include "util/effect/environment_reader.hpp"
+#include "util/effect/file_loader.hpp"
+#include "util/effect/filesystem_walker.hpp"
 
 using namespace amelia;
 
@@ -41,13 +49,29 @@ Flex<Type> make_bitint_type(const Integer &value) {
 } // namespace
 
 int main() {
+  CompilerTestExecutionSettings settings;
+  EnvironmentReader environment_reader;
+  get_test_execution_settings(settings, environment_reader);
+
   ConsolePrinter console_printer;
-  console_printer.println(String(get_min_value_of_bitint_type(1)));
-  console_printer.println(String(get_min_value_of_bitint_type(2)));
-  console_printer.println(String(get_min_value_of_bitint_type(3)));
-  console_printer.println(String(get_min_value_of_bitint_type(4)));
-  console_printer.println(String(get_min_value_of_bitint_type(5)));
-  console_printer.println(String(get_min_value_of_bitint_type(6)));
-  console_printer.println(String(get_min_value_of_bitint_type(7)));
-  console_printer.println(String(get_min_value_of_bitint_type(8)));
+  FilesystemWalker filesystem_walker;
+  FileLoader file_loader;
+  List<Box<CompilerTestCaseFile>> test_case_files;
+  collect_test_cases(
+      test_case_files,
+      filesystem_walker,
+      file_loader,
+      console_printer,
+      settings,
+      "test/sema/test_cases"
+  );
+
+  Serialize ser;
+  for (const auto &file : test_case_files) {
+    ser.add_list_item(file->serialize());
+  }
+
+  console_printer.println(String(ser));
+
+  return 0;
 }

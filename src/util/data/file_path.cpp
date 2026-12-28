@@ -15,7 +15,7 @@ void extract_extension(String &ext, Slice<String> parts) {
   List<Text> split;
   TextUtils::split(split, parts[parts.size() - 1], ".", 1);
   ext.append('.');
-  ext.assign(split[1]);
+  ext.append(split[1]);
   parts[parts.size() - 1].assign(split[0]);
 }
 

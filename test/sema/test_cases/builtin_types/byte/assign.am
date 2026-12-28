@@ -2,7 +2,7 @@
 
 // @main c
 
-// @module a/b/c.am
+// @file a/b/c.am
 let x : byte = $value
 
 // @case positive in range
@@ -11,10 +11,7 @@ value: 127
 // @error_case too high
 value: 128
 
-
-// @end
-
-/* EXPECTED_OUTPUT:
+// @expected_output
 Test Case: positive in range
 SemaResult(
   [c]=ModuleType(
@@ -28,4 +25,3 @@ SemaResult(
 
 Test Case: too high
 ERROR("Could not coerce expression of type 'Const[128]' to expected type 'byte' (at a/b/c.am:1:16)")
-*/

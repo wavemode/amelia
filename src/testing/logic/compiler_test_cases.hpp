@@ -3,6 +3,7 @@
 namespace amelia {
 
 template <typename T> class List;
+template <typename T> class Box;
 struct CompilerTestCaseFile;
 struct ITestCaseRunner;
 struct IFilesystemWalker;
@@ -10,7 +11,6 @@ struct IFileLoader;
 struct IFileWriter;
 struct IPrinter;
 struct IEnvironmentReader;
-struct ITestCaseRunner;
 struct CompilerTestCase;
 struct CompilerTestExecutionOutcome;
 struct CompilerTestExecutionSettings;
@@ -19,7 +19,7 @@ class Text;
 void get_test_execution_settings(CompilerTestExecutionSettings &output, IEnvironmentReader &);
 
 void collect_test_cases(
-    List<CompilerTestCaseFile> &output,
+    List<Box<CompilerTestCaseFile>> &output,
     IFilesystemWalker &,
     IFileLoader &,
     IPrinter &,
