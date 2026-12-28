@@ -401,6 +401,7 @@ CompilerTestExecutionOutcome execute_test_case(
 
   String test_output;
   bool did_error = false;
+  size_t i = 0;
   for (const auto &test_case : file.test_cases) {
     if (settings.verbose) {
       printer.print("Executing test case ");
@@ -428,7 +429,7 @@ CompilerTestExecutionOutcome execute_test_case(
 
       test_output.append("ERROR(");
       test_output.append(Text::from(err.what()));
-      test_output.append(')');
+      test_output.append(")\n");
     }
 
     if (!did_error && test_case.should_error) {
@@ -438,6 +439,10 @@ CompilerTestExecutionOutcome execute_test_case(
       file.path.to_string(error_message);
       error_message.append("' was expected to raise an error but raised none");
       throw RuntimeError(move(error_message));
+    }
+
+    if (i++ < file.test_cases.size() - 1) {
+      test_output.append('\n');
     }
 
     if (settings.verbose) {
