@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/for_in/pattern.am
 let z = {
   for ((x, y) in z) w();
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/for_in/pattern.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -54,4 +58,3 @@ ModuleNode(
     )
   ]
 )
-*/

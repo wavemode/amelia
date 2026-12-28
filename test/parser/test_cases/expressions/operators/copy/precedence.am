@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/copy/precedence.am
 let x = copy y * z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/copy/precedence.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -29,4 +33,3 @@ ModuleNode(
     )
   ]
 )
-*/

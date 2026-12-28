@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/quoted_unicode_x.am
 `\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/quoted_unicode_x.am
 QUOTED_IDENTIFIER(`\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e`)
 END_OF_FILE()
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/funcall/left_assoc.am
 let w = x(y=5)(z)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/funcall/left_assoc.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -44,4 +48,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/fields_semicolon.am
 class A {  a: int; b: String }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/fields_semicolon.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,8 +1,11 @@
+// @file test/lexer/test_cases/identifier/quoted.am
 ` a `.`b\`c`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/quoted.am
 QUOTED_IDENTIFIER(` a `)
 DOT(.)
 QUOTED_IDENTIFIER_NO_W(`b\`c`)
 END_OF_FILE()
-*/

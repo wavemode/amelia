@@ -1,7 +1,11 @@
+// @file test/parser/test_cases/module/multiple_statements.am
 let x = y
 const a = b
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/module/multiple_statements.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -38,4 +42,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/multiple_base_classes.am
 class A : B, C[D] {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/multiple_base_classes.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -34,4 +38,3 @@ ModuleNode(
     )
   ]
 )
-*/

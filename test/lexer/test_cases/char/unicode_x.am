@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/char/unicode_x.am
 '\xe6\x97\xa5'
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/char/unicode_x.am
 CHAR_LITERAL('\xe6\x97\xa5')
 END_OF_FILE()
-*/

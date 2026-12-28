@@ -1,7 +1,8 @@
+// @file test/parser/test_cases/statements/while/error_missing_condition.am
 let example = {
   while () z
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token RIGHT_PAREN (at test/parser/test_cases/statements/while/error_missing_condition.am:2:10)")
-*/
+// @expected_output 
+Test Case: test/parser/test_cases/statements/while/error_missing_condition.am
+ERROR(Expected expression, got token RIGHT_PAREN (at test/parser/test_cases/statements/while/error_missing_condition.am:2:10))

@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/expressions/atoms/operator_identifier/all.am
 // OperatorIdentAddNode
 let y = {
   x.operator +
@@ -78,7 +79,10 @@ let y = {
   x.operator[]=
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/operator_identifier/all.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -543,4 +547,3 @@ ModuleNode(
     )
   ]
 )
-*/

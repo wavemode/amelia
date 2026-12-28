@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/unquoted_cpp_ident.am
 template
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/unquoted_cpp_ident.am
 IDENTIFIER(template)
 END_OF_FILE()
-*/

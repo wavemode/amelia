@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/try/try_catch_no_identifier.am
 let w = try x catch (z) t
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/try/try_catch_no_identifier.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

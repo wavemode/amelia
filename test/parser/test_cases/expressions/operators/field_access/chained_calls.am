@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/expressions/operators/field_access/chained_calls.am
 let x = a
   .b()
   .c()
   .d()
 
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/field_access/chained_calls.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -49,4 +53,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/expressions/atoms/when/multiple_clauses.am
 let x = when (y) {
     5 => 10
     10 => 20
     else => 30
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/when/multiple_clauses.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -58,4 +62,3 @@ ModuleNode(
     )
   ]
 )
-*/

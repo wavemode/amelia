@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/class/constructor_defaulted.am
 class A {
   A() = default
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/constructor_defaulted.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -28,4 +32,3 @@ ModuleNode(
     )
   ]
 )
-*/

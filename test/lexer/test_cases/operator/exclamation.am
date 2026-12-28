@@ -1,10 +1,14 @@
+// @file test/lexer/test_cases/operator/exclamation.am
 x()!
 
 x!()
 
 x !
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/exclamation.am
 IDENTIFIER(x)
 LEFT_PAREN_NO_W(()
 RIGHT_PAREN())
@@ -16,4 +20,3 @@ RIGHT_PAREN())
 IDENTIFIER(x)
 EXCLAM(!)
 END_OF_FILE()
-*/

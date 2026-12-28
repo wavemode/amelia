@@ -1,8 +1,11 @@
+// @file test/lexer/test_cases/string/multiline_string_escape_sequences.am
 """\a\b\f\n\r\t\v\\\'\"\
 """
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/string/multiline_string_escape_sequences.am
 MULTILINE_STRING_LITERAL("""\a\b\f\n\r\t\v\\\'\"\
 """)
 END_OF_FILE()
-*/

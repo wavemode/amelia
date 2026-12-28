@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/import/wildcard_with_hiding.am
 import a::b (...) hiding (c, d)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/import/wildcard_with_hiding.am
 ModuleNode(
   decls=[
     ImportDeclNode(
@@ -32,4 +36,3 @@ ModuleNode(
     )
   ]
 )
-*/

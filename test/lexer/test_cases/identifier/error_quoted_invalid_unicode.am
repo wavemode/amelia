@@ -1,5 +1,8 @@
+// @file test/lexer/test_cases/identifier/error_quoted_invalid_unicode.am
 `\uD800`
 
-/* EXPECTED_OUTPUT:
-ERROR("Content error: Invalid UTF-16 data (at test/lexer/test_cases/identifier/error_quoted_invalid_unicode.am:1:2)")
-*/
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/error_quoted_invalid_unicode.am
+ERROR(Content error: Invalid UTF-16 data (at test/lexer/test_cases/identifier/error_quoted_invalid_unicode.am:1:2))

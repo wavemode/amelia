@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/expressions/atoms/fun/captures.am
 let f = fun(
   x : int,
   y : float,
@@ -8,7 +9,10 @@ let f = fun(
 
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/fun/captures.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -95,4 +99,3 @@ ModuleNode(
     )
   ]
 )
-*/

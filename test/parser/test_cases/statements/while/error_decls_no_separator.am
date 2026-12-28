@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/while/error_decls_no_separator.am
 let example = {
   while (
     let w = 10
@@ -5,6 +6,8 @@ let example = {
   ) z
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Multiple statements on the same line must be separated by a semicolon (at test/parser/test_cases/statements/while/error_decls_no_separator.am:4:22)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/while/error_decls_no_separator.am
+ERROR(Multiple statements on the same line must be separated by a semicolon (at test/parser/test_cases/statements/while/error_decls_no_separator.am:4:22))

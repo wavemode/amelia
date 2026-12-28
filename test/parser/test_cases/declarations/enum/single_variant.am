@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/enum/single_variant.am
 enum A {
   FirstOption,
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/enum/single_variant.am
 ModuleNode(
   decls=[
     EnumDeclNode(
@@ -21,4 +25,3 @@ ModuleNode(
     )
   ]
 )
-*/

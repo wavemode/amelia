@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/fun/multiple_parameters_typed_defaults.am
 let f = fun (x : int = 4, y : float = 10.0) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/fun/multiple_parameters_typed_defaults.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -53,4 +57,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/impl/with_index_scope.am
 let x : impl T::U[V]
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/impl/with_index_scope.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -39,4 +43,3 @@ ModuleNode(
     )
   ]
 )
-*/

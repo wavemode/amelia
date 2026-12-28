@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/if/decls.am
 let a = {
   if (
     type T = int
@@ -11,7 +12,10 @@ let a = {
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/decls.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -118,4 +122,3 @@ ModuleNode(
     )
   ]
 )
-*/

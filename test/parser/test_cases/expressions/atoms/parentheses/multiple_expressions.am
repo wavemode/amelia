@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/expressions/atoms/parentheses/multiple_expressions.am
 let x = (
   5,
   "hello",
   6.7,
 )
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/parentheses/multiple_expressions.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

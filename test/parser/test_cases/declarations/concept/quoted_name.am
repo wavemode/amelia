@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/concept/quoted_name.am
 concept `A` {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/quoted_name.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -12,4 +16,3 @@ ModuleNode(
     )
   ]
 )
-*/

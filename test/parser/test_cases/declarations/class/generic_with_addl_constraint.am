@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/generic_with_addl_constraint.am
 class A[T] when [Move[T], A : T] {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/generic_with_addl_constraint.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -51,4 +55,3 @@ ModuleNode(
     )
   ]
 )
-*/

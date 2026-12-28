@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/field_access/super.am
 let x = y.super
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/field_access/super.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -24,4 +28,3 @@ ModuleNode(
     )
   ]
 )
-*/

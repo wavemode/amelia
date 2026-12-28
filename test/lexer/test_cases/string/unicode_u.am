@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/string/unicode_u.am
 "\ud83d\udd2e"
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/string/unicode_u.am
 STRING_LITERAL("\ud83d\udd2e")
 END_OF_FILE()
-*/

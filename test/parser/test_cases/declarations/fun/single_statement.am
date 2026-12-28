@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/fun/single_statement.am
 fun f(x : int, y : float) -> double {
   print("hello, world!")
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/single_statement.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -62,4 +66,3 @@ ModuleNode(
     )
   ]
 )
-*/

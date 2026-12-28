@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/statements/if/if_then.am
 let example = {
   if (x) {
     y
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/if_then.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -43,4 +47,3 @@ ModuleNode(
     )
   ]
 )
-*/

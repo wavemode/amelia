@@ -1,6 +1,9 @@
-/* EXPECTED_OUTPUT:
-CHAR_LITERAL('4')
-END_OF_FILE()
-*/
+// @file test/lexer/test_cases/char/simple.am
+
 
 '4'
+
+// @expected_output 
+Test Case: test/lexer/test_cases/char/simple.am
+CHAR_LITERAL('4')
+END_OF_FILE()

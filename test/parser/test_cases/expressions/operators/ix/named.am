@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/ix/named.am
 let x : T[U=V]
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/ix/named.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/declarations/let/error_standalone_underscore.am
 let _
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected assignment after pattern (at test/parser/test_cases/declarations/let/error_standalone_underscore.am:6:1)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/let/error_standalone_underscore.am
+ERROR(Expected assignment after pattern (at test/parser/test_cases/declarations/let/error_standalone_underscore.am:5:1))

@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/if/if_then_else_empty.am
 let a = {
   if (x); else;
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/if_then_else_empty.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -31,4 +35,3 @@ ModuleNode(
     )
   ]
 )
-*/

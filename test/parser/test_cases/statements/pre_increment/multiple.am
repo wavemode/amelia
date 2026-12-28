@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/pre_increment/multiple.am
 let example = {
   ++x
   ++y
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/pre_increment/multiple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -36,4 +40,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/scope_resolution/with_ix.am
 let x = T[U]::V
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/scope_resolution/with_ix.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -37,4 +41,3 @@ ModuleNode(
     )
   ]
 )
-*/

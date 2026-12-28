@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/concept/generic_with_addl_constraint.am
 concept A[T] when [T : Movable] {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/generic_with_addl_constraint.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/if/if_then_else_no_brace.am
 let w = if(x)y else z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/if/if_then_else_no_brace.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -31,4 +35,3 @@ ModuleNode(
     )
   ]
 )
-*/

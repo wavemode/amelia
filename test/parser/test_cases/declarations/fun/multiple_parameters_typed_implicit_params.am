@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/multiple_parameters_typed_implicit_params.am
 fun f(x : int, y : float) with (a, b) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/multiple_parameters_typed_implicit_params.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -51,4 +55,3 @@ ModuleNode(
     )
   ]
 )
-*/

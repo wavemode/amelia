@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/quoted_unicode_U.am
 `\U000065e5\U0000672c\U00008a9e`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/quoted_unicode_U.am
 QUOTED_IDENTIFIER(`\U000065e5\U0000672c\U00008a9e`)
 END_OF_FILE()
-*/

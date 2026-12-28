@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/declarations/class/operator_as_generic_type.am
 class A {
   operator as List[int]() = list(this.a)
 
   a: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/operator_as_generic_type.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -69,4 +73,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/if/if_then_no_brace.am
 let example = {
   if (x) y
 }
 
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/if_then_no_brace.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -36,4 +40,3 @@ ModuleNode(
     )
   ]
 )
-*/

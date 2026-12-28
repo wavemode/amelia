@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/expressions/atoms/when/multiple_items.am
 let x = when (y) {
     1, 2, 3 => 10
     is int, is float => "huh?"
     else => 30
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/when/multiple_items.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -77,4 +81,3 @@ ModuleNode(
     )
   ]
 )
-*/

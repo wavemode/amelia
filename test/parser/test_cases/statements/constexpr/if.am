@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/constexpr/if.am
 fun f() {
   constexpr if (x == 10) y = 5
 }
 
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/constexpr/if.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -43,4 +47,3 @@ ModuleNode(
     )
   ]
 )
-*/

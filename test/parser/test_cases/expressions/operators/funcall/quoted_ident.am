@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/funcall/quoted_ident.am
 let x = `y`(z)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/funcall/quoted_ident.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -31,4 +35,3 @@ ModuleNode(
     )
   ]
 )
-*/

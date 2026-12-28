@@ -217,7 +217,7 @@ void apply_case_directive(
 
 bool should_error_based_on_filename(const FilePath &path) {
   return path.num_parts() > 0 &&
-         TextUtils::starts_with("error_", path.parts()[path.num_parts() - 1]);
+         TextUtils::starts_with(path.parts()[path.num_parts() - 1], "error_");
 }
 
 void generate_test_cases(
@@ -250,6 +250,7 @@ void generate_test_cases(
     auto &new_case = output.emplace_back();
     new_case.directives.append(directives);
     new_case.should_error = should_error_based_on_filename(path);
+    new_case.name = String(path);
   }
 }
 
@@ -269,7 +270,7 @@ void get_update_test_cases_setting(
 ) {
   String result;
   env_reader.get_env(result, String::from("AMELIA_UPDATE_TEST_CASES"));
-  output.verbose = result.text() == "1" || result.text() == "true";
+  output.update_test_cases = result.text() == "1" || result.text() == "true";
 }
 
 void get_test_case_filter_setting(
@@ -311,6 +312,7 @@ void updated_expected_output(
     IFileWriter &file_writer, const CompilerTestCaseFile &file, const String &expected_output
 ) {
   String output;
+  bool saw_expected_output =false;
   for (const auto &directive : file.directives) {
     output.append("// @");
     serialize_compiler_test_case_directive_kind(directive.kind).to_string(output);
@@ -318,18 +320,23 @@ void updated_expected_output(
     output.append(directive.header);
     output.append('\n');
     if (directive.kind == CompilerTestCaseDirectiveKind::EXPECTED_OUTPUT) {
+      saw_expected_output = true;
       output.append(expected_output);
     } else {
       output.append(directive.body);
     }
   }
-  file_writer.write_file(file.path, expected_output);
+  if (!saw_expected_output) {
+    output.append("\n// @expected_output \n");
+    output.append(expected_output);
+  }
+  file_writer.write_file(file.path, output);
 }
 
 bool test_case_file_should_execute(
     const FilePath &path, const CompilerTestExecutionSettings &settings
 ) {
-  return settings.test_case_filter.has_value() &&
+  return !settings.test_case_filter.has_value() ||
          TextUtils::contains(String(path), settings.test_case_filter.value());
 }
 
@@ -392,6 +399,14 @@ CompilerTestExecutionOutcome execute_test_case(
     const CompilerTestExecutionSettings &settings,
     const CompilerTestCaseFile &file
 ) {
+  if (!test_case_file_should_execute(file.path, settings)) {
+    if (settings.verbose) {
+      printer.print("Skipped test case file ");
+      printer.println(String(file.path));
+    }
+    return {.skipped = true};
+  }
+
   if (settings.verbose) {
     printer.print("Executing test case file ");
     printer.println(String(file.path));
@@ -438,7 +453,9 @@ CompilerTestExecutionOutcome execute_test_case(
       throw RuntimeError(move(error_message));
     }
 
-    printer.println("done");
+    if (settings.verbose) {
+      printer.println("done");
+    }
   }
 
   const auto expected_output = find_expected_output_directive(file);
@@ -456,7 +473,7 @@ CompilerTestExecutionOutcome execute_test_case(
     if (settings.verbose) {
       printer.println(": UPDATE");
     }
-    updated_expected_output(file_writer, file, expected_output.value()->body);
+    updated_expected_output(file_writer, file, test_output);
     return {.updated = true};
   } else {
     if (settings.verbose) {

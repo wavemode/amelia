@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/single_parameter.am
 fun f(x) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/single_parameter.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

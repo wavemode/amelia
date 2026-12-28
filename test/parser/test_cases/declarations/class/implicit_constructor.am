@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/implicit_constructor.am
 class A {
   implicit A(a: int) {
     this.a = a
@@ -5,7 +6,10 @@ class A {
   a: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/implicit_constructor.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -70,4 +74,3 @@ ModuleNode(
     )
   ]
 )
-*/

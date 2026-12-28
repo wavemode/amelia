@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/ctor_super.am
 class A : B {
   A() {
     super()
@@ -8,7 +9,10 @@ class A : B {
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/ctor_super.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -98,4 +102,3 @@ ModuleNode(
     )
   ]
 )
-*/

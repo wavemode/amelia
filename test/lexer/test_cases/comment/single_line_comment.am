@@ -1,5 +1,8 @@
+// @file test/lexer/test_cases/comment/single_line_comment.am
 // hello world
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/comment/single_line_comment.am
 END_OF_FILE()
-*/

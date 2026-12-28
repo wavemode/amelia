@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/module/decls_in_body.am
 module a {
   fun f() = 10
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/module/decls_in_body.am
 ModuleNode(
   decls=[
     ModuleNode(
@@ -29,4 +33,3 @@ ModuleNode(
     )
   ]
 )
-*/

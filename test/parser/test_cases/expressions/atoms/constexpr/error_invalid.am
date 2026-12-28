@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/atoms/constexpr/error_invalid.am
 let x = constexpr f()
 
-/* EXPECTED_OUTPUT:
-ERROR("Unexpected token after 'constexpr' (at test/parser/test_cases/expressions/atoms/constexpr/error_invalid.am:1:19)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/constexpr/error_invalid.am
+ERROR(Unexpected token after 'constexpr' (at test/parser/test_cases/expressions/atoms/constexpr/error_invalid.am:1:19))

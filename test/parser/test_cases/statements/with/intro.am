@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/with/intro.am
 let x = {
   with(
     let x = 5
@@ -5,7 +6,8 @@ let x = {
   ) ++d
 }
 
-/* EXPECTED_OUTPUT:
+// @expected_output 
+Test Case: test/parser/test_cases/statements/with/intro.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -63,4 +65,3 @@ ModuleNode(
     )
   ]
 )
-*/

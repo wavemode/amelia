@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/import/single_item.am
 import a::b (c)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/import/single_item.am
 ModuleNode(
   decls=[
     ImportDeclNode(
@@ -25,4 +29,3 @@ ModuleNode(
     )
   ]
 )
-*/

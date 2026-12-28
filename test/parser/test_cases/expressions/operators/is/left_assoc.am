@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/is/left_assoc.am
 let w = x is y is z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/is/left_assoc.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -33,4 +37,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/when/empty.am
 fun f() {
     when (y) {}
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/when/empty.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,8 @@
-/* EXPECTED_OUTPUT:
-STRING_LITERAL("hello, world!")
-END_OF_FILE()
-*/
+// @file test/lexer/test_cases/string/simple_string.am
+
 
 "hello, world!"
+// @expected_output 
+Test Case: test/lexer/test_cases/string/simple_string.am
+STRING_LITERAL("hello, world!")
+END_OF_FILE()

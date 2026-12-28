@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/expressions/atoms/block/multiple_statements.am
 let x = {
   let y = 1
   let a = 2
   a
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/block/multiple_statements.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -61,4 +65,3 @@ ModuleNode(
     )
   ]
 )
-*/

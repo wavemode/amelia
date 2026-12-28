@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/error_quoted_unescaped_newline.am
 `
 `
 
-/* EXPECTED_OUTPUT:
-ERROR("Unterminated quoted identifier (at test/lexer/test_cases/identifier/error_quoted_unescaped_newline.am:1:1)")
-*/
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/error_quoted_unescaped_newline.am
+ERROR(Unterminated quoted identifier (at test/lexer/test_cases/identifier/error_quoted_unescaped_newline.am:1:1))

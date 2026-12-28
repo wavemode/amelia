@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/atoms/try/error_statement_catch.am
 let w = try x catch (y : z) ++t
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token DOUBLE_PLUS (at test/parser/test_cases/expressions/atoms/try/error_statement_catch.am:1:29)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/try/error_statement_catch.am
+ERROR(Expected expression, got token DOUBLE_PLUS (at test/parser/test_cases/expressions/atoms/try/error_statement_catch.am:1:29))

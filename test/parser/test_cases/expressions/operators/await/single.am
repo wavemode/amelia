@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/await/single.am
 let x = await y
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/await/single.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -23,4 +27,3 @@ ModuleNode(
     )
   ]
 )
-*/

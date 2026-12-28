@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/try/try_catch.am
 let example = {
   try ++x catch (y : z) ++t
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/try/try_catch.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -49,4 +53,3 @@ ModuleNode(
     )
   ]
 )
-*/

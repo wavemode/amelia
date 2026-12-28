@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/unnecessary_quote.am
 `x`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/unnecessary_quote.am
 QUOTED_IDENTIFIER(`x`)
 END_OF_FILE()
-*/

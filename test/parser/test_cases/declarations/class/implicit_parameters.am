@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/implicit_parameters.am
 class A with (x) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/implicit_parameters.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -20,4 +24,3 @@ ModuleNode(
     )
   ]
 )
-*/

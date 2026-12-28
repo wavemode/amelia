@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/any/any_ref.am
 fun f(x: &any X) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/any/any_ref.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -36,4 +40,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,3 +1,6 @@
-/* EXPECTED_OUTPUT:
+// @file test/lexer/test_cases/empty.am
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/empty.am
 END_OF_FILE()
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/async/async_fun_expr.am
 let x = async fun() {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/async/async_fun_expr.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

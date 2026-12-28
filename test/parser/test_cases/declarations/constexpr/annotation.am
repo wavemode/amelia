@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/constexpr/annotation.am
 constexpr x : int
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/constexpr/annotation.am
 ModuleNode(
   decls=[
     ConstexprDeclNode(
@@ -20,4 +24,3 @@ ModuleNode(
     )
   ]
 )
-*/

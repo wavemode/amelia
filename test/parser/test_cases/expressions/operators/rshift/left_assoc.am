@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/rshift/left_assoc.am
 let w = x >> y >> z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/rshift/left_assoc.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -33,4 +37,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/concept/implicit_parameters.am
 concept A with (x) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/implicit_parameters.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -20,4 +24,3 @@ ModuleNode(
     )
   ]
 )
-*/

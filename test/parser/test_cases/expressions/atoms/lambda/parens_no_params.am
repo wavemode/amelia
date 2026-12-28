@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/lambda/parens_no_params.am
 let x = () -> 10
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/lambda/parens_no_params.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -22,4 +26,3 @@ ModuleNode(
     )
   ]
 )
-*/

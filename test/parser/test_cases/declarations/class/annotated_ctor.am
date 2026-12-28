@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/declarations/class/annotated_ctor.am
 class A {
   @anno
   A() {}
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/annotated_ctor.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

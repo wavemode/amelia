@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/statements/constexpr/for.am
 fun f() {
   constexpr for (x in y) {
     z += x
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/constexpr/for.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -52,4 +56,3 @@ ModuleNode(
     )
   ]
 )
-*/

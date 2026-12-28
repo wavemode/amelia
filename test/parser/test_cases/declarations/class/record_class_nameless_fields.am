@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/record_class_nameless_fields.am
 record class A (int, List[float])
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/record_class_nameless_fields.am
 ModuleNode(
   decls=[
     RecordDeclNode(
@@ -37,4 +41,3 @@ ModuleNode(
     )
   ]
 )
-*/

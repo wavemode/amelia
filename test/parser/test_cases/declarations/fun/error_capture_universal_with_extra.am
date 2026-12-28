@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/fun/error_capture_universal_with_extra.am
 fun f(
   x : int,
   y : float,
@@ -8,6 +9,8 @@ fun f(
 
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Invalid capture designator: universal designator must be the only designator (at test/parser/test_cases/declarations/fun/error_capture_universal_with_extra.am:7:3)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/error_capture_universal_with_extra.am
+ERROR(Invalid capture designator: universal designator must be the only designator (at test/parser/test_cases/declarations/fun/error_capture_universal_with_extra.am:7:3))

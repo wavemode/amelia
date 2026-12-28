@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/return/simple_newline.am
 let example = {
   return
   x()
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/return/simple_newline.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -33,4 +37,3 @@ ModuleNode(
     )
   ]
 )
-*/

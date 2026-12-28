@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/atoms/lambda/error_default.am
 let x = (y = 10) -> y
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected comma between successive items (at test/parser/test_cases/expressions/atoms/lambda/error_default.am:1:12)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/lambda/error_default.am
+ERROR(Expected comma between successive items (at test/parser/test_cases/expressions/atoms/lambda/error_default.am:1:12))

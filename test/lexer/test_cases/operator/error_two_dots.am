@@ -1,5 +1,8 @@
+// @file test/lexer/test_cases/operator/error_two_dots.am
 ..
 
-/* EXPECTED_OUTPUT:
-ERROR("Unexpected token '..' - did you mean '...'? (at test/lexer/test_cases/operator/error_two_dots.am:1:1)")
-*/
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/error_two_dots.am
+ERROR(Unexpected token '..' - did you mean '...'? (at test/lexer/test_cases/operator/error_two_dots.am:1:1))

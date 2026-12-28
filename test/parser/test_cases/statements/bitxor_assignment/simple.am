@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/bitxor_assignment/simple.am
 let z = {
   x ^= 5
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/bitxor_assignment/simple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -32,4 +36,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/deref/precedence.am
 let x = *y*z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/deref/precedence.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -30,4 +34,3 @@ ModuleNode(
     )
   ]
 )
-*/

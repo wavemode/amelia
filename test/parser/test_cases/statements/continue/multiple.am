@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/continue/multiple.am
 let z = {
   continue
   continue
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/continue/multiple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

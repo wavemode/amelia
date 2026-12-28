@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/annotated/basic.am
 let x = {
   @anno
   ++y
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/annotated/basic.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -36,4 +40,3 @@ ModuleNode(
     )
   ]
 )
-*/

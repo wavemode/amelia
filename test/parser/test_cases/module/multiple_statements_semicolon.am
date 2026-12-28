@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/module/multiple_statements_semicolon.am
 ;;;let x = y; const a = b;;;
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/module/multiple_statements_semicolon.am
 ModuleNode(
   decls=[
     EmptyStmtNode(),
@@ -44,4 +48,3 @@ ModuleNode(
     EmptyStmtNode()
   ]
 )
-*/

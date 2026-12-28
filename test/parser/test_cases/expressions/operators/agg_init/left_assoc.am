@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/agg_init/left_assoc.am
 let x = T { .a = 1, .b = 2, } { .c = 3, .d = 4 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/agg_init/left_assoc.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -65,4 +69,3 @@ ModuleNode(
     )
   ]
 )
-*/

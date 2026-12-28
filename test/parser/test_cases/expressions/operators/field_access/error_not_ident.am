@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/operators/field_access/error_not_ident.am
 let x = y.type
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected identifier immediately after '.' in field access expression (at test/parser/test_cases/expressions/operators/field_access/error_not_ident.am:1:11)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/field_access/error_not_ident.am
+ERROR(Expected identifier immediately after '.' in field access expression (at test/parser/test_cases/expressions/operators/field_access/error_not_ident.am:1:11))

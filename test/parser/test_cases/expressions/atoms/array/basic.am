@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/array/basic.am
 let x = [...]int {1, 2, 3}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/array/basic.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -34,4 +38,3 @@ ModuleNode(
     )
   ]
 )
-*/

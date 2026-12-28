@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/expressions/atoms/if/decls.am
 let a = if (
   let w = 10
   const x = w + 5
@@ -5,7 +6,10 @@ let a = if (
 ) y
 else z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/if/decls.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -79,4 +83,3 @@ ModuleNode(
     )
   ]
 )
-*/

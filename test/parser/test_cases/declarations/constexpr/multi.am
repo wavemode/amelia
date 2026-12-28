@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/constexpr/multi.am
 constexpr x, y : int = 10, z = 10, t : float
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/constexpr/multi.am
 ModuleNode(
   decls=[
     ConstexprDeclNode(
@@ -53,4 +57,3 @@ ModuleNode(
     )
   ]
 )
-*/

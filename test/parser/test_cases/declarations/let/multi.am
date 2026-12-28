@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/let/multi.am
 let x, y : int = 10, z = 10, t : float
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/let/multi.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -53,4 +57,3 @@ ModuleNode(
     )
   ]
 )
-*/

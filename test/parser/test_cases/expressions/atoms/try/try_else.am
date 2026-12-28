@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/try/try_else.am
 let w = try x catch (y : z) t else v
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/try/try_else.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -43,4 +47,3 @@ ModuleNode(
     )
   ]
 )
-*/

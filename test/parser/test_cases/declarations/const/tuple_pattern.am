@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/const/tuple_pattern.am
 const ( a, b : int, (c) ) = d
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/const/tuple_pattern.am
 ModuleNode(
   decls=[
     ConstDeclNode(
@@ -44,4 +48,3 @@ ModuleNode(
     )
   ]
 )
-*/

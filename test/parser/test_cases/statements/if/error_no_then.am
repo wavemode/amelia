@@ -1,7 +1,10 @@
+// @file test/parser/test_cases/statements/if/error_no_then.am
 let a = {
   if (x)
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token RIGHT_BRACE (at test/parser/test_cases/statements/if/error_no_then.am:3:1)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/error_no_then.am
+ERROR(Expected expression, got token RIGHT_BRACE (at test/parser/test_cases/statements/if/error_no_then.am:3:1))

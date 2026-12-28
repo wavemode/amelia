@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/pre_decrement/simple.am
 let example = {
   --x
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/pre_decrement/simple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -29,4 +33,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/try/try_catch_no_identifier.am
 let example = {
   try ++x catch (z) ++t
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/try/try_catch_no_identifier.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -45,4 +49,3 @@ ModuleNode(
     )
   ]
 )
-*/

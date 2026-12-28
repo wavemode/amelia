@@ -99,4 +99,12 @@ bool FilePath::operator==(const FilePath &other) const {
 
 bool FilePath::operator!=(const FilePath &other) const { return !(*this == other); }
 
+bool FilePath::operator<(const FilePath &other) const { return (String(*this) < String(other)); }
+
+bool FilePath::operator<=(const FilePath &other) const { return (String(*this) <= String(other)); }
+
+bool FilePath::operator>(const FilePath &other) const { return (String(*this) > String(other)); }
+
+bool FilePath::operator>=(const FilePath &other) const { return (String(*this) >= String(other)); }
+
 } // namespace amelia

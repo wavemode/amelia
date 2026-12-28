@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/declarations/class/open_method.am
 class A {
   open fun say_age() -> null
   age: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/open_method.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -40,4 +44,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/declarations/module/nested.am
 module a {
   module b {
     let c = d
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/module/nested.am
 ModuleNode(
   decls=[
     ModuleNode(
@@ -41,4 +45,3 @@ ModuleNode(
     )
   ]
 )
-*/

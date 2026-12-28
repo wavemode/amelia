@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/while/empty_body.am
 let example = {
   while (x);
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/while/empty_body.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -30,4 +34,3 @@ ModuleNode(
     )
   ]
 )
-*/

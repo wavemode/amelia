@@ -1,6 +1,8 @@
-/* EXPECTED_OUTPUT:
-NUMBER(5)
-END_OF_FILE()
-*/
+// @file test/lexer/test_cases/number/number_eof.am
+
 
 5
+// @expected_output 
+Test Case: test/lexer/test_cases/number/number_eof.am
+NUMBER(5)
+END_OF_FILE()

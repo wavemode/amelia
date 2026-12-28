@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/unquoted_c_ident.am
 restrict
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/unquoted_c_ident.am
 IDENTIFIER(restrict)
 END_OF_FILE()
-*/

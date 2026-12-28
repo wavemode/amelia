@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/object/quoted.am
 let x : { `a`: int, b: float }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/object/quoted.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -39,4 +43,3 @@ ModuleNode(
     )
   ]
 )
-*/

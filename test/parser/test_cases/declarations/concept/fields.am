@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/concept/fields.am
 concept A {
   a: int
   b: String
@@ -5,7 +6,10 @@ concept A {
   const d: bool
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/fields.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -61,4 +65,3 @@ ModuleNode(
     )
   ]
 )
-*/

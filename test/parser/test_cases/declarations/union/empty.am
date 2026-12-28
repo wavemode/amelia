@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/union/empty.am
 union A {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/union/empty.am
 ModuleNode(
   decls=[
     UnionDeclNode(
@@ -12,4 +16,3 @@ ModuleNode(
     )
   ]
 )
-*/

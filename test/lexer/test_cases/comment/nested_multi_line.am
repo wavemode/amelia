@@ -1,3 +1,4 @@
+// @file test/lexer/test_cases/comment/nested_multi_line.am
 /*
   hello
   /*
@@ -5,6 +6,8 @@
   */
 */
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/comment/nested_multi_line.am
 END_OF_FILE()
-*/

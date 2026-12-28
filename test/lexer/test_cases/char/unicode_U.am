@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/char/unicode_U.am
 '\U000065e5'
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/char/unicode_U.am
 CHAR_LITERAL('\U000065e5')
 END_OF_FILE()
-*/

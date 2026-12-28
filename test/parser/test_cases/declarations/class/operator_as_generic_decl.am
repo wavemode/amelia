@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/class/operator_as_generic_decl.am
 class A {
   operator as T [T]() = T()
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/operator_as_generic_decl.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -50,4 +54,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/class/generic_ctor.am
 class A {
   A [T] (o: T) {}
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/generic_ctor.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -53,4 +57,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/import/wildcard.am
 import a::b (...)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/import/wildcard.am
 ModuleNode(
   decls=[
     ImportDeclNode(
@@ -20,4 +24,3 @@ ModuleNode(
     )
   ]
 )
-*/

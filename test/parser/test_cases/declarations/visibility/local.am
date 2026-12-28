@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/visibility/local.am
 local const x : int = 40
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/visibility/local.am
 ModuleNode(
   decls=[
     VisibilityNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

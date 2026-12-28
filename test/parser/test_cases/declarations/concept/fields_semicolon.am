@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/concept/fields_semicolon.am
 concept A {  a: int; b: String }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/fields_semicolon.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

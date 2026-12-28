@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/concept/generic_ctor.am
 concept A {
   This [T] (o: T) {}
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/generic_ctor.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -50,4 +54,3 @@ ModuleNode(
     )
   ]
 )
-*/

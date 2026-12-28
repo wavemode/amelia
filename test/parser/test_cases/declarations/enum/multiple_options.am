@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/declarations/enum/multiple_options.am
 enum A {
   FirstOption,
   SecondOption,
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/enum/multiple_options.am
 ModuleNode(
   decls=[
     EnumDeclNode(
@@ -28,4 +32,3 @@ ModuleNode(
     )
   ]
 )
-*/

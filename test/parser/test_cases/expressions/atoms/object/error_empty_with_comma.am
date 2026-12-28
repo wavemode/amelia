@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/atoms/object/error_empty_with_comma.am
 let x = {,}
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token COMMA (at test/parser/test_cases/expressions/atoms/object/error_empty_with_comma.am:1:10)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/object/error_empty_with_comma.am
+ERROR(Expected expression, got token COMMA (at test/parser/test_cases/expressions/atoms/object/error_empty_with_comma.am:1:10))

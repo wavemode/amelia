@@ -1,5 +1,8 @@
+// @file test/lexer/test_cases/operator/error_question_mark_after_whitespace.am
 x ?
 
-/* EXPECTED_OUTPUT:
-ERROR("Unexpected '?' after whitespace (at test/lexer/test_cases/operator/error_question_mark_after_whitespace.am:1:3)")
-*/
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/error_question_mark_after_whitespace.am
+ERROR(Unexpected '?' after whitespace (at test/lexer/test_cases/operator/error_question_mark_after_whitespace.am:1:3))

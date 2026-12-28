@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/enum/repr_type.am
 enum A (uint) {
   X = 0, Y, Z
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/enum/repr_type.am
 ModuleNode(
   decls=[
     EnumDeclNode(
@@ -39,4 +43,3 @@ ModuleNode(
     )
   ]
 )
-*/

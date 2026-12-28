@@ -1,6 +1,9 @@
+// @file test/parser/test_cases/expressions/atoms/parentheses/error_leading_comma.am
 let x =(,5,
 )
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token COMMA (at test/parser/test_cases/expressions/atoms/parentheses/error_leading_comma.am:1:9)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/parentheses/error_leading_comma.am
+ERROR(Expected expression, got token COMMA (at test/parser/test_cases/expressions/atoms/parentheses/error_leading_comma.am:1:9))

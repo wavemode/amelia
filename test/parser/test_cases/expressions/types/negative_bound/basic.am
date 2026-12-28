@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/negative_bound/basic.am
 fun f[T : !Movable]() {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/negative_bound/basic.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -34,4 +38,3 @@ ModuleNode(
     )
   ]
 )
-*/

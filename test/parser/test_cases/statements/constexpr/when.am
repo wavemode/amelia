@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/constexpr/when.am
 fun f() {
   constexpr when (x) {
     5 => y = 5
@@ -6,7 +7,10 @@ fun f() {
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/constexpr/when.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -81,4 +85,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/with/intro.am
 let x = with(let (x, y, z) = 10; a = z) a
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/with/intro.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -69,4 +73,3 @@ ModuleNode(
     )
   ]
 )
-*/

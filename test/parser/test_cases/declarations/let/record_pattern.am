@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/let/record_pattern.am
 let { a, b : int, c : int = d, } = e
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/let/record_pattern.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -55,4 +59,3 @@ ModuleNode(
     )
   ]
 )
-*/

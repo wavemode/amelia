@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/char/nonexistent_escape_sequence.am
 '\q'
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/char/nonexistent_escape_sequence.am
 CHAR_LITERAL('\q')
 END_OF_FILE()
-*/

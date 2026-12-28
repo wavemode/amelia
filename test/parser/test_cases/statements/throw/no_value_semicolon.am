@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/throw/no_value_semicolon.am
 let example = {
   throw;
   x
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/throw/no_value_semicolon.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -32,4 +36,3 @@ ModuleNode(
     )
   ]
 )
-*/

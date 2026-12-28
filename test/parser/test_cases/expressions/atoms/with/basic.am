@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/with/basic.am
 let x = with(a = b) d
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/with/basic.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -35,4 +39,3 @@ ModuleNode(
     )
   ]
 )
-*/

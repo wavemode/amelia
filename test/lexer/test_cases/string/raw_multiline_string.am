@@ -1,8 +1,11 @@
+// @file test/lexer/test_cases/string/raw_multiline_string.am
 r"""hello
     world\\\"""
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/string/raw_multiline_string.am
 RAW_MULTILINE_STRING_LITERAL(r"""hello
     world\\\""")
 END_OF_FILE()
-*/

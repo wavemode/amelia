@@ -1,8 +1,12 @@
+// @file test/lexer/test_cases/operator/bracket.am
 a[b]
 
 a [b]
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/bracket.am
 IDENTIFIER(a)
 LEFT_BRACKET_NO_W([)
 IDENTIFIER_NO_W(b)
@@ -12,4 +16,3 @@ LEFT_BRACKET([)
 IDENTIFIER_NO_W(b)
 RIGHT_BRACKET(])
 END_OF_FILE()
-*/

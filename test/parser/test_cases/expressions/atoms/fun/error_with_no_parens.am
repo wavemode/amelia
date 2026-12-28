@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/atoms/fun/error_with_no_parens.am
 let f = fun (x : int, y : float) with {}
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected '(' to begin implicit parameter list (at test/parser/test_cases/expressions/atoms/fun/error_with_no_parens.am:1:39)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/fun/error_with_no_parens.am
+ERROR(Expected '(' to begin implicit parameter list (at test/parser/test_cases/expressions/atoms/fun/error_with_no_parens.am:1:39))

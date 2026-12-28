@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/while/block_body.am
 let example = {
   while (x) {
     z()
@@ -5,7 +6,8 @@ let example = {
   }
 }
 
-/* EXPECTED_OUTPUT:
+// @expected_output 
+Test Case: test/parser/test_cases/statements/while/block_body.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -54,4 +56,3 @@ ModuleNode(
     )
   ]
 )
-*/

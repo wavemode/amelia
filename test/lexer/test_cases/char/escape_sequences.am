@@ -1,3 +1,4 @@
+// @file test/lexer/test_cases/char/escape_sequences.am
 '\a'
 '\b'
 '\f'
@@ -10,7 +11,10 @@
 '\"'
 
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/char/escape_sequences.am
 CHAR_LITERAL('\a')
 CHAR_LITERAL('\b')
 CHAR_LITERAL('\f')
@@ -22,4 +26,3 @@ CHAR_LITERAL('\\')
 CHAR_LITERAL('\'')
 CHAR_LITERAL('\"')
 END_OF_FILE()
-*/

@@ -1,5 +1,8 @@
+// @file test/lexer/test_cases/error_nonexistent_token.am
 —
 
-/* EXPECTED_OUTPUT:
-ERROR("Unexpected character: '—' (at test/lexer/test_cases/error_nonexistent_token.am:1:1)")
-*/
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/error_nonexistent_token.am
+ERROR(Unexpected character: '—' (at test/lexer/test_cases/error_nonexistent_token.am:1:1))

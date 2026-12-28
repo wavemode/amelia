@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/impl/with_index.am
 let x : impl T[U]
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/impl/with_index.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -33,4 +37,3 @@ ModuleNode(
     )
   ]
 )
-*/

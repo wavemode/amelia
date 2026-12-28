@@ -1,6 +1,8 @@
-/* EXPECTED_OUTPUT:
-ERROR("Unterminated character literal (at test/lexer/test_cases/char/error_newline.am:5:1)")
-*/
+// @file test/lexer/test_cases/char/error_newline.am
+
 
 '
 '
+// @expected_output 
+Test Case: test/lexer/test_cases/char/error_newline.am
+ERROR(Unterminated character literal (at test/lexer/test_cases/char/error_newline.am:3:1))

@@ -1,5 +1,8 @@
+// @file test/parser/test_cases/expressions/atoms/if/error_statement_body.am
 let x = if (y) ++z else ++t
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token DOUBLE_PLUS (at test/parser/test_cases/expressions/atoms/if/error_statement_body.am:1:16)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/if/error_statement_body.am
+ERROR(Expected expression, got token DOUBLE_PLUS (at test/parser/test_cases/expressions/atoms/if/error_statement_body.am:1:16))

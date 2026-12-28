@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/statements/return/simple_semicolon.am
 let example = {
   return; f()
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/return/simple_semicolon.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -33,4 +37,3 @@ ModuleNode(
     )
   ]
 )
-*/

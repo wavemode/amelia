@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/statements/bitxor_assignment/multiple.am
 let z = {
   x ^= 5
   y ^= 6
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/bitxor_assignment/multiple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -42,4 +46,3 @@ ModuleNode(
     )
   ]
 )
-*/

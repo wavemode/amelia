@@ -1,10 +1,14 @@
+// @file test/lexer/test_cases/operator/dot.am
 a.b
 
 a .b
 
 a . b
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/dot.am
 IDENTIFIER(a)
 DOT(.)
 IDENTIFIER_NO_W(b)
@@ -15,4 +19,3 @@ IDENTIFIER(a)
 DOT(.)
 IDENTIFIER(b)
 END_OF_FILE()
-*/

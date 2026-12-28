@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/expressions/atoms/block/single_statement.am
 let x = {
   let y = 1
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/block/single_statement.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -38,4 +42,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,8 +1,10 @@
+// @file test/parser/test_cases/statements/while/simple.am
 let example = {
   while (x) z
 }
 
-/* EXPECTED_OUTPUT:
+// @expected_output 
+Test Case: test/parser/test_cases/statements/while/simple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -35,4 +37,3 @@ ModuleNode(
     )
   ]
 )
-*/

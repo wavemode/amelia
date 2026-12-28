@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/generic_with_constraint.am
 class A[const T : int] {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/generic_with_constraint.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

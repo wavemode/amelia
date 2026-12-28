@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/override_method.am
 class A {
   override fun say_age() {
     println(this.age)
@@ -5,7 +6,10 @@ class A {
   age: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/override_method.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -63,4 +67,3 @@ ModuleNode(
     )
   ]
 )
-*/

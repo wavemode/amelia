@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/ref/move.am
 let x : &move int
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/ref/move.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -24,4 +28,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,9 @@
-/* EXPECTED_OUTPUT:
-ERROR("Unterminated multi-line comment (at test/lexer/test_cases/comment/error_unterminated_multi_line.am:5:1)")
-*/
+// @file test/lexer/test_cases/comment/error_unterminated_multi_line.am
+
 
 /*
   hello
+
+// @expected_output 
+Test Case: test/lexer/test_cases/comment/error_unterminated_multi_line.am
+ERROR(Unterminated multi-line comment (at test/lexer/test_cases/comment/error_unterminated_multi_line.am:3:1))

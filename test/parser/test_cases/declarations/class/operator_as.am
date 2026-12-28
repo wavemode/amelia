@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/declarations/class/operator_as.am
 class A {
   operator as int() = this.a
 
   a: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/operator_as.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -49,4 +53,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/ctor_quoted.am
 class A {
   `A`() {
     this.a = 0
@@ -8,7 +9,10 @@ class A {
   b: String
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/ctor_quoted.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -80,4 +84,3 @@ ModuleNode(
     )
   ]
 )
-*/

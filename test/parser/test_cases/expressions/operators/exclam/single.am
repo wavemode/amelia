@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/exclam/single.am
 let x = y!
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/exclam/single.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -23,4 +27,3 @@ ModuleNode(
     )
   ]
 )
-*/

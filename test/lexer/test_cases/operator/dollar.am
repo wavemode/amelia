@@ -1,7 +1,10 @@
+// @file test/lexer/test_cases/operator/dollar.am
 $x
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/dollar.am
 DOLLAR($)
 IDENTIFIER_NO_W(x)
 END_OF_FILE()
-*/

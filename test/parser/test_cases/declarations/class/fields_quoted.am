@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/fields_quoted.am
 class A {
   `a`: int
   `b`: String
@@ -5,7 +6,10 @@ class A {
   const `d`: bool = true
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/fields_quoted.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -64,4 +68,3 @@ ModuleNode(
     )
   ]
 )
-*/

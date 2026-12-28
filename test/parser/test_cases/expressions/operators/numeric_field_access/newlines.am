@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/expressions/operators/numeric_field_access/newlines.am
 let x = y
   .0.1
   .2
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/numeric_field_access/newlines.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -32,4 +36,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/char/unicode.am
 '日'
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/char/unicode.am
 CHAR_LITERAL('日')
 END_OF_FILE()
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/identifier/quoted.am
 let x = `hello, world!`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/identifier/quoted.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -21,4 +25,3 @@ ModuleNode(
     )
   ]
 )
-*/

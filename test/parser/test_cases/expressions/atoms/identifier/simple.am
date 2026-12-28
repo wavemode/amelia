@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/identifier/simple.am
 let x = a
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/identifier/simple.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -21,4 +25,3 @@ ModuleNode(
     )
   ]
 )
-*/

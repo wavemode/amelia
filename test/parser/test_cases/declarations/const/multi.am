@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/const/multi.am
 const x, y : int = 10, z = 10, t : float
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/const/multi.am
 ModuleNode(
   decls=[
     ConstDeclNode(
@@ -53,4 +57,3 @@ ModuleNode(
     )
   ]
 )
-*/

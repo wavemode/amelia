@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/lambda/no_parens.am
 let x = [3]int {1, 2, 3}.map(x -> x + 1)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/lambda/no_parens.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -65,4 +69,3 @@ ModuleNode(
     )
   ]
 )
-*/

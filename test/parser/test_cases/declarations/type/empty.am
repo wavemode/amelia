@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/type/empty.am
 type A
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/type/empty.am
 ModuleNode(
   decls=[
     TypeDeclNode(
@@ -11,4 +15,3 @@ ModuleNode(
     )
   ]
 )
-*/

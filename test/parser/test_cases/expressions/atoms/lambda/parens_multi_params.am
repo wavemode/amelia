@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/lambda/parens_multi_params.am
 let z = (x, y) -> x + y
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/lambda/parens_multi_params.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -45,4 +49,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/fun/multiple_parameters_typed_implicit_params.am
 let f = fun (x : int, y : float) with (a, b) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/fun/multiple_parameters_typed_implicit_params.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -59,4 +63,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,3 +1,4 @@
+// @file test/lexer/test_cases/operator/simple_ops.am
 =
 +
 ++
@@ -39,7 +40,10 @@
 >>=
 =>
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/simple_ops.am
 ASSIGN(=)
 PLUS(+)
 DOUBLE_PLUS(++)
@@ -81,4 +85,3 @@ RSHIFT(>>)
 RSHIFT_EQUAL(>>=)
 FAT_ARROW(=>)
 END_OF_FILE()
-*/

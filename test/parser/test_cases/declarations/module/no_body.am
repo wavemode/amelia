@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/module/no_body.am
 module a
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/module/no_body.am
 ModuleNode(
   decls=[
     ModuleNode(
@@ -11,4 +15,3 @@ ModuleNode(
     )
   ]
 )
-*/

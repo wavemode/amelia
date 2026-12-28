@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/let/assign_annotation.am
 let x : int = 5
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/let/assign_annotation.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -23,4 +27,3 @@ ModuleNode(
     )
   ]
 )
-*/

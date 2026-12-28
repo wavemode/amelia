@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/for_in/block_body.am
 let z = {
   for (x in y) {
     z()
@@ -5,7 +6,10 @@ let z = {
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/for_in/block_body.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -60,4 +64,3 @@ ModuleNode(
     )
   ]
 )
-*/

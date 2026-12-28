@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/declarations/class/sealed_class.am
 sealed class A {}
 record class B(b: int) : A
 record class C(c: float) : A
 record class D(d: double) : A
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/sealed_class.am
 ModuleNode(
   decls=[
     SealedDeclNode(
@@ -104,4 +108,3 @@ ModuleNode(
     )
   ]
 )
-*/

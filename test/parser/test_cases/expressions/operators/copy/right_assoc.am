@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/copy/right_assoc.am
 let w = copy copy x
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/copy/right_assoc.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -25,4 +29,3 @@ ModuleNode(
     )
   ]
 )
-*/

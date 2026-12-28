@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/ellipsis/precedence.am
 let x = ... y*z
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/ellipsis/precedence.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -29,4 +33,3 @@ ModuleNode(
     )
   ]
 )
-*/

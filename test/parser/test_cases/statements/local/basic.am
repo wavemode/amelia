@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/statements/local/basic.am
 local const x = 10
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/local/basic.am
 ModuleNode(
   decls=[
     VisibilityNode(
@@ -23,4 +27,3 @@ ModuleNode(
     )
   ]
 )
-*/

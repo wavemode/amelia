@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/class/open_dtor.am
 class A {
   open ~A() {}
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/open_dtor.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -30,4 +34,3 @@ ModuleNode(
     )
   ]
 )
-*/

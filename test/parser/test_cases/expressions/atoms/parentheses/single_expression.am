@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/parentheses/single_expression.am
 let x = (5)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/parentheses/single_expression.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -20,4 +24,3 @@ ModuleNode(
     )
   ]
 )
-*/

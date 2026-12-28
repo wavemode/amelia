@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/import/quoted_ident.am
 import `abc`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/import/quoted_ident.am
 ModuleNode(
   decls=[
     ImportDeclNode(
@@ -11,4 +15,3 @@ ModuleNode(
     )
   ]
 )
-*/

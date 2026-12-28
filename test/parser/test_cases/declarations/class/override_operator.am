@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/override_operator.am
 class A {
   override operator+= (other) {
     this.a += other.a
@@ -6,7 +7,10 @@ class A {
   a: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/override_operator.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -73,4 +77,3 @@ ModuleNode(
     )
   ]
 )
-*/

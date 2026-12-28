@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/declarations/class/mut_field.am
 class A {
   mut a: int
   b: String
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/mut_field.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -39,4 +43,3 @@ ModuleNode(
     )
   ]
 )
-*/

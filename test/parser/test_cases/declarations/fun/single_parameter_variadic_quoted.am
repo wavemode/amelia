@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/single_parameter_variadic_quoted.am
 fun f(...r`\`) {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/single_parameter_variadic_quoted.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

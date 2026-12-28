@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/const/simple.am
 const x
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/const/simple.am
 ModuleNode(
   decls=[
     ConstDeclNode(
@@ -17,4 +21,3 @@ ModuleNode(
     )
   ]
 )
-*/

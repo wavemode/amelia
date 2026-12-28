@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/let/assign.am
 let x = y
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/let/assign.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -21,4 +25,3 @@ ModuleNode(
     )
   ]
 )
-*/

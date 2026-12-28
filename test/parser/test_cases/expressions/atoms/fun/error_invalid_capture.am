@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/expressions/atoms/fun/error_invalid_capture.am
 let f = fun (
   x : int,
   y : float,
@@ -8,6 +9,8 @@ let f = fun (
 
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected comma between successive items (at test/parser/test_cases/expressions/atoms/fun/error_invalid_capture.am:5:5)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/fun/error_invalid_capture.am
+ERROR(Expected comma between successive items (at test/parser/test_cases/expressions/atoms/fun/error_invalid_capture.am:5:5))

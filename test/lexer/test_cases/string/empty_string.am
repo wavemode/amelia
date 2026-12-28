@@ -1,6 +1,8 @@
-/* EXPECTED_OUTPUT:
-STRING_LITERAL("")
-END_OF_FILE()
-*/
+// @file test/lexer/test_cases/string/empty_string.am
+
 
 ""
+// @expected_output 
+Test Case: test/lexer/test_cases/string/empty_string.am
+STRING_LITERAL("")
+END_OF_FILE()

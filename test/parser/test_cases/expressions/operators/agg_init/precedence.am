@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/agg_init/precedence.am
 let x = ! T { .a = 1, .b = 2, }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/agg_init/precedence.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -45,4 +49,3 @@ ModuleNode(
     )
   ]
 )
-*/

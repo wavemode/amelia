@@ -1,9 +1,13 @@
+// @file test/parser/test_cases/declarations/class/record_class_const_field.am
 record class A (
   const a: int,
   const float
 )
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/record_class_const_field.am
 ModuleNode(
   decls=[
     RecordDeclNode(
@@ -38,4 +42,3 @@ ModuleNode(
     )
   ]
 )
-*/

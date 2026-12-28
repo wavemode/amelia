@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/typeof/basic.am
 let y : typeof(5 + 5) = 10
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/typeof/basic.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -30,4 +34,3 @@ ModuleNode(
     )
   ]
 )
-*/

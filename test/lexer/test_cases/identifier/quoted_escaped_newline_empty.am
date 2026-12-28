@@ -1,8 +1,11 @@
+// @file test/lexer/test_cases/identifier/quoted_escaped_newline_empty.am
 `\
 `
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/quoted_escaped_newline_empty.am
 QUOTED_IDENTIFIER(`\
 `)
 END_OF_FILE()
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/char/unicode.am
 let c : char = '日'
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/char/unicode.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -23,4 +27,3 @@ ModuleNode(
     )
   ]
 )
-*/

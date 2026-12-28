@@ -1,5 +1,7 @@
-/* EXPECTED_OUTPUT:
-END_OF_FILE()
-*/
+// @file test/lexer/test_cases/comment/single_line_comment_no_text.am
+
 
 //
+// @expected_output 
+Test Case: test/lexer/test_cases/comment/single_line_comment_no_text.am
+END_OF_FILE()

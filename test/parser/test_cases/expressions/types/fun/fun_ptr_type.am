@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/fun/fun_ptr_type.am
 let x : fun(List[int], List[int]) -> List[int]
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/fun/fun_ptr_type.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -68,4 +72,3 @@ ModuleNode(
     )
   ]
 )
-*/

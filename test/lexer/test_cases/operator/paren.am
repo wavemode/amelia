@@ -1,8 +1,12 @@
+// @file test/lexer/test_cases/operator/paren.am
 a(b)
 
 a (b)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/paren.am
 IDENTIFIER(a)
 LEFT_PAREN_NO_W(()
 IDENTIFIER_NO_W(b)
@@ -12,4 +16,3 @@ LEFT_PAREN(()
 IDENTIFIER_NO_W(b)
 RIGHT_PAREN())
 END_OF_FILE()
-*/

@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/operator/ellipsis.am
 ...
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/operator/ellipsis.am
 ELLIPSIS(...)
 END_OF_FILE()
-*/

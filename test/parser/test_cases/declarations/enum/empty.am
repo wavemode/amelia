@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/enum/empty.am
 enum A {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/enum/empty.am
 ModuleNode(
   decls=[
     EnumDeclNode(
@@ -11,4 +15,3 @@ ModuleNode(
     )
   ]
 )
-*/

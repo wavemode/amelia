@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/generic.am
 class A[T] {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/generic.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -23,4 +27,3 @@ ModuleNode(
     )
   ]
 )
-*/

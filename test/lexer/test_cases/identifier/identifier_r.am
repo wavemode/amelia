@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/identifier_r.am
 r
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/identifier_r.am
 IDENTIFIER(r)
 END_OF_FILE()
-*/

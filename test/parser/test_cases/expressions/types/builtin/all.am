@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/expressions/types/builtin/all.am
 let x_bool : bool
 let x_byte : byte
 let x_short : short
@@ -19,7 +20,10 @@ let x_null : null
 let x_never : never
 let x_type : type
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/builtin/all.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -324,4 +328,3 @@ ModuleNode(
     )
   ]
 )
-*/

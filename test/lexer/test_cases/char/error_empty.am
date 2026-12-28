@@ -1,5 +1,7 @@
-/* EXPECTED_OUTPUT:
-ERROR("Empty character literal (at test/lexer/test_cases/char/error_empty.am:5:2)")
-*/
+// @file test/lexer/test_cases/char/error_empty.am
+
 
 ''
+// @expected_output 
+Test Case: test/lexer/test_cases/char/error_empty.am
+ERROR(Empty character literal (at test/lexer/test_cases/char/error_empty.am:3:2))

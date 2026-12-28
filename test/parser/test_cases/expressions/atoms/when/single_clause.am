@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/expressions/atoms/when/single_clause.am
 let x = when (y) {
     ; 5 => 10
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/when/single_clause.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -40,4 +44,3 @@ ModuleNode(
     )
   ]
 )
-*/

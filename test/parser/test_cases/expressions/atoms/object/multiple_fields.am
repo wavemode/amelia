@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/object/multiple_fields.am
 let x = { .y = z,.a = b, }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/object/multiple_fields.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -41,4 +45,3 @@ ModuleNode(
     )
   ]
 )
-*/

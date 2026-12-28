@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/generic.am
 fun f [T] (x : T) -> T {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/generic.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -45,4 +49,3 @@ ModuleNode(
     )
   ]
 )
-*/

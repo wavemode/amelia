@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/import/public.am
 public import a::b
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/import/public.am
 ModuleNode(
   decls=[
     VisibilityNode(
@@ -20,4 +24,3 @@ ModuleNode(
     )
   ]
 )
-*/

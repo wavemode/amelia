@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/ref/with_as.am
 let x = &y as T
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/ref/with_as.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -31,4 +35,3 @@ ModuleNode(
     )
   ]
 )
-*/

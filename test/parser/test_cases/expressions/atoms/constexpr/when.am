@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/expressions/atoms/constexpr/when.am
 let x = constexpr when (y) {
     2 => 4
     6 => 8
     else => 12
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/constexpr/when.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -60,4 +64,3 @@ ModuleNode(
     )
   ]
 )
-*/

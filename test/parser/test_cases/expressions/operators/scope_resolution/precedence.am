@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/scope_resolution/precedence.am
 let w = x::y(z)
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/scope_resolution/precedence.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -37,4 +41,3 @@ ModuleNode(
     )
   ]
 )
-*/

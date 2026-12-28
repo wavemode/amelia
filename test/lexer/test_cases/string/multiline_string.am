@@ -1,9 +1,12 @@
+// @file test/lexer/test_cases/string/multiline_string.am
 """hi
 there"""xy
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/string/multiline_string.am
 MULTILINE_STRING_LITERAL("""hi
 there""")
 IDENTIFIER_NO_W(xy)
 END_OF_FILE()
-*/

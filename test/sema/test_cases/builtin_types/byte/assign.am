@@ -11,7 +11,7 @@ value: 127
 // @error_case too high
 value: 128
 
-// @expected_output
+// @expected_output 
 Test Case: positive in range
 SemaResult(
   [c]=ModuleType(
@@ -22,6 +22,5 @@ SemaResult(
     )
   )
 )
-
 Test Case: too high
-ERROR("Could not coerce expression of type 'Const[128]' to expected type 'byte' (at a/b/c.am:1:16)")
+ERROR(Could not coerce expression of type 'Const[128]' to expected type 'byte' (at a/b/c.am:1:16))

@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/class/this_param.am
 class A {
   fun explicit_this(this: A) {}
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/this_param.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -39,4 +43,3 @@ ModuleNode(
     )
   ]
 )
-*/

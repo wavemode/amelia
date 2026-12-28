@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/try/try_else.am
 let example = {
   try {
     let x = 10
@@ -8,7 +9,10 @@ let example = {
   }
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/try/try_else.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -104,4 +108,3 @@ ModuleNode(
     )
   ]
 )
-*/

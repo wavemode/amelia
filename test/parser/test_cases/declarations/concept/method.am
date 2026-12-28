@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/concept/method.am
 concept A {
   fun say_age()
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/method.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -24,4 +28,3 @@ ModuleNode(
     )
   ]
 )
-*/

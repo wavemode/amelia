@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/if/error_if_then_else_no_brace_with_semicolon.am
 let a = {
   if (x)
     y();
@@ -6,6 +7,8 @@ let a = {
 }
 
 
-/* EXPECTED_OUTPUT:
-ERROR("Expected expression, got token KEYWORD_ELSE (at test/parser/test_cases/statements/if/error_if_then_else_no_brace_with_semicolon.am:4:3)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/error_if_then_else_no_brace_with_semicolon.am
+ERROR(Expected expression, got token KEYWORD_ELSE (at test/parser/test_cases/statements/if/error_if_then_else_no_brace_with_semicolon.am:4:3))

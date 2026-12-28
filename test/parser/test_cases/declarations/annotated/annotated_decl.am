@@ -1,7 +1,11 @@
+// @file test/parser/test_cases/declarations/annotated/annotated_decl.am
 @anno(a=1, b=2)
 let x = 4
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/annotated/annotated_decl.am
 ModuleNode(
   decls=[
     AnnotationNode(
@@ -47,4 +51,3 @@ ModuleNode(
     )
   ]
 )
-*/

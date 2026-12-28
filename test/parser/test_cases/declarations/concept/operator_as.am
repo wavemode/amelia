@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/concept/operator_as.am
 concept A {
   operator as int()
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/operator_as.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -27,4 +31,3 @@ ModuleNode(
     )
   ]
 )
-*/

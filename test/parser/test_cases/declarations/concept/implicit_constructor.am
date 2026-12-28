@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/concept/implicit_constructor.am
 concept A {
   implicit This(a: int)
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/implicit_constructor.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -36,4 +40,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/multiple_parameters_typed_return_type.am
 fun f(x : int, y : float) -> double {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/multiple_parameters_typed_return_type.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -42,4 +46,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,7 +1,10 @@
+// @file test/lexer/test_cases/identifier/field.am
 !x
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/field.am
 EXCLAM(!)
 IDENTIFIER_NO_W(x)
 END_OF_FILE()
-*/

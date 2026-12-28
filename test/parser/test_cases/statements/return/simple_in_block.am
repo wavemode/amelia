@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/statements/return/simple_in_block.am
 let x = { return }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/return/simple_in_block.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -22,4 +26,3 @@ ModuleNode(
     )
   ]
 )
-*/

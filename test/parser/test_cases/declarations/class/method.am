@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/method.am
 class A {
   fun say_age() {
     println("I am ", this.age, " years old")
@@ -6,7 +7,10 @@ class A {
   age: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/method.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -74,4 +78,3 @@ ModuleNode(
     )
   ]
 )
-*/

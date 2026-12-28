@@ -1,3 +1,4 @@
+// @file test/lexer/test_cases/keyword/all_keywords.am
 fun
 if
 else
@@ -75,7 +76,10 @@ super
 abstract
 _
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/keyword/all_keywords.am
 KEYWORD_FUN(fun)
 KEYWORD_IF(if)
 KEYWORD_ELSE(else)
@@ -153,4 +157,3 @@ KEYWORD_SUPER(super)
 KEYWORD_ABSTRACT(abstract)
 KEYWORD_UNDERSCORE(_)
 END_OF_FILE()
-*/

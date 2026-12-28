@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/let/quoted_ident.am
 let `x`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/let/quoted_ident.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -17,4 +21,3 @@ ModuleNode(
     )
   ]
 )
-*/

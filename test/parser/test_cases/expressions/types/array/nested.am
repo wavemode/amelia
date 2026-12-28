@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/array/nested.am
 let x : [4][3]int
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/array/nested.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -30,4 +34,3 @@ ModuleNode(
     )
   ]
 )
-*/

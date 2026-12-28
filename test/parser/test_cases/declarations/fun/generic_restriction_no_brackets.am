@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/generic_restriction_no_brackets.am
 fun f when [int : int] (x : int) -> int {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/generic_restriction_no_brackets.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -44,4 +48,3 @@ ModuleNode(
     )
   ]
 )
-*/

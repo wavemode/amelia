@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/constexpr/simple.am
 constexpr x
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/constexpr/simple.am
 ModuleNode(
   decls=[
     ConstexprDeclNode(
@@ -17,4 +21,3 @@ ModuleNode(
     )
   ]
 )
-*/

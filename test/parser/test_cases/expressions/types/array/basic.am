@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/types/array/basic.am
 let x : [4]int
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/types/array/basic.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -25,4 +29,3 @@ ModuleNode(
     )
   ]
 )
-*/

@@ -1,7 +1,11 @@
+// @file test/parser/test_cases/expressions/atoms/string/multiline_string_literal.am
 let x = """hello, 
 world!"""
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/string/multiline_string_literal.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -23,4 +27,3 @@ world!"
     )
   ]
 )
-*/

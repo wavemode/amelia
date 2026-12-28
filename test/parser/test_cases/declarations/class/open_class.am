@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/open_class.am
 open class A {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/open_class.am
 ModuleNode(
   decls=[
     OpenDeclNode(
@@ -14,4 +18,3 @@ ModuleNode(
     )
   ]
 )
-*/

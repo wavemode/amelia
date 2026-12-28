@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/implicit/no_type.am
 implicit f
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/implicit/no_type.am
 ModuleNode(
   decls=[
     ImplicitDeclNode(
@@ -11,4 +15,3 @@ ModuleNode(
     )
   ]
 )
-*/

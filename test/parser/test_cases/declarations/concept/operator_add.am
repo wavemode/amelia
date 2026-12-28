@@ -1,8 +1,12 @@
+// @file test/parser/test_cases/declarations/concept/operator_add.am
 concept A {
   operator +(other) -> This
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/concept/operator_add.am
 ModuleNode(
   decls=[
     ConceptDeclNode(
@@ -34,4 +38,3 @@ ModuleNode(
     )
   ]
 )
-*/

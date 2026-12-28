@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/class/quoted_name.am
 class `A` {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/quoted_name.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -12,4 +16,3 @@ ModuleNode(
     )
   ]
 )
-*/

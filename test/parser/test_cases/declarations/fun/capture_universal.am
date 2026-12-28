@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/fun/capture_universal.am
 fun f(
   x : int,
   y : float,
@@ -8,7 +9,10 @@ fun f(
 
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/capture_universal.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -69,4 +73,3 @@ ModuleNode(
     )
   ]
 )
-*/

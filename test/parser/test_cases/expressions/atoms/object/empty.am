@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/atoms/object/empty.am
 let x = {}
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/atoms/object/empty.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -18,4 +22,3 @@ ModuleNode(
     )
   ]
 )
-*/

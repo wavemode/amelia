@@ -1,6 +1,9 @@
+// @file test/lexer/test_cases/identifier/quoted_unicode.am
 `日本語`
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/lexer/test_cases/identifier/quoted_unicode.am
 QUOTED_IDENTIFIER(`日本語`)
 END_OF_FILE()
-*/

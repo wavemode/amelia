@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/for_in/error_decls_no_separator.am
 let z = {
   for (
     let w = [...]int {1, 2, 3, 4}
@@ -5,6 +6,8 @@ let z = {
   ) a()
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Multiple statements on the same line must be separated by a semicolon (at test/parser/test_cases/statements/for_in/error_decls_no_separator.am:4:34)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/for_in/error_decls_no_separator.am
+ERROR(Multiple statements on the same line must be separated by a semicolon (at test/parser/test_cases/statements/for_in/error_decls_no_separator.am:4:34))

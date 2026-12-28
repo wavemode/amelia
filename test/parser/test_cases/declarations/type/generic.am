@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/type/generic.am
 type A[B] = C
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/type/generic.am
 ModuleNode(
   decls=[
     TypeDeclNode(
@@ -26,4 +30,3 @@ ModuleNode(
     )
   ]
 )
-*/

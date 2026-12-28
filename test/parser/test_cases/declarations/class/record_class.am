@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/class/record_class.am
 record class A (
   a: int = 5,
   b: float,
@@ -6,7 +7,10 @@ record class A (
   fun d() = println("hi")
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/record_class.am
 ModuleNode(
   decls=[
     RecordDeclNode(
@@ -82,4 +86,3 @@ ModuleNode(
     )
   ]
 )
-*/

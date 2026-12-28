@@ -1,10 +1,14 @@
+// @file test/parser/test_cases/declarations/class/open_operator.am
 class A {
   open operator+= (other)
 
   a: int
 }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/class/open_operator.am
 ModuleNode(
   decls=[
     ClassDeclNode(
@@ -46,4 +50,3 @@ ModuleNode(
     )
   ]
 )
-*/

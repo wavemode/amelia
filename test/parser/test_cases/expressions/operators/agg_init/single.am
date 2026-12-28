@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/expressions/operators/agg_init/single.am
 let x = T { .a = 1, .b = 2, }
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/expressions/operators/agg_init/single.am
 ModuleNode(
   decls=[
     LetDeclNode(
@@ -43,4 +47,3 @@ ModuleNode(
     )
   ]
 )
-*/

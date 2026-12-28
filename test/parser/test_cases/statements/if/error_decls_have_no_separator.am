@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/statements/if/error_decls_have_no_separator.am
 let a = {
   if (
     let w = 10; const x = w + 5  x > 10
@@ -8,6 +9,8 @@ let a = {
   }
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Multiple statements on the same line must be separated by a semicolon (at test/parser/test_cases/statements/if/error_decls_have_no_separator.am:3:34)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/statements/if/error_decls_have_no_separator.am
+ERROR(Multiple statements on the same line must be separated by a semicolon (at test/parser/test_cases/statements/if/error_decls_have_no_separator.am:3:34))

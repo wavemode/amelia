@@ -1,3 +1,4 @@
+// @file test/parser/test_cases/declarations/fun/error_capture_kind_with_expr.am
 fun f(
   x : int,
   y : float,
@@ -8,6 +9,8 @@ fun f(
 
 }
 
-/* EXPECTED_OUTPUT:
-ERROR("Invalid capture designator: cannot specify capture kind when using '=' (at test/parser/test_cases/declarations/fun/error_capture_kind_with_expr.am:7:4)")
-*/
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/error_capture_kind_with_expr.am
+ERROR(Invalid capture designator: cannot specify capture kind when using '=' (at test/parser/test_cases/declarations/fun/error_capture_kind_with_expr.am:7:4))

@@ -1,6 +1,10 @@
+// @file test/parser/test_cases/declarations/fun/expression_body.am
 fun f() = 10
 
-/* EXPECTED_OUTPUT:
+
+
+// @expected_output 
+Test Case: test/parser/test_cases/declarations/fun/expression_body.am
 ModuleNode(
   decls=[
     FunctionDeclNode(
@@ -19,4 +23,3 @@ ModuleNode(
     )
   ]
 )
-*/
