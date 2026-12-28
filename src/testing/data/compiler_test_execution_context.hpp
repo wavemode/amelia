@@ -10,7 +10,6 @@ struct CompilerTestExecutionSettings {
   bool verbose = false;
   bool update_test_cases = false;
   Option<String> test_case_filter;
-  Option<FilePath> test_case_base_path;
 };
 
 } // namespace amelia

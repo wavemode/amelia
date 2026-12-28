@@ -1,11 +1,12 @@
 #include "compiler_test_cases.hpp"
 
+#include "source/data/source_location_error.hpp"
 #include "testing/data/compiler_test_case.hpp"
 #include "testing/data/compiler_test_case_file.hpp"
 #include "testing/data/compiler_test_case_outcome.hpp"
 #include "testing/data/compiler_test_execution_context.hpp"
+#include "testing/interface/test_case_runner.hpp"
 #include "util/data/box.hpp"
-#include "util/data/char_iterator.hpp"
 #include "util/data/file_path.hpp"
 #include "util/data/pair.hpp"
 #include "util/data/ref.hpp"
@@ -14,6 +15,7 @@
 #include "util/data/text_utils.hpp"
 #include "util/interface/environment_reader.hpp"
 #include "util/interface/file_loader.hpp"
+#include "util/interface/file_writer.hpp"
 #include "util/interface/filesystem_walker.hpp"
 #include "util/interface/printer.hpp"
 
@@ -21,7 +23,7 @@ namespace amelia {
 
 namespace {
 
-CompilerTestCaseDirectiveKind directive_kind(Text name) {
+CompilerTestCaseDirectiveKind directive_kind_from_name(Text name) {
   if (name == "path") {
     return CompilerTestCaseDirectiveKind::PATH;
   } else if (name == "file") {
@@ -46,7 +48,6 @@ struct DirectiveParserState {
   size_t index;
   Text input;
   Ref<List<CompilerTestCaseDirective>> output;
-  Ref<Option<Text>> expected_output;
   ConstRef<FilePath> path;
   Option<CompilerTestCaseDirective> directive_in_progress;
   Option<size_t> directive_start_index;
@@ -71,12 +72,6 @@ struct DirectiveParserState {
 
   void skip_until_whitespace() {
     while (!at_end() && !TextUtils::is_whitespace(peek())) {
-      advance();
-    }
-  }
-
-  void skip_whitespace() {
-    while (!at_end() && TextUtils::is_whitespace(peek())) {
       advance();
     }
   }
@@ -111,14 +106,9 @@ struct DirectiveParserState {
   void start_new_directive() {
     advance(4); // skip '// @'
 
-    auto kind = directive_kind(parse_directive_name());
-    if (kind == CompilerTestCaseDirectiveKind::EXPECTED_OUTPUT) {
-      parse_expected_output_directive();
-      return;
-    }
-
     auto &current_directive = directive_in_progress.emplace();
-    current_directive.kind = kind;
+    current_directive.kind = directive_kind_from_name(parse_directive_name());
+    ;
     current_directive.header = String(parse_directive_header());
 
     if (!at_end() && peek() == '\n') {
@@ -128,34 +118,9 @@ struct DirectiveParserState {
     directive_start_index = index;
   }
 
-  void parse_expected_output_directive() {
-    if (expected_output->has_value()) {
-      throw_runtime_error("Duplicate @expected_output directive in file");
-    }
-
-    skip_whitespace();
-
-    size_t start_index = index;
-
-    while (true) {
-      if (at_end()) {
-        *expected_output = make_slice(start_index, index);
-        return;
-      }
-
-      if (at_start_of_directive()) {
-        *expected_output = make_slice(start_index, index);
-        start_new_directive();
-        return;
-      }
-
-      advance();
-    }
-  }
-
   void complete_current_directive() {
     if (!directive_in_progress.has_value()) {
-      if (at_end() && output->size() == 0 && !expected_output->has_value()) {
+      if (at_end() && output->size() == 0) {
         // if we reach the end of the file without encountering any directives, we should pretend
         // the entire file is the body of a "FILE" directive, whose header is the fie path
         make_full_file_directive();
@@ -179,17 +144,11 @@ struct DirectiveParserState {
   }
 };
 
-void parse_directives(
-    List<CompilerTestCaseDirective> &output,
-    Option<Text> &expected_output,
-    Text input,
-    const FilePath &path
-) {
+void parse_directives(List<CompilerTestCaseDirective> &output, Text input, const FilePath &path) {
   DirectiveParserState state{
       .index = 0,
       .input = input,
       .output = output,
-      .expected_output = expected_output,
       .path = path,
       .directive_in_progress = {},
       .directive_start_index = {}
@@ -230,7 +189,7 @@ void collect_test_case_fields(
 }
 
 void replace_all_pairs(String &output, ConstSlice<Pair<Text, Text>> pairs) {
-  String temp;
+  String temp{};
   String replace_buf;
 
   for (const auto &pair : pairs) {
@@ -273,10 +232,12 @@ void generate_test_cases(
       saw_case = true;
       auto &new_case = output.emplace_back();
       new_case.should_error = case_directive.kind == CompilerTestCaseDirectiveKind::ERROR_CASE;
+      new_case.name = case_directive.header;
 
       for (const auto &non_case_directive : directives) {
         if (non_case_directive.kind != CompilerTestCaseDirectiveKind::CASE &&
-            non_case_directive.kind != CompilerTestCaseDirectiveKind::ERROR_CASE) {
+            non_case_directive.kind != CompilerTestCaseDirectiveKind::ERROR_CASE &&
+            non_case_directive.kind != CompilerTestCaseDirectiveKind::EXPECTED_OUTPUT) {
           apply_case_directive(
               new_case.directives.emplace_back(), non_case_directive, case_directive
           );
@@ -293,9 +254,8 @@ void generate_test_cases(
 }
 
 void parse_test_cases(CompilerTestCaseFile &output) {
-  List<CompilerTestCaseDirective> directives;
-  parse_directives(directives, output.expected_output, output.text_contents, output.path);
-  generate_test_cases(output.test_cases, directives.data(), output.path);
+  parse_directives(output.directives, output.text_contents, output.path);
+  generate_test_cases(output.test_cases, output.directives.data(), output.path);
 }
 
 void get_verbose_setting(CompilerTestExecutionSettings &output, IEnvironmentReader &env_reader) {
@@ -319,16 +279,6 @@ void get_test_case_filter_setting(
   env_reader.get_env(result, String::from("AMELIA_TEST_CASE_FILTER"));
   if (result.size() > 0) {
     output.test_case_filter = move(result);
-  }
-}
-
-void get_test_case_base_path_setting(
-    CompilerTestExecutionSettings &output, IEnvironmentReader &env_reader
-) {
-  String result;
-  env_reader.get_env(result, String::from("AMELIA_TEST_CASE_BASE_PATH"));
-  if (result.size() > 0) {
-    output.test_case_base_path = FilePath(result.text());
   }
 }
 
@@ -357,6 +307,46 @@ void collect_am_files_in_dir(
   printer.println(" files");
 }
 
+void updated_expected_output(
+    IFileWriter &file_writer, const CompilerTestCaseFile &file, const String &expected_output
+) {
+  String output;
+  for (const auto &directive : file.directives) {
+    output.append("// @");
+    serialize_compiler_test_case_directive_kind(directive.kind).to_string(output);
+    output.append(' ');
+    output.append(directive.header);
+    output.append('\n');
+    if (directive.kind == CompilerTestCaseDirectiveKind::EXPECTED_OUTPUT) {
+      output.append(expected_output);
+    } else {
+      output.append(directive.body);
+    }
+  }
+  file_writer.write_file(file.path, expected_output);
+}
+
+bool test_case_file_should_execute(
+    const FilePath &path, const CompilerTestExecutionSettings &settings
+) {
+  return settings.test_case_filter.has_value() &&
+         TextUtils::contains(String(path), settings.test_case_filter.value());
+}
+
+Option<ConstRef<CompilerTestCaseDirective>> find_expected_output_directive(
+    const CompilerTestCaseFile &file
+) {
+  for (const auto &directive : file.directives) {
+    if (directive.kind == CompilerTestCaseDirectiveKind::EXPECTED_OUTPUT) {
+      return ConstRef(directive);
+    }
+  }
+
+  return {};
+}
+
+} // namespace
+
 void load_test_case_file(
     CompilerTestCaseFile &output, IFileLoader &file_loader, const FilePath &path
 ) {
@@ -365,29 +355,12 @@ void load_test_case_file(
   parse_test_cases(output);
 }
 
-bool is_path_contained_in_directory(const FilePath &path, const FilePath &directory) {
-  if (path.num_parts() < directory.num_parts()) {
-    return false;
-  }
-
-  for (size_t i = 0; i < directory.num_parts(); ++i) {
-    if (path.parts()[i] != directory.parts()[i]) {
-      return false;
-    }
-  }
-
-  return true;
-}
-
-} // namespace
-
 void get_test_execution_settings(
     CompilerTestExecutionSettings &output, IEnvironmentReader &env_reader
 ) {
   get_verbose_setting(output, env_reader);
   get_update_test_cases_setting(output, env_reader);
   get_test_case_filter_setting(output, env_reader);
-  get_test_case_base_path_setting(output, env_reader);
 }
 
 void collect_test_cases(
@@ -400,20 +373,12 @@ void collect_test_cases(
 ) {
   FilePath root_dir_path(root_directory);
   List<FilePath> am_paths;
-  if (settings.test_case_base_path.has_value()) {
-    const auto &test_case_base_path = settings.test_case_base_path.value();
-    if (is_path_contained_in_directory(root_dir_path, test_case_base_path)) {
-      collect_am_files_in_dir(am_paths, filesystem_walker, printer, root_dir_path);
-    } else if (is_path_contained_in_directory(test_case_base_path, root_dir_path)) {
-      collect_am_files_in_dir(am_paths, filesystem_walker, printer, test_case_base_path);
-    } else {
-      return;
-    }
-  } else {
-    collect_am_files_in_dir(am_paths, filesystem_walker, printer, root_dir_path);
-  }
+  collect_am_files_in_dir(am_paths, filesystem_walker, printer, root_dir_path);
 
   for (const auto &path : am_paths) {
+    if (!test_case_file_should_execute(path, settings)) {
+      continue;
+    }
     load_test_case_file(
         *output.emplace_back(Box<CompilerTestCaseFile>::emplace()), file_loader, path
     );
@@ -421,12 +386,84 @@ void collect_test_cases(
 }
 
 CompilerTestExecutionOutcome execute_test_case(
-    ITestCaseRunner &,
-    IFileWriter &,
+    ITestCaseRunner &test_case_runner,
+    IFileWriter &file_writer,
+    IPrinter &printer,
     const CompilerTestExecutionSettings &settings,
     const CompilerTestCaseFile &file
 ) {
-  throw_not_implemented();
+  if (settings.verbose) {
+    printer.print("Executing test case file ");
+    printer.println(String(file.path));
+  }
+
+  String test_output;
+  bool did_error = false;
+  for (const auto &test_case : file.test_cases) {
+    if (settings.verbose) {
+      printer.print("Executing test case ");
+      printer.print(test_case.name);
+      printer.print("... ");
+    }
+
+    test_output.append("Test Case: ");
+    test_output.append(test_case.name);
+    test_output.append('\n');
+    try {
+      test_case_runner.run_test_case(test_output, test_case);
+    } catch (const SourceLocationError &err) {
+      did_error = true;
+
+      if (!test_case.should_error) {
+        String error_message("Test case '");
+        error_message.append(test_case.name);
+        error_message.append("\' in file '");
+        file.path.to_string(error_message);
+        error_message.append("' raised an unexpected error: ");
+        error_message.append(Text::from(err.what()));
+        throw RuntimeError(move(error_message));
+      }
+
+      test_output.append("ERROR(");
+      test_output.append(Text::from(err.what()));
+      test_output.append(')');
+    }
+
+    if (!did_error && test_case.should_error) {
+      String error_message("Test case '");
+      error_message.append(test_case.name);
+      error_message.append("\' in file '");
+      file.path.to_string(error_message);
+      error_message.append("' was expected to raise an error but raised none");
+      throw RuntimeError(move(error_message));
+    }
+
+    printer.println("done");
+  }
+
+  const auto expected_output = find_expected_output_directive(file);
+
+  if (settings.verbose) {
+    printer.print("File ");
+    printer.print(String(file.path));
+  }
+  if (expected_output.has_value() && test_output.text() == expected_output.value()->body.text()) {
+    if (settings.verbose) {
+      printer.println(": SUCCESS");
+    }
+    return {};
+  } else if (settings.update_test_cases) {
+    if (settings.verbose) {
+      printer.println(": UPDATE");
+    }
+    updated_expected_output(file_writer, file, expected_output.value()->body);
+    return {.updated = true};
+  } else {
+    if (settings.verbose) {
+      printer.println(": FAIL");
+    }
+    return {.failed = true};
+  }
 }
 
 } // namespace amelia

@@ -3,9 +3,8 @@
 namespace amelia {
 
 struct CompilerTestExecutionOutcome {
-  bool failed;
-  bool skipped;
-  bool updated;
+  bool failed = false;
+  bool updated = false;
 };
 
 } // namespace amelia

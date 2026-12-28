@@ -9,9 +9,6 @@ Serialize CompilerTestCaseFile::serialize() const {
   result.set_object_name("CompilerTestCaseFile");
 
   result.add_object_field("path", Serialize::quoted(String(path)));
-  if (expected_output.has_value()) {
-    result.add_object_field("expected_output", Serialize::quoted(String(expected_output.value())));
-  }
 
   Serialize test_cases_list;
   for (const auto &test_case : test_cases) {

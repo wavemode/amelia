@@ -8,6 +8,7 @@ Serialize CompilerTestCase::serialize() const {
   Serialize result;
   result.set_object_name("CompilerTestCase");
   result.add_object_field("should_error", Serialize::of(should_error));
+  result.add_object_field("name", Serialize::quoted(name));
 
   Serialize directives_ser;
   for (const auto &directive : directives) {

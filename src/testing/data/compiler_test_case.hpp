@@ -9,6 +9,7 @@ class Serialize;
 
 struct CompilerTestCase {
   bool should_error = false;
+  String name;
   List<CompilerTestCaseDirective> directives;
   Serialize serialize() const;
 };

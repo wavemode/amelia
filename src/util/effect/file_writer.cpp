@@ -1,22 +1,19 @@
-#include <filesystem>
-#include <fstream>
-#include <iostream>
-
 #include "file_writer.hpp"
 
+#include <filesystem>
+#include <fstream>
+
 #include "util/data/abstract_string.hpp"
+#include "util/data/file_path.hpp"
 
 namespace amelia {
 
 namespace {
 
 void write_to_file(
-    const AbstractString &path,
-    const AbstractString &content,
-    bool overwrite,
-    bool create_directories
+    const FilePath &path, const AbstractString &content, bool overwrite, bool create_directories
 ) {
-  std::filesystem::path p(path.c_str());
+  std::filesystem::path p(String(path).c_str());
 
   if (create_directories) {
     std::filesystem::path dir = p.parent_path();
@@ -37,11 +34,11 @@ void write_to_file(
 
 } // namespace
 
-void FileWriter::write_file(const AbstractString &file_path, const AbstractString &contents) {
+void FileWriter::write_file(const FilePath &file_path, const AbstractString &contents) {
   write_to_file(file_path, contents, true, true);
 }
 
-void FileWriter::append_file(const AbstractString &file_path, const AbstractString &contents) {
+void FileWriter::append_file(const FilePath &file_path, const AbstractString &contents) {
   write_to_file(file_path, contents, false, true);
 }
 

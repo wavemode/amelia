@@ -15,6 +15,11 @@ struct CompilerTestCase;
 struct CompilerTestExecutionOutcome;
 struct CompilerTestExecutionSettings;
 class Text;
+struct FilePath;
+
+void load_test_case_file(
+    CompilerTestCaseFile &output, IFileLoader &file_loader, const FilePath &path
+);
 
 void get_test_execution_settings(CompilerTestExecutionSettings &output, IEnvironmentReader &);
 
@@ -30,6 +35,7 @@ void collect_test_cases(
 CompilerTestExecutionOutcome execute_test_case(
     ITestCaseRunner &,
     IFileWriter &,
+    IPrinter &,
     const CompilerTestExecutionSettings &settings,
     const CompilerTestCaseFile &file
 );
