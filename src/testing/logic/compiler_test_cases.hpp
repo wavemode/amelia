@@ -17,6 +17,10 @@ struct CompilerTestExecutionSettings;
 class Text;
 struct FilePath;
 
+bool test_case_file_should_execute(
+    const FilePath &path, const CompilerTestExecutionSettings &settings
+);
+
 void load_test_case_file(
     CompilerTestCaseFile &output, IFileLoader &file_loader, const FilePath &path
 );

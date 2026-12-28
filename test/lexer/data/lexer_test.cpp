@@ -2,30 +2,43 @@
 
 #include <doctest.h>
 
+#include "testing/data/compiler_test_case_file.hpp"
 #include "testing/data/compiler_test_case_outcome.hpp"
 #include "testing/logic/default_setup.hpp"
 #include "testing/logic/executors.hpp"
-#include "util/effect/filesystem_walker.hpp"
-#include "util/data/file_path.hpp"
+#include "util/data/box.hpp"
+#include "util/data/serialize.hpp"
+#include "util/effect/console_printer.hpp"
 
 TEST_SUITE_BEGIN("Lexer");
 
 using namespace amelia;
 
 TEST_CASE("test suite") {
-  List<FilePath> paths;
-  FilesystemWalker().walk(paths, "test/lexer/test_cases");
+  auto files = collect_with_default_setup("test/lexer/test_cases");
 
-  for (const auto &path : paths) {
-    if (path.extension() != ".am") {
-      continue;
-    }
+  size_t num_failed = 0, num_updated = 0;
 
-    String path_str(path);
+  for (const auto &file : files) {
+    String path_str(file->path);
     INFO(std::string(path_str.c_str(), path_str.size()));
-    CHECK(!execute_with_default_setup(path, run_lexer_test_case).failed);
+    auto outcome = execute_with_default_setup(*file, run_lexer_test_case);
+    CHECK(!outcome.failed);
+    if (outcome.failed) {
+      ++num_failed;
+    } else if (outcome.updated) {
+      ++num_updated;
+    }
   }
 
+  ConsolePrinter printer;
+  printer.print("Executed ");
+  printer.print(String(Serialize::of(static_cast<int64_t>(files.size()))));
+  printer.print(" lexer test cases with ");
+  printer.print(String(Serialize::of(static_cast<int64_t>(num_failed))));
+  printer.print(" failures and ");
+  printer.print(String(Serialize::of(static_cast<int64_t>(num_updated))));
+  printer.println(" updates");
 }
 
 TEST_SUITE_END();

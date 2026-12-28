@@ -1,7 +1,7 @@
 #include <doctest.h>
 
-#include "util/data/string.hpp"
 #include "util/data/file_path.hpp"
+#include "util/data/string.hpp"
 #include "util/effect/filesystem_walker.hpp"
 
 TEST_SUITE_BEGIN("FilesystemWalker");

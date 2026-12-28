@@ -284,16 +284,9 @@ void get_test_case_filter_setting(
 }
 
 void collect_am_files_in_dir(
-    List<FilePath> &output,
-    IFilesystemWalker &filesystem_walker,
-    IPrinter &printer,
-    const FilePath &base_path
+    List<FilePath> &output, IFilesystemWalker &filesystem_walker, const FilePath &base_path
 ) {
   auto base_path_str = String(base_path);
-
-  printer.print("Collecting test case files in ");
-  printer.print(base_path_str);
-  printer.print("...");
 
   List<FilePath> paths;
   filesystem_walker.walk(paths, base_path_str);
@@ -302,17 +295,13 @@ void collect_am_files_in_dir(
       output.push_back(move(path));
     }
   }
-
-  printer.print(" found ");
-  printer.print(String(Serialize::of(static_cast<int64_t>(output.size()))));
-  printer.println(" files");
 }
 
 void updated_expected_output(
     IFileWriter &file_writer, const CompilerTestCaseFile &file, const String &expected_output
 ) {
   String output;
-  bool saw_expected_output =false;
+  bool saw_expected_output = false;
   for (const auto &directive : file.directives) {
     output.append("// @");
     serialize_compiler_test_case_directive_kind(directive.kind).to_string(output);
@@ -333,13 +322,6 @@ void updated_expected_output(
   file_writer.write_file(file.path, output);
 }
 
-bool test_case_file_should_execute(
-    const FilePath &path, const CompilerTestExecutionSettings &settings
-) {
-  return !settings.test_case_filter.has_value() ||
-         TextUtils::contains(String(path), settings.test_case_filter.value());
-}
-
 Option<ConstRef<CompilerTestCaseDirective>> find_expected_output_directive(
     const CompilerTestCaseFile &file
 ) {
@@ -353,6 +335,13 @@ Option<ConstRef<CompilerTestCaseDirective>> find_expected_output_directive(
 }
 
 } // namespace
+
+bool test_case_file_should_execute(
+    const FilePath &path, const CompilerTestExecutionSettings &settings
+) {
+  return !settings.test_case_filter.has_value() ||
+         TextUtils::contains(String(path), settings.test_case_filter.value());
+}
 
 void load_test_case_file(
     CompilerTestCaseFile &output, IFileLoader &file_loader, const FilePath &path
@@ -378,9 +367,13 @@ void collect_test_cases(
     const CompilerTestExecutionSettings &settings,
     Text root_directory
 ) {
+  printer.print("Collecting test case files from ");
+  printer.print(root_directory);
+  printer.print(" ... ");
+
   FilePath root_dir_path(root_directory);
   List<FilePath> am_paths;
-  collect_am_files_in_dir(am_paths, filesystem_walker, printer, root_dir_path);
+  collect_am_files_in_dir(am_paths, filesystem_walker, root_dir_path);
 
   for (const auto &path : am_paths) {
     if (!test_case_file_should_execute(path, settings)) {
@@ -390,6 +383,8 @@ void collect_test_cases(
         *output.emplace_back(Box<CompilerTestCaseFile>::emplace()), file_loader, path
     );
   }
+
+  printer.println("done");
 }
 
 CompilerTestExecutionOutcome execute_test_case(
@@ -399,14 +394,6 @@ CompilerTestExecutionOutcome execute_test_case(
     const CompilerTestExecutionSettings &settings,
     const CompilerTestCaseFile &file
 ) {
-  if (!test_case_file_should_execute(file.path, settings)) {
-    if (settings.verbose) {
-      printer.print("Skipped test case file ");
-      printer.println(String(file.path));
-    }
-    return {.skipped = true};
-  }
-
   if (settings.verbose) {
     printer.print("Executing test case file ");
     printer.println(String(file.path));

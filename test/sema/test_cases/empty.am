@@ -1,0 +1,9 @@
+// @file a/b.am
+// @main b
+// @path a
+
+// @expected_output 
+Test Case: test/sema/test_cases/empty.am
+SemaResult(
+  [b]=ModuleType()
+)

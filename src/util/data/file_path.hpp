@@ -39,10 +39,10 @@ struct FilePath {
   bool operator==(const FilePath &other) const;
   bool operator!=(const FilePath &other) const;
 
-  bool operator< (const FilePath &other) const;
-  bool operator<= (const FilePath &other) const;
-  bool operator> (const FilePath &other) const;
-  bool operator>= (const FilePath &other) const;
+  bool operator<(const FilePath &other) const;
+  bool operator<=(const FilePath &other) const;
+  bool operator>(const FilePath &other) const;
+  bool operator>=(const FilePath &other) const;
 
 private:
   List<String> m_parts;
