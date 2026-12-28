@@ -1,18 +1,16 @@
 #pragma once
 
-#include <cstddef>
-
-#include "util/data/text.hpp"
+#include "testing/data/compiler_test_case_directive.hpp"
+#include "util/data/list.hpp"
 
 namespace amelia {
 
-const Text COMPILER_TEST_CASE_EXPECTED_OUTPUT_HEADER = "/* EXPECTED_OUTPUT:\n";
-const Text COMPILER_TEST_CASE_EXPECTED_OUTPUT_FOOTER = "*/";
+class Serialize;
 
 struct CompilerTestCase {
-  Text filename;
-  Text input;
-  Text expected_output;
+  bool should_error = false;
+  List<CompilerTestCaseDirective> directives;
+  Serialize serialize() const;
 };
 
 } // namespace amelia

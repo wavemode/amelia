@@ -12,7 +12,7 @@ void FakeFileLoader::add_file(const FilePath &file_path, String &&content) {
 void FakeFileLoader::load_file(AbstractString &output, const AbstractString &file_path) {
   auto result = try_load_file(output, file_path);
   if (result.has_value()) {
-    throw result.value();
+    throw RuntimeError(result.value());
   }
 }
 

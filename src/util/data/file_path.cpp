@@ -5,6 +5,22 @@
 
 namespace amelia {
 
+namespace {
+
+bool has_extension(ConstSlice<String> parts) {
+  return parts.size() > 0 && TextUtils::contains(parts[parts.size() - 1], ".");
+}
+
+void extract_extension(String &ext, Slice<String> parts) {
+  List<Text> split;
+  TextUtils::split(split, parts[parts.size() - 1], ".", 1);
+  ext.append('.');
+  ext.assign(split[1]);
+  parts[parts.size() - 1].assign(split[0]);
+}
+
+} // namespace
+
 FilePath::FilePath() noexcept : m_absolute(true) {}
 
 FilePath::FilePath(Text path) : m_absolute(false) {
@@ -23,6 +39,10 @@ FilePath::FilePath(Text path) : m_absolute(false) {
     if (part.size() > 0) {
       m_parts.emplace_back(part);
     }
+  }
+
+  if (has_extension(m_parts.data())) {
+    extract_extension(m_extension, m_parts.data());
   }
 }
 
@@ -46,7 +66,7 @@ ConstSlice<String> FilePath::parts() const noexcept { return m_parts.data(); }
 
 size_t FilePath::num_parts() const noexcept { return m_parts.size(); }
 
-Text FilePath::extension() noexcept { return m_extension.text(); }
+Text FilePath::extension() const noexcept { return m_extension.text(); }
 
 void FilePath::set_extension(Text extension) { m_extension.assign(extension); }
 

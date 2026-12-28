@@ -36,7 +36,7 @@ TEST_CASE("test suite") {
       "test/lexer/test_cases"
   );
 
-  CompilerTestExecutionContext execution_context = get_test_execution_context(env_reader);
+  CompilerTestExecutionSettings execution_context = get_test_execution_context(env_reader);
   CompilerTestExecutionOutcome outcome;
   for (const auto &test_case : collection.test_cases) {
     INFO(std::string(test_case.filename.data().ptr(), test_case.filename.data().size()));

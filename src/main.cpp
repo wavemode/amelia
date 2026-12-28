@@ -1,5 +1,5 @@
 #include "bitint/data/bitint_type.hpp"
-#include "testing/data/structured_compiler_test_case.hpp"
+#include "testing/data/compiler_test_case.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/integer.hpp"
 #include "util/data/string.hpp"

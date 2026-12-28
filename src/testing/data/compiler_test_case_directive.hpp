@@ -1,11 +1,12 @@
 #pragma once
 
+#include "testing/data/compiler_test_case_directive_kind.hpp"
 #include "util/data/string.hpp"
 
 namespace amelia {
 
 struct CompilerTestCaseDirective {
-  String name;
+  CompilerTestCaseDirectiveKind kind = CompilerTestCaseDirectiveKind::PATH;
   String header;
   String body;
 };

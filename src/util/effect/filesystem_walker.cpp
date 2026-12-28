@@ -2,12 +2,12 @@
 
 #include "filesystem_walker.hpp"
 
-#include "util/data/string.hpp"
+#include "util/data/file_path.hpp"
 
 namespace amelia {
 
 void FilesystemWalker::walk(
-    List<String> &output, Text root, bool regular_files_only, bool ignore_errors
+    List<FilePath> &output, Text root, bool regular_files_only, bool ignore_errors
 ) {
   std::error_code ec;
   for (std::filesystem::recursive_directory_iterator it(String(root).c_str(), ec), end; it != end;
@@ -24,7 +24,7 @@ void FilesystemWalker::walk(
     if (regular_files_only && !it->is_regular_file()) {
       continue;
     }
-    output.push_back(String::from(it->path().string().c_str()));
+    output.push_back(FilePath(String::from(it->path().string().c_str())));
   }
 }
 

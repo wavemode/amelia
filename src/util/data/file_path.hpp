@@ -28,7 +28,7 @@ struct FilePath {
   ConstSlice<String> parts() const noexcept;
   size_t num_parts() const noexcept;
 
-  Text extension() noexcept;
+  Text extension() const noexcept;
   void set_extension(Text extension);
 
   void clear() noexcept;
