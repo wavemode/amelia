@@ -420,7 +420,7 @@ CompilerTestExecutionOutcome execute_test_case(
       if (!test_case.should_error) {
         String error_message("Test case '");
         error_message.append(test_case.name);
-        error_message.append("\' in file '");
+        error_message.append("' in file '");
         file.path.to_string(error_message);
         error_message.append("' raised an unexpected error: ");
         error_message.append(Text::from(err.what()));
@@ -435,7 +435,7 @@ CompilerTestExecutionOutcome execute_test_case(
     if (!did_error && test_case.should_error) {
       String error_message("Test case '");
       error_message.append(test_case.name);
-      error_message.append("\' in file '");
+      error_message.append("' in file '");
       file.path.to_string(error_message);
       error_message.append("' was expected to raise an error but raised none");
       throw RuntimeError(move(error_message));

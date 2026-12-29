@@ -1,12 +1,11 @@
 #include "main.hpp"
 
+#include "builtin/data/builtin_type.hpp"
 #include "const/logic/main.hpp"
 #include "decl/data/global_var_decl.hpp"
-#include "expr/logic/main.hpp"
-
-#include "builtin/data/builtin_type.hpp"
 #include "decl/data/module_analysis_context.hpp"
 #include "decl/data/scope.hpp"
+#include "expr/logic/main.hpp"
 #include "interp/logic/eval.hpp"
 #include "loader/logic/util.hpp"
 #include "module/data/global_var_item.hpp"
@@ -62,9 +61,7 @@ bool try_infer_global_var_decl_type_from_specifier(SemaContext &ctx, GlobalVarDe
 
 } // namespace
 
-Declaration &lookup_decl(
-    SemaContext &ctx, Scope &scope, const String &name, NodeId identifier_node_id
-) {
+Option<Ref<Declaration>> lookup_decl(SemaContext &ctx, Scope &scope, const String &name) {
   auto found_decl = find_decl(scope, name);
 
   if (found_decl.has_value()) {
@@ -73,8 +70,7 @@ Declaration &lookup_decl(
     return decl;
   }
 
-  // decl not found
-  throw_not_implemented();
+  return {};
 }
 
 bool is_decl_typechecked(const Declaration &decl) {
@@ -94,7 +90,7 @@ void assign_unknown_type_to_decl(Declaration &decl) { *decl.type.value() = make_
 void error_if_unknown_type_assigned(Declaration &decl) {
   if (decl.type.value()->has_value() && is_unknown_type(decl.type.value()->value())) {
     // TODO: proper error message
-    throw_not_implemented();
+    throw_unreachable();
   }
 }
 

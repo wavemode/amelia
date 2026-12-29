@@ -49,6 +49,7 @@ Flex<Type> make_type_for_int_literal(const Integer &value) {
 
 Flex<Expression> build_literal_expr(NodeRef node) {
   auto result = emplace_flex<LiteralExpr>();
+  result->node = node;
 
   switch (node.type()) {
   case NodeType::StringLiteralNode:

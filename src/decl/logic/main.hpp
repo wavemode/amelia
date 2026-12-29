@@ -1,17 +1,13 @@
 #pragma once
 
-#include <cstdint>
-
 namespace amelia {
 
+template <typename> class Option;
+template <typename> class Ref;
 class String;
 struct SemaContext;
 struct Declaration;
 struct Scope;
-struct Type;
-struct NodeRef;
-
-using NodeId = int32_t;
 
 bool is_decl_typechecked(const Declaration &decl);
 
@@ -27,8 +23,6 @@ void infer_decl_type(SemaContext &ctx, Declaration &decl);
 
 void typecheck_decl(SemaContext &ctx, Declaration &decl);
 
-Declaration &lookup_decl(
-    SemaContext &ctx, Scope &scope, const String &name, NodeId identifier_node_id
-);
+Option<Ref<Declaration>> lookup_decl(SemaContext &ctx, Scope &scope, const String &name);
 
 } // namespace amelia

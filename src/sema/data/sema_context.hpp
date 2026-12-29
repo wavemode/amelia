@@ -7,6 +7,7 @@
 
 namespace amelia {
 
+struct Expression;
 struct IFileLoader;
 struct ModuleType;
 
