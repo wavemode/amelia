@@ -20,7 +20,6 @@
 #include "type/logic/main.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/serialize.hpp"
-#include "util/data/utility.hpp"
 
 namespace amelia {
 
@@ -140,20 +139,28 @@ Option<Flex<Expression>> try_coerce(Flex<Expression> expr, Flex<Type> to) {
   return try_coerce(move(expr), expr_type, move(to));
 }
 
-Flex<Expression> require_coerce(
-    Flex<Expression> expr, Flex<Type> target, const Location &error_location
-) {
+Flex<Expression> require_coerce(Flex<Expression> expr, Flex<Type> target) {
   auto result = try_coerce(expr, target);
   if (result.has_value()) {
     return move(result.value());
   }
 
+  const auto &error_location = expr->node.location();
   String error_message("Could not coerce expression of type '");
   expr->type->serialize().to_string(error_message);
   error_message.append("' to expected type '");
   target->serialize().to_string(error_message);
   error_message.append('\'');
   throw TypeError(error_location, move(error_message));
+}
+
+Flex<Expression> build_type_expression(SemaContext &ctx, Scope &scope, NodeRef node) {
+  auto result = build_expression(ctx, scope, node);
+  if (!result->type->is<TypeType>()) {
+    // TODO: error message
+    throw_unreachable();
+  }
+  return result;
 }
 
 Flex<Expression> build_expression(SemaContext &ctx, Scope &scope, NodeRef node) {
@@ -168,45 +175,6 @@ Flex<Expression> build_expression(SemaContext &ctx, Scope &scope, NodeRef node) 
   case NodeType::BuiltinTypeNode:
     return build_builtin_type_expression(node);
   default:
-    throw_not_implemented();
-  }
-}
-
-Flex<Expression> build_type_expression(SemaContext &ctx, Scope &scope, NodeRef node) {
-  auto result = build_expression(ctx, scope, node);
-  if (!result->type->is<TypeType>()) {
-    // TODO: error message
-    throw_unreachable();
-  }
-  return result;
-}
-
-bool decl_has_expression(Declaration &decl) {
-  if (decl.is<GlobalVarDecl>()) {
-    return decl.as<GlobalVarDecl>().expr.has_value();
-  }
-
-  throw_not_implemented();
-}
-
-void build_expression_for_decl(SemaContext &ctx, Declaration &decl, NodeRef expr_node) {
-  if (decl_has_expression(decl)) {
-    return;
-  }
-
-  if (decl.is<GlobalVarDecl>()) {
-    auto &global_var_decl = decl.as<GlobalVarDecl>();
-    if (global_var_decl.expr.has_value()) {
-      return;
-    }
-    auto result = build_expression(ctx, global_var_decl.ctx.value()->root_scope, expr_node);
-    if (global_var_decl.var.value()->type.has_value()) {
-      result = require_coerce(
-          move(result), global_var_decl.var.value()->type.value(), expr_node.location()
-      );
-    }
-    global_var_decl.expr = move(result);
-  } else {
     throw_not_implemented();
   }
 }

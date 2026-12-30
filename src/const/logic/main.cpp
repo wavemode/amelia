@@ -1,6 +1,5 @@
 #include "main.hpp"
 
-#include "builtin/data/builtin_type.hpp"
 #include "builtin/logic/main.hpp"
 #include "const/data/const_coerce_expr.hpp"
 #include "const/data/constant_type.hpp"
@@ -9,26 +8,11 @@
 #include "interp/data/integer_value.hpp"
 #include "interp/logic/eval.hpp"
 #include "type/logic/main.hpp"
-#include "util/data/char_iterator.hpp"
 #include "util/data/flex.hpp"
 
 namespace amelia {
 
 Flex<Type> remove_const_type(const ConstantType &type) { return type.type; }
-
-void remove_const_type_from_decl(Declaration &decl) {
-  Option<Flex<Type>> &type_opt = decl.type.value();
-  if (!type_opt.has_value()) {
-    return;
-  }
-
-  Flex<Type> &type = type_opt.value();
-  if (!type->is<ConstantType>()) {
-    return;
-  }
-
-  type = remove_const_type(type->as<ConstantType>());
-}
 
 bool unify_const_type(Type &from, Type &to) {
   auto &from_const_type = from.as<ConstantType>();

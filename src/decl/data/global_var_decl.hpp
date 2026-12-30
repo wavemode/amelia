@@ -12,7 +12,6 @@ struct GlobalVarDecl : Declaration {
   Option<Ref<GlobalVarItem>> var;
   Option<Ref<ModuleAnalysisContext>> ctx;
   Option<NodeRef> type_specifier;
-  Option<Flex<Expression>> expr;
 };
 
 } // namespace amelia

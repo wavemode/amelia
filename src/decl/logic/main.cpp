@@ -1,6 +1,7 @@
 #include "main.hpp"
 
 #include "builtin/data/builtin_type.hpp"
+#include "const/data/constant_type.hpp"
 #include "const/logic/main.hpp"
 #include "decl/data/global_var_decl.hpp"
 #include "decl/data/module_analysis_context.hpp"
@@ -16,8 +17,50 @@ namespace amelia {
 
 namespace {
 
-void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &decl) {
-  auto node = unwrap_decl(decl.node);
+bool try_infer_global_var_decl_type_from_specifier(SemaContext &ctx, GlobalVarDecl &decl) {
+  if (!decl.type_specifier.has_value()) {
+    return false;
+  }
+
+  auto type_expr =
+      build_type_expression(ctx, decl.ctx.value()->root_scope, decl.type_specifier.value());
+  decl.var.value()->type = type_expr->type->as<TypeType>().type;
+  return true;
+}
+
+void error_if_unknown_type_assigned(Declaration &decl) {
+  if (decl.type.value()->has_value() && is_unknown_type(decl.type.value()->value())) {
+    // TODO: proper error message
+    throw_unreachable();
+  }
+}
+
+void assign_unknown_type_to_decl(Declaration &decl) {
+  set_inferred_decl_type(decl, make_unknown_type());
+}
+
+void assign_unknown_value(Declaration &decl) { set_decl_value(decl, make_unknown_value()); }
+
+Flex<Expression> build_expr_for_decl(
+    SemaContext &ctx, Scope &scope, Declaration &decl, NodeRef expr_node
+) {
+  auto expr = build_expression(ctx, scope, expr_node);
+  if (is_decl_type_inferred(decl)) {
+    expr = require_coerce(move(expr), get_inferred_decl_type(decl).value());
+  }
+  set_inferred_decl_type(decl, expr->type);
+  return expr;
+}
+
+void evaluate_expr_for_decl(
+    SemaContext &ctx, Scope &scope, Declaration &decl, Flex<Expression> expr
+) {
+  assign_unknown_value(decl);
+  set_decl_value(decl, evaluate_expression(ctx, scope, move(expr)));
+}
+
+void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &global_var_decl) {
+  auto node = unwrap_decl(global_var_decl.node);
 
   if (node.is<LetDeclNode>()) {
     const auto &let_decl_node = node.as<LetDeclNode>();
@@ -26,9 +69,17 @@ void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &decl) {
     }
 
     const auto init = node.get(let_decl_node.inits[0]);
-    build_expression_for_decl(ctx, decl, node.get(init.as<InitializerNode>().expr.value()));
-    remove_const_type_from_decl(decl);
-    evaluate_expr_for_decl(ctx, decl);
+
+    // TODO: other kinds of initializers
+    auto init_expr_node = init.get(init.as<InitializerNode>().expr.value());
+
+    auto expr = build_expr_for_decl(
+        ctx, global_var_decl.ctx.value()->root_scope, global_var_decl, init_expr_node
+    );
+    remove_const_type_from_decl(global_var_decl);
+    evaluate_expr_for_decl(
+        ctx, global_var_decl.ctx.value()->root_scope, global_var_decl, move(expr)
+    );
   } else {
     throw_not_implemented();
   }
@@ -48,18 +99,43 @@ Option<Ref<Declaration>> find_decl(Scope &scope, const String &name) {
   throw_not_implemented();
 }
 
-bool try_infer_global_var_decl_type_from_specifier(SemaContext &ctx, GlobalVarDecl &decl) {
-  if (!decl.type_specifier.has_value()) {
-    return false;
+} // namespace
+
+bool try_infer_decl_type_from_specifier(SemaContext &ctx, Declaration &decl) {
+  if (is_decl_type_inferred(decl)) {
+    return true;
   }
 
-  auto type_expr =
-      build_type_expression(ctx, decl.ctx.value()->root_scope, decl.type_specifier.value());
-  decl.var.value()->type = type_expr->type->as<TypeType>().type;
-  return true;
+  if (decl.is<GlobalVarDecl>()) {
+    return try_infer_global_var_decl_type_from_specifier(ctx, decl.as<GlobalVarDecl>());
+  }
+
+  throw_not_implemented();
 }
 
-} // namespace
+void remove_const_type_from_decl(Declaration &decl) {
+  auto inferred_type = get_inferred_decl_type(decl);
+  if (!inferred_type.has_value()) {
+    // TODO: error message
+    throw_unreachable();
+  }
+
+  auto type = inferred_type.value();
+  if (!type->is<ConstantType>()) {
+    return;
+  }
+
+  set_inferred_decl_type(decl, remove_const_type(type->as<ConstantType>()));
+}
+
+void set_inferred_decl_type(Declaration &decl, Flex<Type> type) {
+  if (decl.is<GlobalVarDecl>()) {
+    auto &global_var_decl = decl.as<GlobalVarDecl>();
+    *global_var_decl.type.value() = type;
+  } else {
+    throw_not_implemented();
+  }
+}
 
 Option<Ref<Declaration>> lookup_decl(SemaContext &ctx, Scope &scope, const String &name) {
   auto found_decl = find_decl(scope, name);
@@ -81,29 +157,11 @@ bool is_decl_typechecked(const Declaration &decl) {
   throw_not_implemented();
 }
 
-bool is_decl_type_inferred(const Declaration &decl) {
-  return decl.type.value()->has_value() && !is_unknown_type(decl.type.value()->value());
-}
+Option<Flex<Type>> get_inferred_decl_type(Declaration &decl) { return *decl.type.value(); }
 
-void assign_unknown_type_to_decl(Declaration &decl) { *decl.type.value() = make_unknown_type(); }
-
-void error_if_unknown_type_assigned(Declaration &decl) {
-  if (decl.type.value()->has_value() && is_unknown_type(decl.type.value()->value())) {
-    // TODO: proper error message
-    throw_unreachable();
-  }
-}
-
-bool try_infer_decl_type_from_specifier(SemaContext &ctx, Declaration &decl) {
-  if (is_decl_type_inferred(decl)) {
-    return true;
-  }
-
-  if (decl.is<GlobalVarDecl>()) {
-    return try_infer_global_var_decl_type_from_specifier(ctx, decl.as<GlobalVarDecl>());
-  }
-
-  throw_not_implemented();
+bool is_decl_type_inferred(Declaration &decl) {
+  auto inferred_type = get_inferred_decl_type(decl);
+  return inferred_type.has_value() && !is_unknown_type(inferred_type.value());
 }
 
 void infer_decl_type(SemaContext &ctx, Declaration &decl) {
@@ -124,11 +182,35 @@ void typecheck_decl(SemaContext &ctx, Declaration &decl) {
     return;
   }
 
-  assign_unknown_type_to_decl(decl);
-  try_infer_decl_type_from_specifier(ctx, decl);
+  if (!is_decl_type_inferred(decl)) {
+    assign_unknown_type_to_decl(decl);
+    try_infer_decl_type_from_specifier(ctx, decl);
+  }
 
   if (decl.is<GlobalVarDecl>()) {
     typecheck_top_level_decl(ctx, decl.as<GlobalVarDecl>());
+  } else {
+    throw_not_implemented();
+  }
+}
+
+Option<Flex<Value>> get_decl_value(Declaration &decl) {
+  if (decl.is<GlobalVarDecl>()) {
+    auto &val = decl.as<GlobalVarDecl>().var.value()->value;
+    if (val.has_value()) {
+      return val.value();
+    }
+    return {};
+  }
+
+  throw_not_implemented();
+}
+
+bool decl_has_value(Declaration &decl) { return get_decl_value(decl).has_value(); }
+
+void set_decl_value(Declaration &decl, Flex<Value> value) {
+  if (decl.is<GlobalVarDecl>()) {
+    decl.as<GlobalVarDecl>().var.value()->value = move(value);
   } else {
     throw_not_implemented();
   }

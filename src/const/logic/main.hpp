@@ -11,8 +11,6 @@ struct Declaration;
 
 Flex<Type> remove_const_type(const ConstantType &type);
 
-void remove_const_type_from_decl(Declaration &decl);
-
 bool unify_const_type(Type &from, Type &to);
 
 Flex<Expression> make_const_coerce_expr(Flex<Expression> expr, Flex<Type> to);

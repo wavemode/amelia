@@ -10,7 +10,7 @@
 namespace amelia {
 
 bool unify_types(Type &from, Type &to) {
-  if (is_never_type(from)) {
+  if (is_never_type(from) || is_unknown_type(to)) {
     return true;
   }
 

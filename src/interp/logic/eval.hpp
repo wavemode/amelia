@@ -16,8 +16,6 @@ Flex<TypeValue> evaluate_type_expression(SemaContext &ctx, Scope &scope, const E
 
 bool decl_has_value(Declaration &decl);
 
-void evaluate_expr_for_decl(SemaContext &ctx, Declaration &decl);
-
 bool values_equal(const Value &a, const Value &b);
 
 } // namespace amelia
