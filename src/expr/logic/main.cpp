@@ -6,102 +6,24 @@
 #include "const/data/constant_type.hpp"
 #include "const/logic/main.hpp"
 #include "decl/data/declaration.hpp"
-#include "decl/data/global_var_decl.hpp"
 #include "decl/data/module_analysis_context.hpp"
 #include "decl/logic/main.hpp"
 #include "expr/data/identifier_expr.hpp"
+#include "expr/logic/operators.hpp"
+#include "expr/logic/types.hpp"
 #include "literal/logic/build.hpp"
 #include "loader/data/node_ref.hpp"
-#include "module/data/global_var_item.hpp"
 #include "parser/data/node_type.hpp"
+#include "sema/data/sema_context.hpp"
 #include "sema/data/type_error.hpp"
-#include "type/data/builtin_type_expr.hpp"
 #include "type/data/type_type.hpp"
 #include "type/logic/main.hpp"
-
-#include "operators.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/serialize.hpp"
 
 namespace amelia {
 
 namespace {
-
-Flex<Expression> build_builtin_type_expression(NodeRef node) {
-  Flex<Type> type = Flex<Type>::invalid();
-  switch (node.as<BuiltinTypeNode>().kind) {
-  case BuiltinKind::Byte:
-    type = make_byte_type();
-    break;
-  case BuiltinKind::UByte:
-    type = make_ubyte_type();
-    break;
-  case BuiltinKind::Short:
-    type = make_short_type();
-    break;
-  case BuiltinKind::UShort:
-    type = make_ushort_type();
-    break;
-  case BuiltinKind::Int:
-    type = make_int_type();
-    break;
-  case BuiltinKind::UInt:
-    type = make_uint_type();
-    break;
-  case BuiltinKind::Long:
-    type = make_long_type();
-    break;
-  case BuiltinKind::ULong:
-    type = make_ulong_type();
-    break;
-  case BuiltinKind::USize:
-    type = make_usize_type();
-    break;
-  case BuiltinKind::Float:
-    type = make_float_type();
-    break;
-  case BuiltinKind::Double:
-    type = make_double_type();
-    break;
-  case BuiltinKind::Bool:
-    type = make_bool_type();
-    break;
-  case BuiltinKind::Char:
-    type = make_char_type();
-    break;
-  case BuiltinKind::Str:
-    type = make_str_type();
-    break;
-  case BuiltinKind::Null:
-    type = make_null_type();
-    break;
-  case BuiltinKind::Never:
-    type = make_never_type();
-    break;
-  case BuiltinKind::Unknown:
-    type = make_unknown_type();
-    break;
-  case BuiltinKind::BitintCtor:
-    type = make_bitintctor_type();
-    break;
-  case BuiltinKind::UBitintCtor:
-    type = make_ubitintctor_type();
-    break;
-  case BuiltinKind::ConstCtor:
-    type = make_constctor_type();
-    break;
-  case BuiltinKind::TypeCtor:
-    type = make_typector_type();
-    break;
-  default:
-    throw_unreachable();
-  }
-
-  auto result = emplace_flex<BuiltinTypeExpr>();
-  result->type = make_type_type(move(type));
-  result->node = node;
-  return result;
-}
 
 Flex<Expression> build_identifier_expression(SemaContext &ctx, Scope &scope, NodeRef node) {
   String name(node);
@@ -116,6 +38,10 @@ Flex<Expression> build_identifier_expression(SemaContext &ctx, Scope &scope, Nod
   result->name = move(name);
   result->node = node;
   return result;
+}
+
+Flex<Expression> build_as_expr(SemaContext &ctx, Scope &scope, NodeRef node) {
+  throw_not_implemented();
 }
 
 } // namespace
