@@ -7,19 +7,14 @@ namespace amelia {
 
 namespace {
 
-Flex<IntegerValue> apply_unary_op_to_integer_value(
-    const IntegerValue &value, UnaryOperatorKind kind
-) {
-  Flex<IntegerValue> result = Flex<IntegerValue>::invalid();
-
+Flex<Value> apply_unary_op_to_integer_value(const IntegerValue &value, UnaryOperatorKind kind) {
   switch (kind) {
   case UnaryOperatorKind::Negate:
-    result = emplace_flex<IntegerValue>(-value.num);
+    return emplace_flex<IntegerValue>(-value.num);
+    break;
   default:
     throw_unreachable();
   }
-
-  return result;
 }
 
 } // namespace

@@ -6,6 +6,7 @@
 #include "builtin/data/builtin_type.hpp"
 #include "const/data/constant_type.hpp"
 #include "interp/data/integer_value.hpp"
+#include "interp/logic/util.hpp"
 #include "literal/data/literal_expr.hpp"
 #include "loader/data/node_ref.hpp"
 #include "util/data/flex.hpp"
@@ -55,8 +56,11 @@ Flex<Expression> build_literal_expr(NodeRef node) {
   case NodeType::StringLiteralNode:
     throw_not_implemented();
   case NodeType::NumberLiteralNode: {
-    auto value_ptr = emplace_flex<IntegerValue>(Integer(node.as<NumberLiteralNode>().contents));
-    result->type = make_constant_type(make_type_for_int_literal(value_ptr->num), move(value_ptr));
+    auto int_value = Integer(node.as<NumberLiteralNode>().contents);
+    auto int_type = make_type_for_int_literal(int_value);
+    result->type = make_constant_type(
+        value_with_type(emplace_flex<IntegerValue>(move(int_value)), move(int_type))
+    );
     break;
   }
   case NodeType::CharLiteralNode:

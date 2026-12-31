@@ -8,6 +8,7 @@
 #include "decl/data/scope.hpp"
 #include "expr/logic/main.hpp"
 #include "interp/logic/eval.hpp"
+#include "interp/logic/util.hpp"
 #include "loader/logic/util.hpp"
 #include "module/data/global_var_item.hpp"
 #include "parser/data/node_type_list.hpp"
@@ -103,7 +104,7 @@ void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &decl) {
 
     auto expr = build_expr_for_decl(ctx, scope, decl, init_expr_node);
     evaluate_expr_for_decl(ctx, scope, decl, expr);
-    set_inferred_decl_type(decl, make_constant_type(expr->type, get_decl_value(decl).value()));
+    set_inferred_decl_type(decl, make_constant_type(get_decl_value(decl).value()));
   } else {
     throw_not_implemented();
   }

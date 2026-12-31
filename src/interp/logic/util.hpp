@@ -3,9 +3,15 @@
 namespace amelia {
 
 template <typename T> class Flex;
-struct IntegerValue;
+struct Value;
 struct Type;
 
-Integer overflow_integer_into_type_range(Integer value, const Type &type);
+void normalize_value(Value &value);
+
+Flex<Value> value_with_type(Flex<Value> value, Flex<Type> type);
+
+Flex<Value> make_unknown_value();
+
+bool is_unknown_value(const Value &value);
 
 } // namespace amelia

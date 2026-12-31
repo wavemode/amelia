@@ -10,13 +10,15 @@
 #include "interp/logic/eval.hpp"
 #include "interp/logic/operators.hpp"
 #include "type/logic/main.hpp"
+
+#include "interp/logic/util.hpp"
 #include "util/data/flex.hpp"
 
 namespace amelia {
 
 Flex<Type> remove_const_type(Flex<Type> type) {
   if (type->is<ConstantType>()) {
-    return type->as<ConstantType>().type;
+    return type->as<ConstantType>().value->type;
   }
   return type;
 }
@@ -26,7 +28,7 @@ bool unify_const_type(Type &from, Type &to) {
   if (to.is<ConstantType>()) {
     return values_equal(from_const_type.value, to.as<ConstantType>().value);
   }
-  auto result = unify_types(from_const_type.type, to);
+  auto result = unify_types(from_const_type.value->type, to);
   return result;
 }
 
@@ -50,17 +52,17 @@ Option<Flex<Expression>> try_coerce_const_type(
     }
   }
 
-  return try_coerce(move(expr), from.type, move(to));
+  return try_coerce(move(expr), from.value->type, move(to));
 }
 
 Option<Flex<Type>> apply_unary_op_to_const(Flex<Type> type, UnaryOperatorKind op_kind) {
   const auto &const_type = type->as<ConstantType>();
-  auto result_type = apply_unary_op(const_type.type, op_kind);
+  auto result_type = apply_unary_op(const_type.value->type, op_kind);
   if (!result_type.has_value()) {
     return {};
   }
   return make_constant_type(
-      move(result_type.value()), apply_unary_op_to_value(const_type.value, op_kind)
+      value_with_type(apply_unary_op_to_value(const_type.value, op_kind), move(result_type.value()))
   );
 }
 

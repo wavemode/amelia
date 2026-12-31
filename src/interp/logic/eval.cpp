@@ -7,8 +7,9 @@
 #include "expr/data/identifier_expr.hpp"
 #include "expr/data/unary_op_expr.hpp"
 #include "interp/data/value.hpp"
+#include "interp/logic/operators.hpp"
+#include "interp/logic/util.hpp"
 #include "literal/data/literal_expr.hpp"
-#include "operators.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/option.hpp"
 #include "util/data/ref.hpp"
@@ -28,21 +29,26 @@ Flex<Value> eval_identifier_expression(SemaContext &ctx, Scope &scope, const Ide
   typecheck_decl(ctx, decl);
   auto value = get_decl_value(decl);
 
-  if (!value.has_value() || is_unknown_value(value.value())) {
+  if (!value.has_value()) {
     // TODO: error message
     throw_unreachable();
   }
 
-  return value.value();
+  auto &result = value.value();
+
+  if (is_unknown_value(result)) {
+    // TODO: error message
+    throw_unreachable();
+  }
+
+  return result;
 }
 
 Flex<Value> eval_literal_expression(const LiteralExpr &expr) {
   return expr.type->as<ConstantType>().value;
 }
 
-} // namespace
-
-Flex<Value> evaluate_expression(SemaContext &ctx, Scope &scope, const Expression &expr) {
+Flex<Value> raw_evaluate_expression(SemaContext &ctx, Scope &scope, const Expression &expr) {
   if (expr.is<LiteralExpr>()) {
     return eval_literal_expression(expr.as<LiteralExpr>());
   } else if (expr.is<IdentifierExpr>()) {
@@ -52,13 +58,19 @@ Flex<Value> evaluate_expression(SemaContext &ctx, Scope &scope, const Expression
   } else if (expr.is<ConstCoerceExpr>()) {
     return expr.as<ConstCoerceExpr>().expr->type->as<ConstantType>().value;
   } else if (expr.is<UnaryOperatorExpr>()) {
-    const auto &unary_op_expr = expr.as<UnaryOperatorExpr>();
+    auto &unary_op_expr = expr.as<UnaryOperatorExpr>();
     return apply_unary_op_to_value(
-        unary_op_expr.type, evaluate_expression(ctx, scope, unary_op_expr.expr), unary_op_expr.kind
+        evaluate_expression(ctx, scope, unary_op_expr.expr), unary_op_expr.kind
     );
+  } else {
+    throw_not_implemented();
   }
+}
 
-  throw_not_implemented();
+} // namespace
+
+Flex<Value> evaluate_expression(SemaContext &ctx, Scope &scope, const Expression &expr) {
+  return value_with_type(raw_evaluate_expression(ctx, scope, expr), expr.type);
 }
 
 bool values_equal(const Value &a, const Value &b) { throw_not_implemented(); }

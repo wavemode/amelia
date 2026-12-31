@@ -17,61 +17,82 @@ using namespace amelia;
 
 namespace {
 
-Integer get_min_value_of_bitint_type(uint32_t bits) {
-  Integer result = 1;
-  while (bits > 1) {
-    result *= 2;
-    --bits;
+Integer flow_into_range(const Integer &value, const Integer &min_value, const Integer &max_value) {
+  Integer result = value;
+
+  if (result > max_value) {
+    result -= max_value;
+    result %= (max_value - min_value + 1);
+    --result;
+    result += min_value;
+  } else if (result < min_value) {
+    result -= min_value;
+    result.negate();
+    result %= (max_value - min_value + 1);
+    --result;
+    result -= max_value;
+    result.negate();
   }
-  result.negate();
+
   return result;
-}
-
-Flex<Type> make_bitint_type(const Integer &value) {
-  Integer working_value = value.abs() - (value < 0 ? 1 : 0);
-  uint32_t bits_needed = 1;
-  while (working_value != 0) {
-    working_value >>= 1;
-    bits_needed++;
-  }
-
-  uint32_t power_of_2_bits_needed = 1;
-  while (power_of_2_bits_needed < bits_needed) {
-    power_of_2_bits_needed *= 2;
-  }
-
-  auto type = emplace_flex<BitintType>();
-  type->bits = power_of_2_bits_needed;
-  type->is_signed = true;
-  return type;
 }
 
 } // namespace
 
+constexpr auto x1 = static_cast<int16_t>(-123456789);
+constexpr auto int16range = INT16_MAX - INT16_MIN + 1;
+constexpr auto x3 = INT16_MAX - (((-(-123456789 - INT16_MIN)) % int16range) - 1);
+
 int main() {
-  CompilerTestExecutionSettings settings;
-  EnvironmentReader environment_reader;
-  get_test_execution_settings(settings, environment_reader);
 
   ConsolePrinter console_printer;
-  FilesystemWalker filesystem_walker;
-  FileLoader file_loader;
-  List<Box<CompilerTestCaseFile>> test_case_files;
-  collect_test_cases(
-      test_case_files,
-      filesystem_walker,
-      file_loader,
-      console_printer,
-      settings,
-      "test/sema/test_cases"
-  );
+  console_printer.print("123456789 as int16: ");
+  console_printer.formatln(static_cast<int16_t>(123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(123456789, INT16_MIN, INT16_MAX));
+  console_printer.print("\n");
 
-  Serialize ser;
-  for (const auto &file : test_case_files) {
-    ser.add_list_item(file->serialize());
-  }
+  console_printer.print("123456789 as uint16: ");
+  console_printer.formatln(static_cast<uint16_t>(123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(123456789, 0, UINT16_MAX));
+  console_printer.print("\n");
 
-  console_printer.println(String(ser));
+  console_printer.print("123456789 as int8: ");
+  console_printer.formatln(static_cast<int8_t>(123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(123456789, INT8_MIN, INT8_MAX));
+  console_printer.print("\n");
+
+  console_printer.print("123456789 as uint8: ");
+  console_printer.formatln(static_cast<uint8_t>(123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(123456789, 0, UINT8_MAX));
+  console_printer.print("\n");
+
+  console_printer.print("-123456789 as int16: ");
+  console_printer.formatln(static_cast<int16_t>(-123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(-123456789, INT16_MIN, INT16_MAX));
+  console_printer.print("\n");
+
+  console_printer.print("-123456789 as uint16: ");
+  console_printer.formatln(static_cast<uint16_t>(-123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(-123456789, 0, UINT16_MAX));
+  console_printer.print("\n");
+
+  console_printer.print("-123456789 as int8: ");
+  console_printer.formatln(static_cast<int8_t>(-123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(-123456789, INT8_MIN, INT8_MAX));
+  console_printer.print("\n");
+
+  console_printer.print("-123456789 as uint8: ");
+  console_printer.formatln(static_cast<uint8_t>(-123456789));
+  console_printer.print("our version: ");
+  console_printer.formatln(flow_into_range(-123456789, 0, UINT8_MAX));
+  console_printer.print("\n");
 
   return 0;
 }

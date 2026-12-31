@@ -22,10 +22,28 @@ x_type: int
 x_value: 127
 y_type: byte
 
-// @case type too large but constexpr
+// @case type too large but constexpr max
 x_kind: constexpr
 x_type: int
 x_value: 127
+y_type: byte
+
+// @case type too large but constexpr min
+x_kind: constexpr
+x_type: int
+x_value: -128
+y_type: byte
+
+// @error_case constexpr value too low
+x_kind: constexpr
+x_type: int
+x_value: -129
+y_type: byte
+
+// @error_case constexpr value too high
+x_kind: constexpr
+x_type: int
+x_value: 128
 y_type: byte
 
 // @expected_output 
@@ -64,7 +82,7 @@ SemaResult(
 Test Case: type too large
 ERROR(Could not coerce expression of type 'int' to expected type 'byte' (at a/b.am:2:16))
 
-Test Case: type too large but constexpr
+Test Case: type too large but constexpr max
 SemaResult(
   [b]=ModuleType(
     [y]=GlobalVarItem(
@@ -79,3 +97,25 @@ SemaResult(
     )
   )
 )
+
+Test Case: type too large but constexpr min
+SemaResult(
+  [b]=ModuleType(
+    [y]=GlobalVarItem(
+      kind=Let,
+      type=byte,
+      value=-128
+    ),
+    [x]=GlobalVarItem(
+      kind=Constexpr,
+      type=Const[-128],
+      value=-128
+    )
+  )
+)
+
+Test Case: constexpr value too low
+ERROR(Could not coerce expression of type 'Const[-129]' to expected type 'byte' (at a/b.am:2:16))
+
+Test Case: constexpr value too high
+ERROR(Could not coerce expression of type 'Const[128]' to expected type 'byte' (at a/b.am:2:16))

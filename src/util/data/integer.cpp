@@ -299,7 +299,7 @@ void Integer::to_hex_string(AbstractString &output) const {
   }
 }
 
-void Integer::negate() { *this = -*this; }
+void Integer::negate() { static_cast<cpp_int *>(m_value)->operator*=(-1); }
 
 Integer Integer::abs() const {
   if (*this < 0) {
@@ -455,7 +455,10 @@ Integer &Integer::operator/=(const Integer &other) {
   return *this;
 }
 
-Integer &Integer::operator++() { return *this += 1; }
+Integer &Integer::operator++() {
+  static_cast<cpp_int *>(m_value)->operator++();
+  return *this;
+}
 
 Integer Integer::operator++(int) {
   Integer result = *this;
@@ -463,11 +466,14 @@ Integer Integer::operator++(int) {
   return result;
 }
 
-Integer &Integer::operator--() { return *this -= 1; }
+Integer &Integer::operator--() {
+  static_cast<cpp_int *>(m_value)->operator--();
+  return *this;
+}
 
 Integer Integer::operator--(int) {
   Integer result = *this;
-  *this -= 1;
+  --*this;
   return result;
 }
 
