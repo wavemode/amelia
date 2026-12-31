@@ -98,6 +98,24 @@ bool unify_bitint(const BitintType &from, const Type &to) {
   return false;
 }
 
+bool type_supports_negation(const Type &type) {
+  if (type.is<BitintType>()) {
+    return type.as<BitintType>().is_signed;
+  }
+
+  switch (type.as<BuiltinType>().kind) {
+  case BuiltinKind::Byte:
+  case BuiltinKind::Short:
+  case BuiltinKind::Int:
+  case BuiltinKind::Long:
+  case BuiltinKind::Float:
+  case BuiltinKind::Double:
+    return true;
+  default:
+    return false;
+  }
+}
+
 } // namespace
 
 Flex<Expression> make_builtin_coerce_expr(Flex<Expression> expr, Flex<Type> to) {
@@ -239,6 +257,15 @@ Option<Flex<Expression>> try_coerce_builtin(
   }
 
   return {};
+}
+
+bool can_apply_unary_op_to_builtin(const Type &operand, UnaryOperatorKind op_kind) {
+  switch (op_kind) {
+  case UnaryOperatorKind::Negate:
+    return type_supports_negation(operand);
+  }
+
+  return false;
 }
 
 } // namespace amelia

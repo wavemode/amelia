@@ -5,8 +5,10 @@
 #include "const/data/constant_type.hpp"
 #include "decl/data/declaration.hpp"
 #include "expr/logic/main.hpp"
+#include "expr/logic/operators.hpp"
 #include "interp/data/integer_value.hpp"
 #include "interp/logic/eval.hpp"
+#include "interp/logic/operators.hpp"
 #include "type/logic/main.hpp"
 #include "util/data/flex.hpp"
 
@@ -49,6 +51,17 @@ Option<Flex<Expression>> try_coerce_const_type(
   }
 
   return try_coerce(move(expr), from.type, move(to));
+}
+
+Option<Flex<Type>> apply_unary_op_to_const(Flex<Type> type, UnaryOperatorKind op_kind) {
+  const auto &const_type = type->as<ConstantType>();
+  auto result_type = apply_unary_op(const_type.type, op_kind);
+  if (!result_type.has_value()) {
+    return {};
+  }
+  return make_constant_type(
+      move(result_type.value()), apply_unary_op_to_value(const_type.value, op_kind)
+  );
 }
 
 } // namespace amelia

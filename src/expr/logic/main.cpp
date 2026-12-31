@@ -18,6 +18,8 @@
 #include "type/data/builtin_type_expr.hpp"
 #include "type/data/type_type.hpp"
 #include "type/logic/main.hpp"
+
+#include "operators.hpp"
 #include "util/data/flex.hpp"
 #include "util/data/serialize.hpp"
 
@@ -174,6 +176,8 @@ Flex<Expression> build_expression(SemaContext &ctx, Scope &scope, NodeRef node) 
     return build_identifier_expression(ctx, scope, node);
   case NodeType::BuiltinTypeNode:
     return build_builtin_type_expression(node);
+  case NodeType::NegateExprNode:
+    return build_unary_op_expression(ctx, scope, node);
   default:
     throw_not_implemented();
   }

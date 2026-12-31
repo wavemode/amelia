@@ -1,5 +1,7 @@
 #pragma once
 
+#include "expr/data/unary_op_kind.hpp"
+
 namespace amelia {
 
 template <typename T> class Option;
@@ -18,5 +20,7 @@ Flex<Expression> make_const_coerce_expr(Flex<Expression> expr, Flex<Type> to);
 Option<Flex<Expression>> try_coerce_const_type(
     Flex<Expression> expr, ConstantType &from, Flex<Type> to
 );
+
+Option<Flex<Type>> apply_unary_op_to_const(Flex<Type> type, UnaryOperatorKind op_kind);
 
 } // namespace amelia
