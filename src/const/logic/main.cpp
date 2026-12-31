@@ -12,7 +12,12 @@
 
 namespace amelia {
 
-Flex<Type> remove_const_type(const ConstantType &type) { return type.type; }
+Flex<Type> remove_const_type(Flex<Type> type) {
+  if (type->is<ConstantType>()) {
+    return type->as<ConstantType>().type;
+  }
+  return type;
+}
 
 bool unify_const_type(Type &from, Type &to) {
   auto &from_const_type = from.as<ConstantType>();

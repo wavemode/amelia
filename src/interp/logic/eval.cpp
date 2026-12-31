@@ -24,13 +24,14 @@ Flex<Value> eval_identifier_expression(SemaContext &ctx, Scope &scope, const Ide
 
   auto &decl = *found_decl.value();
   typecheck_decl(ctx, decl);
-  auto value = get_decl_value(decl).value();
-  if (is_unknown_value(value)) {
+  auto value = get_decl_value(decl);
+
+  if (!value.has_value() || is_unknown_value(value.value())) {
     // TODO: error message
     throw_unreachable();
   }
 
-  return value;
+  return value.value();
 }
 
 Flex<Value> eval_literal_expression(const LiteralExpr &expr) {

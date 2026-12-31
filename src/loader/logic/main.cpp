@@ -187,11 +187,13 @@ void add_global_var_decl(
     ModuleType &module,
     const NodeRef &decl_node,
     const NodeRef &var_node,
+    VariableKind kind,
     const Option<NodeRef> &type_specifier_node = {}
 ) {
   auto global_var_item = Box<GlobalVarItem>::emplace();
-  auto global_var_decl = Box<GlobalVarDecl>::emplace();
+  global_var_item->kind = kind;
 
+  auto global_var_decl = Box<GlobalVarDecl>::emplace();
   global_var_decl->name = String(var_node);
   global_var_decl->node = decl_node;
   global_var_decl->var = *global_var_item;
@@ -205,26 +207,32 @@ void add_global_var_decl(
 }
 
 void populate_global_var_decls(
-    ModuleAnalysisContext &ctx, ModuleType &module, const NodeRef &decl_node, const NodeRef &node
+    ModuleAnalysisContext &ctx,
+    ModuleType &module,
+    VariableKind kind,
+    const NodeRef &decl_node,
+    const NodeRef &node
 ) {
   switch (node.type()) {
   case NodeType::LetDeclNode:
     for (NodeId init_node_id : node.as<LetDeclNode>().inits) {
-      populate_global_var_decls(ctx, module, decl_node, node.get(init_node_id));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(init_node_id));
     }
     break;
   case NodeType::ConstDeclNode:
     for (NodeId init_node_id : node.as<ConstDeclNode>().inits) {
-      populate_global_var_decls(ctx, module, decl_node, node.get(init_node_id));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(init_node_id));
     }
     break;
   case NodeType::ConstexprDeclNode:
     for (NodeId init_node_id : node.as<ConstexprDeclNode>().inits) {
-      populate_global_var_decls(ctx, module, decl_node, node.get(init_node_id));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(init_node_id));
     }
     break;
   case NodeType::InitializerNode:
-    populate_global_var_decls(ctx, module, decl_node, node.get(node.as<InitializerNode>().pattern));
+    populate_global_var_decls(
+        ctx, module, kind, decl_node, node.get(node.as<InitializerNode>().pattern)
+    );
     break;
   case NodeType::UnderscorePatternNode:
     break;
@@ -235,6 +243,7 @@ void populate_global_var_decls(
         module,
         decl_node,
         node.get(identifier_pattern_node.identifier),
+        kind,
         identifier_pattern_node.type_annotation.has_value()
             ? node.get(identifier_pattern_node.type_annotation.value())
             : Option<NodeRef>()
@@ -243,27 +252,27 @@ void populate_global_var_decls(
   }
   case NodeType::ArrayPatternNode:
     for (NodeId pattern_node_id : node.as<ArrayPatternNode>().elements) {
-      populate_global_var_decls(ctx, module, decl_node, node.get(pattern_node_id));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(pattern_node_id));
     }
     break;
   case NodeType::TuplePatternNode:
     for (NodeId pattern_node_id : node.as<TuplePatternNode>().elements) {
-      populate_global_var_decls(ctx, module, decl_node, node.get(pattern_node_id));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(pattern_node_id));
     }
     break;
   case NodeType::StructPatternNode:
     for (NodeId pattern_node_id : node.as<StructPatternNode>().elements) {
-      populate_global_var_decls(ctx, module, decl_node, node.get(pattern_node_id));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(pattern_node_id));
     }
     break;
   case NodeType::StructFieldPatternNode: {
     const auto &field_pattern_node = node.as<StructFieldPatternNode>();
     if (field_pattern_node.pattern.has_value()) {
       populate_global_var_decls(
-          ctx, module, decl_node, node.get(field_pattern_node.pattern.value())
+          ctx, module, kind, decl_node, node.get(field_pattern_node.pattern.value())
       );
     } else {
-      populate_global_var_decls(ctx, module, decl_node, node.get(field_pattern_node.field));
+      populate_global_var_decls(ctx, module, kind, decl_node, node.get(field_pattern_node.field));
     }
     break;
   }
@@ -276,9 +285,13 @@ void populate_module_items(ModuleAnalysisContext &ctx, ModuleType &module, const
   const auto unwrapped_node = unwrap_decl(node);
   switch (unwrapped_node.type()) {
   case NodeType::LetDeclNode:
+    populate_global_var_decls(ctx, module, VariableKind::Let, node, unwrapped_node);
+    break;
   case NodeType::ConstDeclNode:
+    populate_global_var_decls(ctx, module, VariableKind::Const, node, unwrapped_node);
+    break;
   case NodeType::ConstexprDeclNode:
-    populate_global_var_decls(ctx, module, node, unwrapped_node);
+    populate_global_var_decls(ctx, module, VariableKind::Constexpr, node, unwrapped_node);
     break;
   default:
     throw_not_implemented();

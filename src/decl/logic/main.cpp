@@ -48,7 +48,6 @@ Flex<Expression> build_expr_for_decl(
   if (is_decl_type_inferred(decl)) {
     expr = require_coerce(move(expr), get_inferred_decl_type(decl).value());
   }
-  set_inferred_decl_type(decl, expr->type);
   return expr;
 }
 
@@ -59,8 +58,9 @@ void evaluate_expr_for_decl(
   set_decl_value(decl, evaluate_expression(ctx, scope, move(expr)));
 }
 
-void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &global_var_decl) {
-  auto node = unwrap_decl(global_var_decl.node);
+void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &decl) {
+  auto node = unwrap_decl(decl.node);
+  auto &scope = decl.ctx.value()->root_scope;
 
   if (node.is<LetDeclNode>()) {
     const auto &let_decl_node = node.as<LetDeclNode>();
@@ -73,13 +73,37 @@ void typecheck_top_level_decl(SemaContext &ctx, GlobalVarDecl &global_var_decl) 
     // TODO: other kinds of initializers
     auto init_expr_node = init.get(init.as<InitializerNode>().expr.value());
 
-    auto expr = build_expr_for_decl(
-        ctx, global_var_decl.ctx.value()->root_scope, global_var_decl, init_expr_node
-    );
-    remove_const_type_from_decl(global_var_decl);
-    evaluate_expr_for_decl(
-        ctx, global_var_decl.ctx.value()->root_scope, global_var_decl, move(expr)
-    );
+    auto expr = build_expr_for_decl(ctx, scope, decl, init_expr_node);
+    set_inferred_decl_type(decl, remove_const_type(expr->type));
+    evaluate_expr_for_decl(ctx, scope, decl, move(expr));
+  } else if (node.is<ConstDeclNode>()) {
+    const auto &const_decl_node = node.as<ConstDeclNode>();
+    if (const_decl_node.inits.size() != 1) {
+      throw_not_implemented();
+    }
+
+    const auto init = node.get(const_decl_node.inits[0]);
+
+    // TODO: other kinds of initializers
+    auto init_expr_node = init.get(init.as<InitializerNode>().expr.value());
+
+    auto expr = build_expr_for_decl(ctx, scope, decl, init_expr_node);
+    set_inferred_decl_type(decl, remove_const_type(expr->type));
+    evaluate_expr_for_decl(ctx, scope, decl, move(expr));
+  } else if (node.is<ConstexprDeclNode>()) {
+    const auto &constexpr_decl_node = node.as<ConstexprDeclNode>();
+    if (constexpr_decl_node.inits.size() != 1) {
+      throw_not_implemented();
+    }
+
+    const auto init = node.get(constexpr_decl_node.inits[0]);
+
+    // TODO: other kinds of initializers
+    auto init_expr_node = init.get(init.as<InitializerNode>().expr.value());
+
+    auto expr = build_expr_for_decl(ctx, scope, decl, init_expr_node);
+    evaluate_expr_for_decl(ctx, scope, decl, expr);
+    set_inferred_decl_type(decl, make_constant_type(expr->type, get_decl_value(decl).value()));
   } else {
     throw_not_implemented();
   }
@@ -99,7 +123,30 @@ Option<Ref<Declaration>> find_decl(Scope &scope, const String &name) {
   throw_not_implemented();
 }
 
+void typecheck_constexpr_decl(SemaContext &ctx, Declaration &decl) {
+  if (is_decl_typechecked(decl)) {
+    return;
+  }
+
+  error_if_unknown_type_assigned(decl);
+  assign_unknown_type_to_decl(decl);
+
+  if (decl.is<GlobalVarDecl>()) {
+    typecheck_top_level_decl(ctx, decl.as<GlobalVarDecl>());
+  } else {
+    throw_not_implemented();
+  }
+}
+
 } // namespace
+
+bool is_constexpr_decl(const Declaration &decl) {
+  if (decl.is<GlobalVarDecl>()) {
+    return decl.as<GlobalVarDecl>().var.value()->kind == VariableKind::Constexpr;
+  }
+
+  throw_not_implemented();
+}
 
 bool try_infer_decl_type_from_specifier(SemaContext &ctx, Declaration &decl) {
   if (is_decl_type_inferred(decl)) {
@@ -111,21 +158,6 @@ bool try_infer_decl_type_from_specifier(SemaContext &ctx, Declaration &decl) {
   }
 
   throw_not_implemented();
-}
-
-void remove_const_type_from_decl(Declaration &decl) {
-  auto inferred_type = get_inferred_decl_type(decl);
-  if (!inferred_type.has_value()) {
-    // TODO: error message
-    throw_unreachable();
-  }
-
-  auto type = inferred_type.value();
-  if (!type->is<ConstantType>()) {
-    return;
-  }
-
-  set_inferred_decl_type(decl, remove_const_type(type->as<ConstantType>()));
 }
 
 void set_inferred_decl_type(Declaration &decl, Flex<Type> type) {
@@ -169,16 +201,26 @@ void infer_decl_type(SemaContext &ctx, Declaration &decl) {
     return;
   }
 
+  if (is_constexpr_decl(decl)) {
+    typecheck_constexpr_decl(ctx, decl);
+    return;
+  }
+
   error_if_unknown_type_assigned(decl);
   assign_unknown_type_to_decl(decl);
 
-  if (!try_infer_decl_type_from_specifier(ctx, decl)) {
+  if (!try_infer_decl_type_from_specifier(ctx, decl) || is_constexpr_decl(decl)) {
     typecheck_decl(ctx, decl);
   }
 }
 
 void typecheck_decl(SemaContext &ctx, Declaration &decl) {
   if (is_decl_typechecked(decl)) {
+    return;
+  }
+
+  if (is_constexpr_decl(decl)) {
+    typecheck_constexpr_decl(ctx, decl);
     return;
   }
 

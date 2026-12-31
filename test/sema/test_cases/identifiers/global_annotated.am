@@ -1,0 +1,81 @@
+// @path a
+// @main b
+// @file a/b.am
+$x_kind x : $x_type = $x_value
+let y : $y_type = x
+
+// @case unifies
+x_kind: let
+x_type: int
+x_value: 5555
+y_type: int
+
+// @case coerces
+x_kind: let
+x_type: byte
+x_value: 127
+y_type: int
+
+// @error_case type too large
+x_kind: let
+x_type: int
+x_value: 127
+y_type: byte
+
+// @case type too large but constexpr
+x_kind: constexpr
+x_type: int
+x_value: 127
+y_type: byte
+
+// @expected_output 
+Test Case: unifies
+SemaResult(
+  [b]=ModuleType(
+    [y]=GlobalVarItem(
+      kind=Let,
+      type=int,
+      value=5555
+    ),
+    [x]=GlobalVarItem(
+      kind=Let,
+      type=int,
+      value=5555
+    )
+  )
+)
+
+Test Case: coerces
+SemaResult(
+  [b]=ModuleType(
+    [y]=GlobalVarItem(
+      kind=Let,
+      type=int,
+      value=127
+    ),
+    [x]=GlobalVarItem(
+      kind=Let,
+      type=byte,
+      value=127
+    )
+  )
+)
+
+Test Case: type too large
+ERROR(Could not coerce expression of type 'int' to expected type 'byte' (at a/b.am:2:16))
+
+Test Case: type too large but constexpr
+SemaResult(
+  [b]=ModuleType(
+    [y]=GlobalVarItem(
+      kind=Let,
+      type=byte,
+      value=127
+    ),
+    [x]=GlobalVarItem(
+      kind=Constexpr,
+      type=Const[127],
+      value=127
+    )
+  )
+)

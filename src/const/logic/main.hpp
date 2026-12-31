@@ -9,7 +9,7 @@ struct Expression;
 struct Type;
 struct Declaration;
 
-Flex<Type> remove_const_type(const ConstantType &type);
+Flex<Type> remove_const_type(Flex<Type> type);
 
 bool unify_const_type(Type &from, Type &to);
 

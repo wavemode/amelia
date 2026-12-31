@@ -13,11 +13,11 @@ struct NodeRef;
 struct Type;
 struct Value;
 
+bool is_constexpr_decl(const Declaration &decl);
+
 bool is_decl_type_inferred(Declaration &decl);
 Option<Flex<Type>> get_inferred_decl_type(Declaration &decl);
 void set_inferred_decl_type(Declaration &decl, Flex<Type> type);
-
-void remove_const_type_from_decl(Declaration &decl);
 
 bool try_infer_decl_type_from_specifier(SemaContext &ctx, Declaration &decl);
 void infer_decl_type(SemaContext &ctx, Declaration &decl);

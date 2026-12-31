@@ -103,12 +103,27 @@ struct DirectiveParserState {
     return false;
   }
 
+  bool at_start_of_comment() const {
+    return chars_remaining() >= 2 && peek(0) == '/' && peek(1) == '*';
+  }
+
+  void skip_comment() {
+    advance(2);
+    while (!at_end()) {
+      if (chars_remaining() >= 2 && peek(0) == '*' && peek(1) == '/') {
+        advance(2);
+        return;
+      } else {
+        advance();
+      }
+    }
+  }
+
   void start_new_directive() {
     advance(4); // skip '// @'
 
     auto &current_directive = directive_in_progress.emplace();
     current_directive.kind = directive_kind_from_name(parse_directive_name());
-    ;
     current_directive.header = String(parse_directive_header());
 
     if (!at_end() && peek() == '\n') {
@@ -142,27 +157,31 @@ struct DirectiveParserState {
     path->to_string(directive.header);
     directive.body = String(make_slice(0, input.size()));
   }
+
+  void parse_directives() {
+    while (!at_end()) {
+      if (at_start_of_comment()) {
+        skip_comment();
+      } else if (at_start_of_directive()) {
+        complete_current_directive();
+        start_new_directive();
+      } else {
+        advance();
+      }
+    }
+    complete_current_directive();
+  }
 };
 
 void parse_directives(List<CompilerTestCaseDirective> &output, Text input, const FilePath &path) {
-  DirectiveParserState state{
+  DirectiveParserState{
       .index = 0,
       .input = input,
       .output = output,
       .path = path,
       .directive_in_progress = {},
       .directive_start_index = {}
-  };
-
-  while (!state.at_end()) {
-    if (state.at_start_of_directive()) {
-      state.complete_current_directive();
-      state.start_new_directive();
-    } else {
-      state.advance();
-    }
-  }
-  state.complete_current_directive();
+  }.parse_directives();
 }
 
 void collect_test_case_fields(
@@ -177,7 +196,7 @@ void collect_test_case_fields(
       continue;
     }
     line_parts.clear();
-    TextUtils::split(line_parts, line, ":");
+    TextUtils::split(line_parts, line, ":", 1);
     if (line_parts.size() != 2) {
       String error_message("invalid test case directive in body '");
       error_message.append(case_directive.body);
