@@ -40,10 +40,6 @@ Flex<Expression> build_identifier_expression(SemaContext &ctx, Scope &scope, Nod
   return result;
 }
 
-Flex<Expression> build_as_expr(SemaContext &ctx, Scope &scope, NodeRef node) {
-  throw_not_implemented();
-}
-
 } // namespace
 
 Option<Flex<Expression>> try_coerce(Flex<Expression> expr, Type &from, Flex<Type> to) {
